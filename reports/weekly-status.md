@@ -1,11 +1,11 @@
 # CRAComply — Weekly Automated Health Report
 
-- **Generated:** `2026-12-11 22:04 UTC`
+- **Generated:** `2026-12-11 22:29 UTC`
 - **CISA KEV Catalog Version:** `2026.12.11`
 - **Tracked Actively Exploited CVEs (Art. 14 Watchlist):** `1826`
-- **Last KEV Sync (UTC):** `2026-12-11T22:04:22Z`
-- **Programmatic SEO Guide Pages Published:** `7`
-- **Pro Kit Package Status:** `OK (14722 bytes)`
+- **Last KEV Sync (UTC):** `2026-12-11T22:29:06Z`
+- **Programmatic SEO Guide Pages Published:** `13`
+- **Pro Kit Package Status:** `OK (14723 bytes)`
 - **Recurring Monthly Infrastructure Cost:** `0.00 EUR`
 
 ## Next Manual KPI Check (15 min/month)

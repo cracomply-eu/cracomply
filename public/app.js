@@ -1,8 +1,7 @@
 (() => {
   "use strict";
 
-  // Replace with your live Polar.sh checkout URL once created
-  const CHECKOUT_URL = "https://polar.sh";
+  const CHECKOUT_URL = "https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ";
   const OSV_BATCH_URL = "https://api.osv.dev/v1/querybatch";
   const OSV_VULN_URL = "https://api.osv.dev/v1/vulns/";
   const CRA_FULL_DEADLINE = new Date("2027-12-11T00:00:00Z");
@@ -59,6 +58,30 @@
       hero_sub: "Auditez 10 écosystèmes 100 % en local avec empreinte SHA-256, sévérité CVSS réelle, versions corrigées, SBOM CycloneDX 1.5, OpenVEX et rapport PDF.",
       hero_cta_free: "Lancer l'audit gratuit",
       hero_cta_pro: "Obtenir le Kit Pro v2.0 — 39 €",
+    },
+    it: {
+      nav_scanner: "Scanner SBOM",
+      nav_classifier: "Classificatore CRA",
+      nav_preview: "Anteprima All. V",
+      nav_kev: "Tracker Art. 14",
+      nav_pro: "Kit Pro (39 €)",
+      hero_badge: "Notifica ENISA 24h (Art. 14) attiva · Scadenza CRA: 11 dic. 2027",
+      hero_title: "Conformità EU Cyber Resilience Act Enterprise — Senza 5.000 € di consulenza",
+      hero_sub: "Analizza 10 ecosistemi 100 % in locale con hash SHA-256, gravità CVSS reale, versioni corrette, SBOM CycloneDX 1.5, OpenVEX e report PDF.",
+      hero_cta_free: "Avvia Scansione Gratuita",
+      hero_cta_pro: "Scarica Kit Pro v2.0 — 39 €",
+    },
+    nl: {
+      nav_scanner: "SBOM-Scanner",
+      nav_classifier: "CRA-Classificeerder",
+      nav_preview: "Bijlage V Voorbeeld",
+      nav_kev: "Art. 14 Tracker",
+      nav_pro: "Pro Kit (39 €)",
+      hero_badge: "Art. 14 24u ENISA-meldplicht actief · CRA-deadline: 11 dec. 2027",
+      hero_title: "Enterprise EU Cyber Resilience Act Compliance — Zonder €5.000 advieskosten",
+      hero_sub: "Scan 10 ecosystemen 100 % lokaal met SHA-256-hash, echte CVSS-ernst, gepatchte versies, CycloneDX 1.5 SBOM, OpenVEX & PDF-rapport.",
+      hero_cta_free: "Start Gratis Scan",
+      hero_cta_pro: "Download Pro Kit v2.0 — €39",
     },
   };
 
@@ -561,6 +584,40 @@
       if (lastScanContext) downloadJson("product.openvex.json", lastScanContext.vex);
     });
     document.getElementById("printReportBtn").addEventListener("click", exportExecutivePdf);
+
+    const ghBtn = document.getElementById("ghScanBtn");
+    const ghInput = document.getElementById("ghRepoInput");
+    if (ghBtn && ghInput) {
+      ghBtn.addEventListener("click", async () => {
+        const raw = ghInput.value.trim().replace(/^https?:\/\/github\.com\//i, "").replace(/\.git$/i, "").replace(/^\/+|\/+$/g, "");
+        const parts = raw.split("/");
+        const status = document.getElementById("scanStatus");
+        if (parts.length < 2) {
+          status.classList.remove("hidden");
+          status.textContent = "Enter a valid public GitHub repository like owner/repo (e.g. expressjs/express).";
+          return;
+        }
+        const [owner, repo] = parts;
+        status.classList.remove("hidden");
+        status.textContent = `Inspecting public GitHub repository ${owner}/${repo} for dependency manifests...`;
+        const candidates = ["package-lock.json", "requirements.txt", "poetry.lock", "go.mod", "Cargo.lock", "composer.lock", "pom.xml", "Gemfile.lock", "package.json"];
+        try {
+          const listResp = await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents`);
+          if (!listResp.ok) throw new Error(`GitHub API HTTP ${listResp.status} (check repo name or public visibility)`);
+          const files = await listResp.json();
+          const byName = new Map((Array.isArray(files) ? files : []).map((f) => [f.name, f]));
+          const match = candidates.find((c) => byName.has(c));
+          if (!match) throw new Error(`No supported manifest found in root of ${owner}/${repo}.`);
+          const dlUrl = byName.get(match).download_url;
+          const fileResp = await fetch(dlUrl);
+          if (!fileResp.ok) throw new Error(`Could not fetch ${match} (HTTP ${fileResp.status})`);
+          const text = await fileResp.text();
+          await scanDependencies(`${owner}-${repo}-${match}`, text);
+        } catch (err) {
+          status.textContent = `GitHub scan error: ${err.message}`;
+        }
+      });
+    }
   }
 
   document.addEventListener("DOMContentLoaded", init);

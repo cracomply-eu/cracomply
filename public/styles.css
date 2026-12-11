@@ -131,6 +131,10 @@ h3 { margin: 0 0 0.6rem; }
 }
 .dropzone.dragover { border-color: var(--primary); background: rgba(59,130,246,0.08); }
 .drop-title { font-size: 1.08rem; font-weight: 600; margin: 0 0 0.35rem; }
+.gh-scan-bar {
+  display: flex; gap: 0.65rem; max-width: 680px; margin: 1.1rem auto 0; flex-wrap: wrap;
+}
+.gh-scan-bar input { flex: 1; min-width: 240px; }
 
 .status-bar {
   margin-top: 1rem; padding: 0.85rem 1rem; border-radius: 8px;

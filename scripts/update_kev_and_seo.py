@@ -24,7 +24,7 @@ GUIDES_DIR = PUBLIC / "guides"
 
 CISA_KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 SITE_URL = os.environ.get("CRACOMPLY_SITE_URL", "https://cracomply.pages.dev").rstrip("/")
-PRO_CHECKOUT_URL = os.environ.get("CRACOMPLY_CHECKOUT_URL", "#pro-kit")
+PRO_CHECKOUT_URL = os.environ.get("CRACOMPLY_CHECKOUT_URL", "https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ")
 
 GUIDES = [
     {
@@ -123,6 +123,90 @@ GUIDES = [
             "Depuis le 11 septembre 2026, les vulnérabilités activement exploitées doivent être signalées à l'ENISA sous 24 heures.",
             "Avant le 11 décembre 2027, préparez votre SBOM CycloneDX 1.5, l'évaluation des risques et la déclaration UE de conformité (Annexe V).",
             "Scannez vos dépendances gratuitement côté client et accélérez votre dossier technique avec le Kit Pro CRAComply.",
+        ],
+    },
+    {
+        "slug": "guida-cra-pmi-software-italia",
+        "lang": "it",
+        "title": "Guida EU Cyber Resilience Act (CRA) per PMI Software e Sviluppatori in Italia (2026–2027)",
+        "description": "Conformità CRA (Regolamento UE 2024/2847): SBOM CycloneDX 1.5, notifica ENISA/ACN entro 24 ore e Fascicolo Tecnico Allegato VII.",
+        "ecosystem": "Tutti gli ecosistemi",
+        "lockfile": "package-lock.json / pom.xml / composer.lock",
+        "steps": [
+            "Nessuna esenzione per microimprese: qualsiasi software commerciale venduto nell'UE rientra nel CRA.",
+            "Dal 11 settembre 2026 è obbligatoria la notifica entro 24 ore a ENISA/CSIRT per vulnerabilità sfruttate attivamente.",
+            "Entro l'11 dicembre 2027 servono SBOM CycloneDX/SPDX, valutazione del rischio (Allegato I) e Dichiarazione UE di Conformità (Allegato V).",
+            "Usa lo scanner gratuito lato client di CRAComply e scarica il Kit Pro per completare la documentazione in un pomeriggio.",
+        ],
+    },
+    {
+        "slug": "cra-gids-mkb-software-nederland",
+        "lang": "nl",
+        "title": "EU Cyber Resilience Act (CRA) Gids voor MKB Softwarebedrijven (2026–2027)",
+        "description": "Praktische CRA-compliance voor software-MKB: CycloneDX 1.5 SBOM, 24-uurs ENISA-meldplicht en Bijlage VII Technische Documentatie.",
+        "ecosystem": "Alle ecosystemen",
+        "lockfile": "package-lock.json / requirements.txt / go.mod",
+        "steps": [
+            "Geen vrijstelling voor micro-ondernemingen onder Verordening (EU) 2024/2847.",
+            "Sinds 11 september 2026 geldt de 24-uurs meldplicht aan ENISA voor actief uitgebuite kwetsbaarheden (Artikel 14).",
+            "Voor 11 december 2027 zijn een machineleesbare SBOM, risicobeoordeling en EU-conformiteitsverklaring verplicht.",
+            "Scan uw lockfiles gratis en volledig privé in de browser met CRAComply.",
+        ],
+    },
+    {
+        "slug": "java-maven-pom-xml-cra-sbom",
+        "lang": "en",
+        "title": "EU CRA Compliance & CycloneDX SBOM Guide for Java / Maven (pom.xml) Projects",
+        "description": "Scan Maven pom.xml dependencies against OSV.dev and CISA KEV, generate CycloneDX 1.5 SBOMs, and prepare EU CRA Annex VII compliance evidence.",
+        "ecosystem": "Java / Maven",
+        "lockfile": "pom.xml",
+        "steps": [
+            "Maintain explicit pinned versions in pom.xml so security audits and SBOM generation remain deterministic.",
+            "Drop pom.xml into CRAComply's zero-knowledge browser scanner to detect CVSS Critical/High CVEs and exact patched Maven coordinates.",
+            "Export CycloneDX 1.5 SBOM + OpenVEX v0.2 JSON per release artifact.",
+            "Automate CI checks with CRAComply GitHub Action to block releases containing actively exploited KEV vulnerabilities.",
+        ],
+    },
+    {
+        "slug": "openvex-eu-cra-vulnerability-evidence",
+        "lang": "en",
+        "title": "OpenVEX & EU Cyber Resilience Act: Proving Non-Exploitable CVEs in Your Technical File",
+        "description": "How software SMEs pair CycloneDX 1.5 SBOMs with OpenVEX v0.2 JSON statements to document vulnerability triage for EU CRA Annex I & Annex VII.",
+        "ecosystem": "All Software & Containers",
+        "lockfile": "CycloneDX / SPDX / Lockfiles",
+        "steps": [
+            "Generate a machine-readable CycloneDX 1.5 SBOM for every shipped product version.",
+            "Export an OpenVEX v0.2 JSON document listing each detected CVE and its exploitability status (affected, not_affected, fixed, under_investigation).",
+            "Archive both the SBOM and OpenVEX files together with SHA-256 manifest hashes inside your Annex VII Technical File.",
+            "Use CRAComply Pro Kit's offline generator to bundle Annex V, Annex VII, SECURITY.md, and OpenVEX consistently.",
+        ],
+    },
+    {
+        "slug": "wordpress-shopify-plugin-cra-compliance",
+        "lang": "en",
+        "title": "EU Cyber Resilience Act (CRA) for WordPress, Shopify & SaaS Plugin Makers (2026–2027)",
+        "description": "Do commercial plugins need EU CRA compliance? Yes — there is no micro-enterprise exemption. Here is the 30-minute SBOM & Annex VII workflow.",
+        "ecosystem": "PHP / JS Plugins",
+        "lockfile": "composer.lock / package-lock.json",
+        "steps": [
+            "Commercial plugins, themes, and extensions sold to EU customers fall under Regulation (EU) 2024/2847.",
+            "Scan composer.lock and package-lock.json locally with CRAComply to produce your required CycloneDX 1.5 SBOM.",
+            "Publish a SECURITY.md disclosure policy and declare your support period clearly on your product documentation.",
+            "Keep your Article 14 24-hour ENISA reporting playbook ready for any actively exploited vulnerability.",
+        ],
+    },
+    {
+        "slug": "eu-cra-deadlines-penalties-2026-2027",
+        "lang": "en",
+        "title": "EU Cyber Resilience Act (CRA) Deadlines & Penalties: 2026–2027 Compliance Calendar",
+        "description": "Key dates for Regulation (EU) 2024/2847: Sept 11, 2026 (24h ENISA reporting) and Dec 11, 2027 (full CE marking & SBOM), plus fines up to €15M or 2.5% turnover.",
+        "ecosystem": "All Digital Products",
+        "lockfile": "All 10 supported manifests",
+        "steps": [
+            "September 11, 2026 (ACTIVE): Mandatory 24h early warning to ENISA for actively exploited vulnerabilities and severe incidents.",
+            "December 11, 2027 (FULL ENFORCEMENT): Mandatory Annex I security-by-design, machine-readable SBOM, Annex VII Technical File, and CE marking.",
+            "Penalties: Up to €15,000,000 or 2.5% of total worldwide annual turnover for essential cybersecurity non-compliance.",
+            "Start today at €0 with CRAComply's browser scanner, then complete your Annex VII file with the €39 Pro Kit.",
         ],
     },
 ]
