@@ -237,11 +237,9 @@ def fetch_and_save_kev() -> dict[str, Any]:
                     "product": v.get("product", ""),
                     "vulnerabilityName": v.get("vulnerabilityName", ""),
                     "dateAdded": v.get("dateAdded", ""),
-                    "dueDate": v.get("dueDate", ""),
                     "knownRansomwareCampaignUse": v.get("knownRansomwareCampaignUse", "Unknown"),
-                    "requiredAction": v.get("requiredAction", ""),
                 }
-                for v in vulns_sorted[:150]
+                for v in vulns_sorted
             ],
         }
         target.write_text(json.dumps(compact, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -357,7 +355,7 @@ def build_sitemap_robots_rss(urls: list[str], kev_data: dict[str, Any]) -> None:
     items = []
     for c in kev_data.get("recent", [])[:25]:
         title = html.escape(f"[CRA Art. 14 Watch] {c['cveID']} — {c['vendorProject']} {c['product']}")
-        desc = html.escape(f"{c['vulnerabilityName']}. Required action: {c['requiredAction']}")
+        desc = html.escape(f"{c['vulnerabilityName']} (Added {c['dateAdded']}, Ransomware: {c['knownRansomwareCampaignUse']}).")
         items.append(
             f"    <item><title>{title}</title><link>{SITE_URL}/#kev-tracker</link><guid>{c['cveID']}</guid><description>{desc}</description></item>"
         )
