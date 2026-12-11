@@ -408,7 +408,13 @@
 
     document.getElementById("scannedFileName").textContent = filename;
     document.getElementById("scannedFileHash").textContent = digest;
-    document.getElementById("scoreValue").textContent = `${score}/100`;
+    document.getElementById("scoreValue").textContent = `${score}`;
+    const ring = document.getElementById("gaugeRing");
+    if (ring) {
+      const circ = 314;
+      ring.style.strokeDashoffset = String(circ - (circ * score) / 100);
+      ring.style.stroke = score >= 75 ? "#10b981" : score >= 45 ? "#f59e0b" : "#ef4444";
+    }
     document.getElementById("depCount").textContent = String(deps.length);
     document.getElementById("vulnCount").textContent = String(findings.length);
     document.getElementById("critHighCount").textContent = String(sevCounts.CRITICAL + sevCounts.HIGH);
@@ -425,30 +431,32 @@
     const banner = document.getElementById("art14Banner");
     if (kevHits.length) {
       banner.classList.remove("hidden");
-      banner.innerHTML = `<strong>CRA ARTICLE 14 ALERT (24h ENISA DEADLINE):</strong> ${kevHits.length} actively exploited CISA KEV match(es) detected. Under EU CRA Article 14 (active since Sept 11, 2026), verify exploitability immediately and prepare an ENISA early warning within 24 hours.`;
+      banner.innerHTML = `<strong>🚨 CRA ARTICLE 14 ALERT (24h ENISA DEADLINE):</strong> ${kevHits.length} actively exploited CISA KEV match(es) detected (${escapeHtml(kevHits.map((k) => k.cve).join(", "))}). Under EU CRA Article 14 (active since Sept 11, 2026), verify exploitability immediately and submit an ENISA early warning within 24 hours.`;
     } else {
       banner.classList.add("hidden");
     }
 
     const gaps = [
-      { ok: true, text: `CycloneDX 1.5 SBOM & OpenVEX v0.2 ready (${deps.length} components, SHA-256 verified).` },
-      { ok: kevHits.length === 0, text: kevHits.length ? `${kevHits.length} CISA KEV match(es) require immediate 24h CRA Article 14 triage.` : "No actively exploited CISA KEV vulnerabilities detected today." },
-      { ok: sevCounts.CRITICAL + sevCounts.HIGH === 0, text: sevCounts.CRITICAL + sevCounts.HIGH ? `${sevCounts.CRITICAL} Critical & ${sevCounts.HIGH} High vulnerabilities have patched versions listed.` : "Zero Critical/High known vulnerabilities detected." },
-      { ok: false, text: "Missing CRA Annex VII Technical Documentation & Annex I Risk Assessment Matrix." },
-      { ok: false, text: "Missing signed Annex V EU Declaration of Conformity & 5-year Support Period notice." },
+      { ok: true, text: `✓ CycloneDX 1.5 + OpenVEX (${deps.length} deps)` },
+      { ok: kevHits.length === 0, text: kevHits.length ? `⚠ ${kevHits.length} Art. 14 KEV Trigger(s)` : "✓ Zero Art. 14 KEV Exploits" },
+      { ok: sevCounts.CRITICAL + sevCounts.HIGH === 0, text: sevCounts.CRITICAL + sevCounts.HIGH ? `⚠ ${sevCounts.CRITICAL} Critical / ${sevCounts.HIGH} High` : "✓ Zero Critical/High CVEs" },
+      { ok: false, text: "⚠ Missing Annex VII Technical File" },
+      { ok: false, text: "⚠ Missing Annex V EU Declaration" },
     ];
-    document.getElementById("gapList").innerHTML = gaps.map((g) => `<li class="${g.ok ? "ok" : ""}">${escapeHtml(g.text)}</li>`).join("");
+    const gapChips = document.getElementById("gapChips");
+    if (gapChips) gapChips.innerHTML = gaps.map((g) => `<span class="chip ${g.ok ? "ok" : ""}">${escapeHtml(g.text)}</span>`).join("");
 
     const sevOrder = { CRITICAL: 0, HIGH: 1, MEDIUM: 2, LOW: 3 };
     findings.sort((a, b) => (b.isKev - a.isKev) || ((sevOrder[a.severity] ?? 9) - (sevOrder[b.severity] ?? 9)));
 
     const tbody = document.getElementById("vulnTableBody");
     if (!findings.length) {
-      tbody.innerHTML = `<tr><td colspan="5" class="muted">No known vulnerabilities found in OSV.dev for these ${deps.length} packages.</td></tr>`;
+      tbody.innerHTML = `<tr><td colspan="6" class="muted">No known vulnerabilities found in OSV.dev for these ${deps.length} packages.</td></tr>`;
     } else {
       tbody.innerHTML = findings.slice(0, 150).map((f) => `
         <tr>
-          <td><code>${escapeHtml(f.package)}@${escapeHtml(f.version)}</code><br><span class="muted small">${escapeHtml(f.ecosystem)}</span></td>
+          <td><code>${escapeHtml(f.package)}@${escapeHtml(f.version)}</code></td>
+          <td><span class="muted small">${escapeHtml(f.ecosystem)}</span></td>
           <td><a href="https://osv.dev/vulnerability/${encodeURIComponent(f.id)}" target="_blank" rel="noopener"><code>${escapeHtml(f.cve)}</code></a></td>
           <td><span class="sev-${escapeHtml(f.severity)}">${escapeHtml(f.severity)}</span></td>
           <td><code>${escapeHtml(f.fixed)}</code></td>
@@ -576,6 +584,39 @@
       });
       scanDependencies("package-lock.json", samplePkgLock);
     });
+
+    const demoKevBtn = document.getElementById("demoKevBtn");
+    if (demoKevBtn) {
+      demoKevBtn.addEventListener("click", () => {
+        const samplePom = `<project><dependencies><dependency><groupId>org.apache.logging.log4j</groupId><artifactId>log4j-core</artifactId><version>2.14.1</version></dependency><dependency><groupId>org.springframework</groupId><artifactId>spring-core</artifactId><version>5.3.17</version></dependency></dependencies></project>`;
+        scanDependencies("pom.xml", samplePom);
+      });
+    }
+
+    // Tabs switcher
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        const target = document.getElementById(btn.getAttribute("data-tab"));
+        if (target) target.classList.add("active");
+      });
+    });
+
+    // Quick Manual modal
+    const modal = document.getElementById("manualModal");
+    const openManual = () => modal && modal.classList.remove("hidden");
+    const closeManual = () => modal && modal.classList.add("hidden");
+    ["openManualBtn", "heroManualBtn"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", openManual);
+    });
+    ["closeManualBtn", "closeManualBackdrop"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener("click", closeManual);
+    });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeManual(); });
 
     document.getElementById("downloadSbomBtn").addEventListener("click", () => {
       if (lastScanContext) downloadJson("sbom-cyclonedx-1.5.json", lastScanContext.sbom);
