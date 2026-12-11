@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EU Cyber Resilience Act (CRA) SBOM &amp; Vulnerability Guide for Python / PyPI Teams | CRAComply</title>
+  <meta name="description" content="Free checklist and automated workflow to scan requirements.txt, generate CycloneDX 1.5 SBOMs, and prepare CRA Annex VII technical files for Python apps.">
+  <link rel="canonical" href="https://cracomply.pages.dev/guides/python-pypi-cra-sbom-compliance.html">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "EU Cyber Resilience Act (CRA) SBOM & Vulnerability Guide for Python / PyPI Teams", "description": "Free checklist and automated workflow to scan requirements.txt, generate CycloneDX 1.5 SBOMs, and prepare CRA Annex VII technical files for Python apps.", "dateModified": "2026-12-11", "inLanguage": "en", "author": {"@type": "Organization", "name": "CRAComply"}, "url": "https://cracomply.pages.dev/guides/python-pypi-cra-sbom-compliance.html"}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">CRAComply<span>EU 2024/2847</span></a>
+      <nav class="nav">
+        <a href="../index.html#scanner">Free SBOM Scanner</a>
+        <a href="../index.html#classifier">CRA Classifier</a>
+        <a href="../index.html#kev-tracker">Art. 14 KEV Tracker</a>
+        <a class="btn btn-sm btn-primary" href="../index.html#pro-kit">Pro Kit — €39</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container guide-article">
+    <p class="eyebrow">Ecosystem: PyPI · Lockfile: <code>requirements.txt</code> · Updated: 2026-12-11</p>
+    <h1>EU Cyber Resilience Act (CRA) SBOM &amp; Vulnerability Guide for Python / PyPI Teams</h1>
+    <p class="lead">Free checklist and automated workflow to scan requirements.txt, generate CycloneDX 1.5 SBOMs, and prepare CRA Annex VII technical files for Python apps.</p>
+    <div class="card">
+      <h2>Actionable CRA Compliance Steps</h2>
+      <ol class="guide-steps"><li>Pin exact package versions in requirements.txt (e.g. requests==2.32.3) so vulnerability scans are auditable.</li>
+<li>Run automated OSV.dev batch queries on every CI build to identify known CVEs across transitive Python packages.</li>
+<li>Export a CycloneDX 1.5 SBOM JSON artifact per release for EU market surveillance authorities upon reasoned request.</li>
+<li>Prepare your Article 14 24h/72h/14d ENISA incident reporting templates before an actively exploited vulnerability hits.</li></ol>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../index.html#scanner">Run Free Client-Side SBOM Scan Now</a>
+        <a class="btn btn-outline" href="#pro-kit">Download CRA Pro Kit (€39 One-Time)</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Latest Actively Exploited CVEs (CRA Art. 14 24h ENISA Watchlist)</h2>
+      <p class="muted">Automatically refreshed daily from CISA KEV (1826 tracked vulnerabilities).</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>CVE ID</th><th>Vendor &amp; Product</th><th>Date Added</th></tr></thead>
+          <tbody><tr><td><code>CVE-2026-140097</code></td><td>Vite — Vite</td><td>2026-12-11</td></tr>
+<tr><td><code>CVE-2026-136858</code></td><td>JetBrains — TeamCity</td><td>2026-12-10</td></tr>
+<tr><td><code>CVE-2026-147577</code></td><td>Fortinet — FortiAnalyzer and FortiManager</td><td>2026-12-10</td></tr>
+<tr><td><code>CVE-2026-0342</code></td><td>Palo Alto Networks — PAN-OS</td><td>2026-12-10</td></tr>
+<tr><td><code>CVE-2026-105519</code></td><td>Microsoft — Windows</td><td>2026-12-10</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p>CRAComply · Automated EU Cyber Resilience Act Toolkit · <a href="../index.html">Back to Scanner</a> · <a href="../feed.xml">RSS Feed</a></p>
+    </div>
+  </footer>
+</body>
+</html>

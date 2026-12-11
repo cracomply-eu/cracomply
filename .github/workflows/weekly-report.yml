@@ -1,0 +1,34 @@
+name: Weekly Automated Operations & Health Report
+
+on:
+  schedule:
+    - cron: '0 7 * * 1' # Every Monday 07:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  weekly-report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate weekly status report
+        run: python scripts/generate_weekly_report.py
+
+      - name: Commit weekly report
+        run: |
+          git config user.name "cracomply-bot"
+          git config user.email "bot@cracomply.local"
+          git add reports/weekly-status.md
+          if ! git diff --cached --quiet; then
+            git commit -m "docs(auto): weekly health report [$(date -u +%Y-%m-%d)]"
+            git push
+          fi

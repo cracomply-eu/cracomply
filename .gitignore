@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+cra-evidence/
+dist/
+scripts/build_pro_kit.py
