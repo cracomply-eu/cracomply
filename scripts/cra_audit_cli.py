@@ -10,6 +10,7 @@ Supports 10 formats:
 from __future__ import annotations
 
 import argparse
+import concurrent.futures
 import datetime
 import hashlib
 import json
@@ -21,6 +22,7 @@ from pathlib import Path
 from typing import Any
 
 OSV_BATCH_URL = "https://api.osv.dev/v1/querybatch"
+OSV_VULN_URL = "https://api.osv.dev/v1/vulns/"
 CISA_KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 USER_AGENT = "CRAComply-CLI/2.0 (+https://cracomply.pages.dev)"
 
@@ -271,6 +273,25 @@ def query_osv_batch(deps: list[dict[str, str]], timeout: int = 20) -> list[list[
     return results
 
 
+def fetch_osv_details(vuln_ids: list[str], timeout: int = 15) -> dict[str, dict[str, Any]]:
+    unique_ids = list(dict.fromkeys(vuln_ids))[:100]
+    details: dict[str, dict[str, Any]] = {}
+
+    def fetch_one(vid: str) -> tuple[str, dict[str, Any] | None]:
+        try:
+            req = urllib.request.Request(f"{OSV_VULN_URL}{vid}", headers={"User-Agent": USER_AGENT})
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return vid, json.loads(resp.read().decode("utf-8"))
+        except Exception:
+            return vid, None
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+        for vid, obj in pool.map(fetch_one, unique_ids):
+            if obj:
+                details[vid] = obj
+    return details
+
+
 def fetch_cisa_kev_set(timeout: int = 20) -> set[str]:
     try:
         req = urllib.request.Request(CISA_KEV_URL, headers={"User-Agent": USER_AGENT})
@@ -354,18 +375,24 @@ def main(argv: list[str] | None = None) -> int:
     if not args.offline and deps:
         kev_set = fetch_cisa_kev_set()
         batch = query_osv_batch(deps)
+        raw_ids = [v.get("id", "") for vulns in batch for v in vulns if v.get("id")]
+        details = fetch_osv_details(raw_ids) if raw_ids else {}
         for dep, vulns in zip(deps, batch):
             purl = build_purl(dep)
             for v in vulns:
                 vid = v.get("id", "UNKNOWN")
-                aliases = v.get("aliases", [])
-                is_kev = any(x in kev_set for x in [vid, *aliases])
+                full = details.get(vid, {})
+                aliases = full.get("aliases") or v.get("aliases") or []
+                all_ids = [vid, *aliases]
+                cve = next((a for a in aliases if a.startswith("CVE-")), vid)
+                is_kev = any(x in kev_set for x in all_ids)
                 entry = {
                     "package": dep["name"],
                     "version": dep["version"],
                     "ecosystem": dep["ecosystem"],
                     "purl": purl,
-                    "id": vid,
+                    "id": cve,
+                    "osv_id": vid,
                     "aliases": aliases,
                     "is_kev": is_kev,
                 }
