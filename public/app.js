@@ -9,107 +9,32 @@
   let kevSet = new Set();
   let kevRecent = [];
   let lastScanContext = null;
+  let currentLang = "en";
 
-  const I18N = {
-    en: {
-      nav_scanner: "Scanner",
-      nav_tools: "Tools & KEV",
-      nav_pro: "Pricing",
-      hero_badge: "Art. 14 24h ENISA Reporting Active · Full Deadline Dec 11, 2027",
-      hero_title: "EU Cyber Resilience Act audit, built for engineering teams.",
-      hero_sub: "Inspect 10 dependency formats locally in your browser. Export CycloneDX 1.5 SBOMs, OpenVEX statements, CVSS patch intelligence, and Article 14 KEV alerts in seconds.",
-      hero_cta_free: "Start Free Scan",
-      hero_cta_pro: "Pro Compliance Kit — €39",
-      hero_manual: "Read Manual",
-      scanner_title: "SBOM & Vulnerability Scanner",
-      drop_title: "Drop a dependency manifest or SBOM here",
-      btn_choose: "Select File",
-      pro_title: "Free Scanner or €39 Complete Compliance Kit",
-    },
-    es: {
-      nav_scanner: "Escáner",
-      nav_tools: "Herramientas y KEV",
-      nav_pro: "Precios",
-      hero_badge: "Reporte ENISA 24h (Art. 14) Activo · Plazo Total 11 Dic 2027",
-      hero_title: "Auditoría EU Cyber Resilience Act, diseñada para equipos técnicos.",
-      hero_sub: "Analiza 10 formatos en tu navegador sin subir código. Exporta SBOM CycloneDX 1.5, OpenVEX, parches CVSS y alertas KEV del Artículo 14 en segundos.",
-      hero_cta_free: "Iniciar Escaneo Gratis",
-      hero_cta_pro: "Kit Pro de Cumplimiento — 39 €",
-      hero_manual: "Ver Manual",
-      scanner_title: "Escáner de SBOM y Vulnerabilidades",
-      drop_title: "Arrastra aquí tu archivo de dependencias o SBOM",
-      btn_choose: "Seleccionar Archivo",
-      pro_title: "Escáner Gratuito o Kit Completo de Cumplimiento (39 €)",
-    },
-    de: {
-      nav_scanner: "Scanner",
-      nav_tools: "Tools & KEV",
-      nav_pro: "Preise",
-      hero_badge: "Art. 14 24h-ENISA-Meldepflicht aktiv · Frist 11. Dez. 2027",
-      hero_title: "EU Cyber Resilience Act Audit für Entwicklungsteams.",
-      hero_sub: "Prüfen Sie 10 Formate lokal im Browser. Exportieren Sie CycloneDX 1.5 SBOMs, OpenVEX, CVSS-Patches und Art.-14-KEV-Warnungen in Sekunden.",
-      hero_cta_free: "Kostenlosen Scan starten",
-      hero_cta_pro: "Pro Compliance Kit — 39 €",
-      hero_manual: "Handbuch",
-      scanner_title: "SBOM- & Schwachstellen-Scanner",
-      drop_title: "Manifest oder SBOM hier ablegen",
-      btn_choose: "Datei wählen",
-      pro_title: "Kostenloser Scanner oder 39 € Compliance Kit",
-    },
-    fr: {
-      nav_scanner: "Scanner",
-      nav_tools: "Outils & KEV",
-      nav_pro: "Tarifs",
-      hero_badge: "Notification ENISA 24h (Art. 14) active · Échéance 11 déc. 2027",
-      hero_title: "Audit EU Cyber Resilience Act conçu pour les équipes techniques.",
-      hero_sub: "Analysez 10 formats en local dans votre navigateur. Exportez SBOM CycloneDX 1.5, OpenVEX, correctifs CVSS et alertes KEV Art. 14 en quelques secondes.",
-      hero_cta_free: "Lancer l'audit gratuit",
-      hero_cta_pro: "Kit Pro Conformité — 39 €",
-      hero_manual: "Manuel",
-      scanner_title: "Scanner SBOM & Vulnérabilités",
-      drop_title: "Déposez un manifeste ou SBOM ici",
-      btn_choose: "Choisir un fichier",
-      pro_title: "Scanner Gratuit ou Kit Conformité Complet (39 €)",
-    },
-    it: {
-      nav_scanner: "Scanner",
-      nav_tools: "Strumenti & KEV",
-      nav_pro: "Prezzi",
-      hero_badge: "Notifica ENISA 24h (Art. 14) attiva · Scadenza 11 dic. 2027",
-      hero_title: "Audit EU Cyber Resilience Act per team di sviluppo.",
-      hero_sub: "Analizza 10 formati in locale nel browser. Esporta SBOM CycloneDX 1.5, OpenVEX, patch CVSS e avvisi KEV Art. 14 in pochi secondi.",
-      hero_cta_free: "Avvia Scansione Gratuita",
-      hero_cta_pro: "Kit Pro Conformità — 39 €",
-      hero_manual: "Manuale",
-      scanner_title: "Scanner SBOM e Vulnerabilità",
-      drop_title: "Trascina qui il file di dipendenze o SBOM",
-      btn_choose: "Seleziona File",
-      pro_title: "Scanner Gratuito o Kit Completo (39 €)",
-    },
-    nl: {
-      nav_scanner: "Scanner",
-      nav_tools: "Tools & KEV",
-      nav_pro: "Prijzen",
-      hero_badge: "Art. 14 24u ENISA-meldplicht actief · Deadline 11 dec. 2027",
-      hero_title: "EU Cyber Resilience Act audit voor engineeringteams.",
-      hero_sub: "Inspecteer 10 formaten lokaal in uw browser. Exporteer CycloneDX 1.5 SBOM, OpenVEX, CVSS-patches en Art. 14 KEV-meldingen binnen seconden.",
-      hero_cta_free: "Start Gratis Scan",
-      hero_cta_pro: "Pro Compliance Kit — €39",
-      hero_manual: "Handleiding",
-      scanner_title: "SBOM & Kwetsbaarhedenscanner",
-      drop_title: "Sleep een manifest of SBOM hierheen",
-      btn_choose: "Kies Bestand",
-      pro_title: "Gratis Scanner of €39 Compliance Kit",
-    },
-  };
+  function t(key) {
+    const I18N = window.CRACOMPLY_I18N || {};
+    return (I18N[currentLang] && I18N[currentLang][key]) || (I18N.en && I18N.en[key]) || key;
+  }
 
   function applyLang(lang) {
-    const dict = I18N[lang] || I18N.en;
-    document.documentElement.lang = lang;
+    const I18N = window.CRACOMPLY_I18N || {};
+    currentLang = I18N[lang] ? lang : "en";
+    document.documentElement.lang = currentLang;
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.getAttribute("data-i18n");
-      if (dict[k]) el.textContent = dict[k];
+      const val = t(k);
+      if (val && val !== k) el.textContent = val;
     });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      const k = el.getAttribute("data-i18n-placeholder");
+      const val = t(k);
+      if (val && val !== k) el.setAttribute("placeholder", val);
+    });
+    updateClassifier();
+    const msgs = document.getElementById("assistantMessages");
+    if (msgs && msgs.children.length <= 1) {
+      msgs.innerHTML = `<div class="msg bot">${escapeHtml(t("ast_welcome"))}</div>`;
+    }
   }
 
   function escapeHtml(s) {
@@ -524,17 +449,80 @@
     const type = document.getElementById("prodType").value;
     const inEu = document.getElementById("soldInEu").checked;
     const box = document.getElementById("classifierResult");
+    if (!box) return;
     if (!inEu) {
-      box.innerHTML = `<strong>Out of CRA Scope:</strong> Products not placed commercially on the EU market are generally outside CRA scope.`;
+      box.innerHTML = t("cls_out");
       return;
     }
-    const map = {
-      default: `<strong>Default Category (~90% of software) — Module A Self-Assessment:</strong> No Notified Body required. You MUST maintain an Annex VII Technical File, CycloneDX/SPDX SBOM, EU Declaration of Conformity (Annex V), CE marking, and 24h ENISA Art. 14 reporting. <em>Covered 100% by our €39 Pro Kit v2.0.</em>`,
-      class1: `<strong>Important Product — Class I (Annex III):</strong> Self-assessment (Module A) is permitted if you apply harmonised EU standards in full; otherwise third-party Notified Body assessment is required.`,
-      class2: `<strong>Important Product — Class II (Annex III):</strong> Mandatory third-party conformity assessment by a Notified Body (Module B+C or H) plus Annex VII Technical File &amp; 24h ENISA reporting.`,
-      critical: `<strong>Critical Product (Annex IV):</strong> Requires European cybersecurity certification (EUCC) or third-party Notified Body assessment alongside full CRA documentation.`,
+    const keyMap = { default: "cls_default", class1: "cls_c1", class2: "cls_c2", critical: "cls_crit" };
+    box.innerHTML = t(keyMap[type] || "cls_default");
+  }
+
+  function answerAssistantQuestion(rawText) {
+    const q = String(rawText || "").toLowerCase().trim();
+    if (!q) return t("ast_welcome");
+    if (/^(hi|hello|hey|hola|buenas|hallo|bonjour|salut|ciao|hoi)\b/.test(q) && q.length < 22) {
+      return t("ast_welcome");
+    }
+    const kb = window.CRACOMPLY_ASSISTANT_KB || [];
+    let best = null;
+    let bestScore = 0;
+    for (const entry of kb) {
+      let score = 0;
+      for (const kw of entry.keywords) {
+        if (q.includes(kw)) score += kw.length > 4 ? 2 : 1;
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        best = entry;
+      }
+    }
+    if (best && bestScore > 0) {
+      return best.answer(currentLang, lastScanContext) || best.answer("en", lastScanContext);
+    }
+    return t("ast_offtopic");
+  }
+
+  function initAssistant() {
+    const fab = document.getElementById("assistantFab");
+    const panel = document.getElementById("assistantPanel");
+    const closeBtn = document.getElementById("closeAssistantBtn");
+    const form = document.getElementById("assistantForm");
+    const input = document.getElementById("assistantInput");
+    const msgs = document.getElementById("assistantMessages");
+    if (!fab || !panel || !form || !msgs) return;
+
+    msgs.innerHTML = `<div class="msg bot">${escapeHtml(t("ast_welcome"))}</div>`;
+
+    const appendMsg = (text, who) => {
+      const div = document.createElement("div");
+      div.className = `msg ${who}`;
+      div.textContent = text;
+      msgs.appendChild(div);
+      msgs.scrollTop = msgs.scrollHeight;
     };
-    box.innerHTML = map[type] || map.default;
+
+    const handleAsk = (text) => {
+      const clean = text.trim();
+      if (!clean) return;
+      appendMsg(clean, "user");
+      const reply = answerAssistantQuestion(clean);
+      setTimeout(() => appendMsg(reply, "bot"), 120);
+    };
+
+    fab.addEventListener("click", () => {
+      panel.classList.toggle("hidden");
+      if (!panel.classList.contains("hidden")) input.focus();
+    });
+    if (closeBtn) closeBtn.addEventListener("click", () => panel.classList.add("hidden"));
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleAsk(input.value);
+      input.value = "";
+    });
+    document.querySelectorAll("#assistantQuick .quick-chip").forEach((chip) => {
+      chip.addEventListener("click", () => handleAsk(chip.textContent));
+    });
   }
 
   function updateAnnexVPreview() {
@@ -561,6 +549,7 @@
     loadKevDataset();
     updateClassifier();
     updateAnnexVPreview();
+    initAssistant();
 
     const checkoutBtn = document.getElementById("checkoutBtn");
     if (checkoutBtn) checkoutBtn.href = CHECKOUT_URL;
