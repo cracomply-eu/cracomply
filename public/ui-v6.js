@@ -21,7 +21,18 @@
       chkTitle: "Annex I Readiness Progress", chkSub: "{d} of {t} requirements marked complete",
       gFilterAll: "All", gTopicAll: "All topics", gTopicAnnex: "Annex V & VII", gTopicStack: "Frameworks & Stacks", gTopicSme: "SME & Art. 14", gSearch: "Search guides (e.g. Next.js, Annex VII, Spain)…", gCount: "Showing {n} of {t} guides",
       docPreviewBadge: "EU Declaration of Conformity · Annex V · Preview", copyBtn: "Copy preview", copiedBtn: "Copied!",
-      sessSave: "Save progress (.json)", sessLoad: "Restore progress", sessSaved: "Session file downloaded.", sessLoaded: "Progress restored ({n} items). Reloading…", sessBad: "Invalid CRAComply session file. Existing data kept intact." },
+      sessSave: "Save progress (.json)", sessLoad: "Restore progress", sessSaved: "Session file downloaded.", sessLoaded: "Progress restored ({n} items). Reloading…", sessBad: "Invalid CRAComply session file. Existing data kept intact.",
+      cmdTrigger: "Quick search…", cmdPlaceholder: "Jump to tool, guide, action, or language…", cmdEmpty: "No matching commands or guides.", cmdSecNav: "Workspace & Tools", cmdSecAct: "Quick Actions", cmdSecGuides: "EU CRA Guides (31)",
+      cmdActDemo: "Run npm Demo Scan", cmdActPriv: "Toggle Strictly Local Mode", cmdActTheme: "Toggle Light / Dark Theme",
+      rmTitle: "CRA Readiness Pipeline", rmStep1: "1. Scope & Class", rmStep2: "2. SBOM & KEV", rmStep3: "3. Annex I Checklist", rmStep4: "4. Annex V / VII", rmDone: "Ready", rmInProg: "In progress", rmPending: "Pending", rmOffline: "Local only",
+      archTitle: "Zero-Upload Privacy Architecture", archSub: "How your dependency manifests are processed locally in your browser", archN1: "Your Manifest / SBOM", archN1s: "10 formats · Lockfiles", archN2: "Local Browser Engine", archN2s: "SHA-256 · CycloneDX 1.6 · Licenses", archN3: "Optional OSV.dev Lookup", archN3s: "Pinned IDs only · 0 calls in Local Mode",
+      delivTitle: "Inside the €39 Pro Compliance Kit", delivSub: "Real offline deliverables generated locally — zero subscriptions, zero cloud lock-in",
+      deliv1t: "Annex VII Word Dossier (.docx)", deliv1s: "Structured EU technical documentation with TOC, risk matrix & legal notice",
+      deliv2t: "4-Sheet Compliance Excel (.xlsx)", deliv2s: "Requirements, remediation tasks, suppliers & governance decisions",
+      deliv3t: "OpenVEX v0.2 & CycloneDX 1.6", deliv3s: "Evidence-backed vulnerability statements & machine-readable SBOMs",
+      deliv4t: "Offline App + CI/CD CLI", deliv4s: "file:// multi-project workstation + local-first Python CLI & GitHub Action",
+      delivBtn: "Explore Interactive Pro Demo",
+      execKev: "Tracked CISA KEV", execFmt: "Manifest Formats", execLang: "EU Languages", execGuides: "CRA Guides" },
     es: { kevTitle: "Vulnerabilidades explotadas recientes", kevTracked: "en seguimiento", fmtLine: "Compatible con archivos de bloqueo de npm, PyPI, Go, Rust, PHP, Java y Ruby · CycloneDX · SPDX", viewAll: "Ver todo", howTitle: "Cómo funciona", today: "hoy", dAgo: "hace {n} d", ransom: "Ransomware", kevOffline: "Feed KEV no disponible sin conexión.",
       planTitle: "Plan de corrección", planSub: "Ordenado por riesgo · objetivo: la versión corregida más alta", byPkg: "Por paquete", allAdv: "Todos los avisos", upgradeTo: "Actualizar a", adv1: "1 aviso", advN: "{n} avisos", fixedIn: "Corregido en {v}", noFix: "Sin corrección publicada",
       vGood: "Saludable", vAttn: "Requiere atención", vCrit: "En riesgo", vUneval: "No evaluado", vPartial: "Cobertura parcial", vSum: "<b>{v}</b> avisos en <b>{p}</b> de {d} paquetes · <b>{ch}</b> críticos/altos · <b>{k}</b> explotados activamente", vNone: "Sin vulnerabilidades conocidas en {d} paquetes.", vOfflineSum: "Inventario analizado ({d} paquetes). Consulta OSV.dev y KEV omitida en modo solo local.", vFailSum: "Inventario analizado ({d} paquetes). Consulta de vulnerabilidades fallida — puntuación no disponible.", vPartSum: "Inventario analizado ({d} paquetes). Cobertura OSV/KEV parcial ({v} avisos vistos) — puntuación no disponible.",
@@ -31,7 +42,18 @@
       chkTitle: "Progreso de preparación Anexo I", chkSub: "{d} de {t} requisitos marcados como completos",
       gFilterAll: "Todas", gTopicAll: "Todos los temas", gTopicAnnex: "Anexo V y VII", gTopicStack: "Frameworks y Stacks", gTopicSme: "Pymes y Art. 14", gSearch: "Buscar guías (ej. Next.js, Anexo VII, España)…", gCount: "Mostrando {n} de {t} guías",
       docPreviewBadge: "Declaración UE de Conformidad · Anexo V · Vista previa", copyBtn: "Copiar vista previa", copiedBtn: "¡Copiado!",
-      sessSave: "Guardar progreso (.json)", sessLoad: "Cargar progreso", sessSaved: "Archivo de sesión descargado.", sessLoaded: "Progreso restaurado ({n} elementos). Recargando…", sessBad: "Archivo de sesión no válido. Tus datos actuales se mantienen intactos." },
+      sessSave: "Guardar progreso (.json)", sessLoad: "Cargar progreso", sessSaved: "Archivo de sesión descargado.", sessLoaded: "Progreso restaurado ({n} elementos). Recargando…", sessBad: "Archivo de sesión no válido. Tus datos actuales se mantienen intactos.",
+      cmdTrigger: "Búsqueda rápida…", cmdPlaceholder: "Ir a herramienta, guía, acción o idioma…", cmdEmpty: "No hay comandos ni guías que coincidan.", cmdSecNav: "Espacio y Herramientas", cmdSecAct: "Acciones rápidas", cmdSecGuides: "Guías CRA UE (31)",
+      cmdActDemo: "Ejecutar Demo npm", cmdActPriv: "Alternar Modo Solo Local", cmdActTheme: "Cambiar tema Claro / Oscuro",
+      rmTitle: "Ruta de preparación CRA", rmStep1: "1. Alcance y Clase", rmStep2: "2. SBOM y KEV", rmStep3: "3. Checklist Anexo I", rmStep4: "4. Expediente V / VII", rmDone: "Listo", rmInProg: "En curso", rmPending: "Pendiente", rmOffline: "Solo local",
+      archTitle: "Arquitectura de privacidad sin subidas", archSub: "Cómo se procesan tus manifiestos localmente en el navegador", archN1: "Tu Manifiesto / SBOM", archN1s: "10 formatos · Lockfiles", archN2: "Motor local en navegador", archN2s: "SHA-256 · CycloneDX 1.6 · Licencias", archN3: "Consulta OSV.dev opcional", archN3s: "Solo IDs fijados · 0 envíos en Solo Local",
+      delivTitle: "Qué incluye el Kit Pro de 39 €", delivSub: "Entregables offline reales generados en local — sin suscripciones ni dependencia en la nube",
+      deliv1t: "Expediente Word Anexo VII (.docx)", deliv1s: "Documentación técnica UE estructurada con índice, riesgos y aviso legal",
+      deliv2t: "Excel de cumplimiento 4 hojas (.xlsx)", deliv2s: "Requisitos, tareas de corrección, proveedores y registro de decisiones",
+      deliv3t: "OpenVEX v0.2 y CycloneDX 1.6", deliv3s: "Declaraciones de vulnerabilidad con evidencia y SBOM legible por máquina",
+      deliv4t: "App Offline + CLI CI/CD", deliv4s: "Estación multiproyecto file:// + CLI Python local-first y GitHub Action",
+      delivBtn: "Explorar Demo Interactiva Pro",
+      execKev: "KEV CISA en seguimiento", execFmt: "Formatos soportados", execLang: "Idiomas UE", execGuides: "Guías CRA" },
     de: { kevTitle: "Neu ausgenutzte Schwachstellen", kevTracked: "erfasst", fmtLine: "Unterstützt Lockfiles für npm, PyPI, Go, Rust, PHP, Java und Ruby · CycloneDX · SPDX", viewAll: "Alle anzeigen", howTitle: "So funktioniert's", today: "heute", dAgo: "vor {n} T.", ransom: "Ransomware", kevOffline: "KEV-Feed offline nicht verfügbar.",
       planTitle: "Behebungsplan", planSub: "Nach Risiko sortiert · Ziel: höchste behobene Version", byPkg: "Nach Paket", allAdv: "Alle Meldungen", upgradeTo: "Aktualisieren auf", adv1: "1 Meldung", advN: "{n} Meldungen", fixedIn: "Behoben in {v}", noFix: "Kein Fix veröffentlicht",
       vGood: "Unbedenklich", vAttn: "Handlungsbedarf", vCrit: "Gefährdet", vUneval: "Nicht geprüft", vPartial: "Teilweise Abdeckung", vSum: "<b>{v}</b> Meldungen in <b>{p}</b> von {d} Paketen · <b>{ch}</b> kritisch/hoch · <b>{k}</b> aktiv ausgenutzt", vNone: "Keine bekannten Schwachstellen in {d} Paketen.", vOfflineSum: "Inventar erfasst ({d} Pakete). OSV.dev- & KEV-Abfrage im Nur-Lokal-Modus ausgelassen.", vFailSum: "Inventar erfasst ({d} Pakete). Schwachstellenabfrage fehlgeschlagen — Wert nicht verfügbar.", vPartSum: "Inventar erfasst ({d} Pakete). Teilweise OSV/KEV-Abdeckung ({v} Meldungen) — Wert nicht verfügbar.",
@@ -41,7 +63,18 @@
       chkTitle: "Anhang-I-Fortschritt", chkSub: "{d} von {t} Anforderungen als erledigt markiert",
       gFilterAll: "Alle", gTopicAll: "Alle Themen", gTopicAnnex: "Anhang V & VII", gTopicStack: "Frameworks & Stacks", gTopicSme: "KMU & Art. 14", gSearch: "Leitfäden suchen (z. B. Next.js, Anhang VII)…", gCount: "{n} von {t} Leitfäden angezeigt",
       docPreviewBadge: "EU-Konformitätserklärung · Anhang V · Vorschau", copyBtn: "Vorschau kopieren", copiedBtn: "Kopiert!",
-      sessSave: "Fortschritt speichern (.json)", sessLoad: "Fortschritt laden", sessSaved: "Sitzungsdatei heruntergeladen.", sessLoaded: "Fortschritt wiederhergestellt ({n} Einträge). Lädt neu…", sessBad: "Ungültige Sitzungsdatei. Bestehende Daten bleiben unverändert." },
+      sessSave: "Fortschritt speichern (.json)", sessLoad: "Fortschritt laden", sessSaved: "Sitzungsdatei heruntergeladen.", sessLoaded: "Fortschritt wiederhergestellt ({n} Einträge). Lädt neu…", sessBad: "Ungültige Sitzungsdatei. Bestehende Daten bleiben unverändert.",
+      cmdTrigger: "Schnellsuche…", cmdPlaceholder: "Zu Tool, Leitfaden, Aktion oder Sprache springen…", cmdEmpty: "Keine passenden Befehle oder Leitfäden.", cmdSecNav: "Arbeitsbereich & Tools", cmdSecAct: "Schnellaktionen", cmdSecGuides: "EU-CRA-Leitfäden (31)",
+      cmdActDemo: "npm-Demo-Scan starten", cmdActPriv: "Nur-Lokal-Modus umschalten", cmdActTheme: "Hell / Dunkel umschalten",
+      rmTitle: "CRA-Vorbereitungspfad", rmStep1: "1. Klasse & Umfang", rmStep2: "2. SBOM & KEV", rmStep3: "3. Anhang I Checkliste", rmStep4: "4. Anhang V / VII", rmDone: "Bereit", rmInProg: "In Arbeit", rmPending: "Ausstehend", rmOffline: "Nur lokal",
+      archTitle: "Zero-Upload-Datenschutzarchitektur", archSub: "Wie Ihre Manifeste lokal im Browser verarbeitet werden", archN1: "Ihr Manifest / SBOM", archN1s: "10 Formate · Lockfiles", archN2: "Lokale Browser-Engine", archN2s: "SHA-256 · CycloneDX 1.6 · Lizenzen", archN3: "Optionale OSV.dev-Abfrage", archN3s: "Nur fixierte IDs · 0 Requests lokal",
+      delivTitle: "Inhalt des 39-€-Pro-Compliance-Kits", delivSub: "Echte Offline-Dokumente lokal erstellt — kein Abo, keine Cloud-Bindung",
+      deliv1t: "Anhang-VII-Word-Dossier (.docx)", deliv1s: "Strukturierte EU-Dokumentation mit Inhaltsverzeichnis & Risikomatrix",
+      deliv2t: "4-Blatt-Compliance-Excel (.xlsx)", deliv2s: "Anforderungen, Maßnahmen, Lieferanten & Entscheidungen",
+      deliv3t: "OpenVEX v0.2 & CycloneDX 1.6", deliv3s: "Nachweisbasierte Bewertungen & maschinenlesbare SBOMs",
+      deliv4t: "Offline-App + CI/CD-CLI", deliv4s: "file:// Multi-Projekt-Workbench + lokale Python-CLI & GitHub Action",
+      delivBtn: "Interaktive Pro-Demo öffnen",
+      execKev: "Erfasste CISA KEV", execFmt: "Manifest-Formate", execLang: "EU-Sprachen", execGuides: "CRA-Leitfäden" },
     fr: { kevTitle: "Vulnérabilités récemment exploitées", kevTracked: "suivies", fmtLine: "Prend en charge les lockfiles npm, PyPI, Go, Rust, PHP, Java et Ruby · CycloneDX · SPDX", viewAll: "Tout voir", howTitle: "Comment ça marche", today: "aujourd'hui", dAgo: "il y a {n} j", ransom: "Ransomware", kevOffline: "Flux KEV indisponible hors ligne.",
       planTitle: "Plan de correction", planSub: "Classé par risque · cible : la version corrigée la plus récente", byPkg: "Par paquet", allAdv: "Tous les avis", upgradeTo: "Passer à", adv1: "1 avis", advN: "{n} avis", fixedIn: "Corrigé en {v}", noFix: "Aucun correctif publié",
       vGood: "Sain", vAttn: "À surveiller", vCrit: "À risque", vUneval: "Non évalué", vPartial: "Couverture partielle", vSum: "<b>{v}</b> avis dans <b>{p}</b> paquets sur {d} · <b>{ch}</b> critiques/élevés · <b>{k}</b> activement exploités", vNone: "Aucune vulnérabilité connue dans {d} paquets.", vOfflineSum: "Inventaire analysé ({d} paquets). Requête OSV.dev et KEV omise en mode strictement local.", vFailSum: "Inventaire analysé ({d} paquets). Échec de la recherche de vulnérabilités — score indisponible.", vPartSum: "Inventaire analysé ({d} paquets). Couverture OSV/KEV partielle ({v} avis vus) — score indisponible.",
@@ -51,7 +84,18 @@
       chkTitle: "Progression Annexe I", chkSub: "{d} sur {t} exigences marquées complètes",
       gFilterAll: "Tous", gTopicAll: "Tous les thèmes", gTopicAnnex: "Annexe V & VII", gTopicStack: "Frameworks & Stacks", gTopicSme: "PME & Art. 14", gSearch: "Rechercher un guide (ex. Next.js, Annexe VII)…", gCount: "{n} sur {t} guides affichés",
       docPreviewBadge: "Déclaration UE de Conformité · Annexe V · Aperçu", copyBtn: "Copier l'aperçu", copiedBtn: "Copié !",
-      sessSave: "Sauvegarder (.json)", sessLoad: "Restaurer session", sessSaved: "Fichier de session téléchargé.", sessLoaded: "Progression restaurée ({n} éléments). Rechargement…", sessBad: "Fichier de session invalide. Vos données actuelles sont intactes." },
+      sessSave: "Sauvegarder (.json)", sessLoad: "Restaurer session", sessSaved: "Fichier de session téléchargé.", sessLoaded: "Progression restaurée ({n} éléments). Rechargement…", sessBad: "Fichier de session invalide. Vos données actuelles sont intactes.",
+      cmdTrigger: "Recherche rapide…", cmdPlaceholder: "Aller à un outil, guide, action ou langue…", cmdEmpty: "Aucune commande ou guide correspondant.", cmdSecNav: "Espace & Outils", cmdSecAct: "Actions rapides", cmdSecGuides: "Guides CRA UE (31)",
+      cmdActDemo: "Lancer la démo npm", cmdActPriv: "Basculer mode Strictement local", cmdActTheme: "Changer thème Clair / Sombre",
+      rmTitle: "Parcours de préparation CRA", rmStep1: "1. Portée & Classe", rmStep2: "2. SBOM & KEV", rmStep3: "3. Checklist Annexe I", rmStep4: "4. Dossier V / VII", rmDone: "Prêt", rmInProg: "En cours", rmPending: "En attente", rmOffline: "Local seul",
+      archTitle: "Architecture de confidentialité zéro envoi", archSub: "Traitement local de vos manifestes dans le navigateur", archN1: "Votre Manifeste / SBOM", archN1s: "10 formats · Lockfiles", archN2: "Moteur local navigateur", archN2s: "SHA-256 · CycloneDX 1.6 · Licences", archN3: "Requête OSV.dev optionnelle", archN3s: "IDs figés seuls · 0 envoi en local",
+      delivTitle: "Contenu du Kit Pro à 39 €", delivSub: "Livrables hors ligne générés localement — sans abonnement ni cloud",
+      deliv1t: "Dossier Word Annexe VII (.docx)", deliv1s: "Documentation technique UE structurée avec sommaire & risques",
+      deliv2t: "Excel Conformité 4 feuilles (.xlsx)", deliv2s: "Exigences, actions correctives, fournisseurs & décisions",
+      deliv3t: "OpenVEX v0.2 & CycloneDX 1.6", deliv3s: "Attestations de vulnérabilité étayées & SBOM standard",
+      deliv4t: "App Offline + CLI CI/CD", deliv4s: "Poste multi-projets file:// + CLI Python locale & GitHub Action",
+      delivBtn: "Explorer la Démo Interactive Pro",
+      execKev: "CISA KEV suivis", execFmt: "Formats supportés", execLang: "Langues UE", execGuides: "Guides CRA" },
     it: { kevTitle: "Vulnerabilità sfruttate di recente", kevTracked: "monitorate", fmtLine: "Supporta lockfile npm, PyPI, Go, Rust, PHP, Java e Ruby · CycloneDX · SPDX", viewAll: "Vedi tutto", howTitle: "Come funziona", today: "oggi", dAgo: "{n} g fa", ransom: "Ransomware", kevOffline: "Feed KEV non disponibile offline.",
       planTitle: "Piano di correzione", planSub: "Ordinato per rischio · obiettivo: la versione corretta più alta", byPkg: "Per pacchetto", allAdv: "Tutti gli avvisi", upgradeTo: "Aggiorna a", adv1: "1 avviso", advN: "{n} avvisi", fixedIn: "Corretto in {v}", noFix: "Nessuna correzione pubblicata",
       vGood: "Sano", vAttn: "Richiede attenzione", vCrit: "A rischio", vUneval: "Non valutato", vPartial: "Copertura parziale", vSum: "<b>{v}</b> avvisi in <b>{p}</b> di {d} pacchetti · <b>{ch}</b> critici/alti · <b>{k}</b> sfruttati attivamente", vNone: "Nessuna vulnerabilità nota in {d} pacchetti.", vOfflineSum: "Inventario analizzato ({d} pacchetti). Ricerca OSV.dev e KEV omessa in modalità solo locale.", vFailSum: "Inventario analizzato ({d} pacchetti). Ricerca vulnerabilità fallita — punteggio non disponibile.", vPartSum: "Inventario analizzato ({d} pacchetti). Copertura OSV/KEV parziale ({v} avvisi) — punteggio non disponibile.",
@@ -61,7 +105,18 @@
       chkTitle: "Avanzamento Allegato I", chkSub: "{d} di {t} requisiti completati",
       gFilterAll: "Tutte", gTopicAll: "Tutti i temi", gTopicAnnex: "Allegato V & VII", gTopicStack: "Framework & Stack", gTopicSme: "PMI & Art. 14", gSearch: "Cerca guide (es. Next.js, Allegato VII)…", gCount: "Mostrate {n} di {t} guide",
       docPreviewBadge: "Dichiarazione UE di Conformità · Allegato V · Anteprima", copyBtn: "Copia anteprima", copiedBtn: "Copiato!",
-      sessSave: "Salva progressi (.json)", sessLoad: "Ripristina progressi", sessSaved: "File di sessione scaricato.", sessLoaded: "Progressi ripristinati ({n} elementi). Ricaricamento…", sessBad: "File di sessione non valido. I dati esistenti restano intatti." },
+      sessSave: "Salva progressi (.json)", sessLoad: "Ripristina progressi", sessSaved: "File di sessione scaricato.", sessLoaded: "Progressi ripristinati ({n} elementi). Ricaricamento…", sessBad: "File di sessione non valido. I dati esistenti restano intatti.",
+      cmdTrigger: "Ricerca rapida…", cmdPlaceholder: "Vai a strumento, guida, azione o lingua…", cmdEmpty: "Nessun comando o guida corrispondente.", cmdSecNav: "Area di lavoro & Strumenti", cmdSecAct: "Azioni rapide", cmdSecGuides: "Guide CRA UE (31)",
+      cmdActDemo: "Avvia Demo npm", cmdActPriv: "Attiva/Disattiva Solo Locale", cmdActTheme: "Cambia tema Chiaro / Scuro",
+      rmTitle: "Percorso di preparazione CRA", rmStep1: "1. Classe & Ambito", rmStep2: "2. SBOM & KEV", rmStep3: "3. Checklist Allegato I", rmStep4: "4. Fascicolo V / VII", rmDone: "Pronto", rmInProg: "In corso", rmPending: "In attesa", rmOffline: "Solo locale",
+      archTitle: "Architettura privacy zero-upload", archSub: "Come i tuoi manifest vengono elaborati localmente nel browser", archN1: "Tuo Manifest / SBOM", archN1s: "10 formati · Lockfile", archN2: "Motore locale browser", archN2s: "SHA-256 · CycloneDX 1.6 · Licenze", archN3: "Query OSV.dev opzionale", archN3s: "Solo ID fissati · 0 invii in locale",
+      delivTitle: "Contenuto del Kit Pro da 39 €", delivSub: "Documenti offline reali generati in locale — nessun abbonamento",
+      deliv1t: "Fascicolo Word Allegato VII (.docx)", deliv1s: "Documentazione tecnica UE strutturata con indice e rischi",
+      deliv2t: "Excel Conformità 4 fogli (.xlsx)", deliv2s: "Requisiti, attività di correzione, fornitori e decisioni",
+      deliv3t: "OpenVEX v0.2 & CycloneDX 1.6", deliv3s: "Dichiarazioni di vulnerabilità con evidenze e SBOM standard",
+      deliv4t: "App Offline + CLI CI/CD", deliv4s: "Workstation multi-progetto file:// + CLI Python locale e GitHub Action",
+      delivBtn: "Esplora Demo Interattiva Pro",
+      execKev: "CISA KEV monitorati", execFmt: "Formati supportati", execLang: "Lingue UE", execGuides: "Guide CRA" },
     nl: { kevTitle: "Recent misbruikte kwetsbaarheden", kevTracked: "gevolgd", fmtLine: "Ondersteunt lockfiles voor npm, PyPI, Go, Rust, PHP, Java en Ruby · CycloneDX · SPDX", viewAll: "Alles bekijken", howTitle: "Hoe het werkt", today: "vandaag", dAgo: "{n}d geleden", ransom: "Ransomware", kevOffline: "KEV-feed offline niet beschikbaar.",
       planTitle: "Herstelplan", planSub: "Gesorteerd op risico · doel: de hoogste opgeloste versie", byPkg: "Per pakket", allAdv: "Alle meldingen", upgradeTo: "Upgrade naar", adv1: "1 melding", advN: "{n} meldingen", fixedIn: "Opgelost in {v}", noFix: "Geen fix gepubliceerd",
       vGood: "Gezond", vAttn: "Aandacht nodig", vCrit: "Risico", vUneval: "Niet geëvalueerd", vPartial: "Gedeeltelijke dekking", vSum: "<b>{v}</b> meldingen in <b>{p}</b> van {d} pakketten · <b>{ch}</b> kritiek/hoog · <b>{k}</b> actief misbruikt", vNone: "Geen bekende kwetsbaarheden in {d} pakketten.", vOfflineSum: "Inventaris verwerkt ({d} pakketten). OSV.dev- & KEV-controle overgeslagen in alleen-lokaalmodus.", vFailSum: "Inventaris verwerkt ({d} pakketten). Kwetsbaarheidscontrole mislukt — score niet beschikbaar.", vPartSum: "Inventaris verwerkt ({d} pakketten). Gedeeltelijke OSV/KEV-dekking ({v} meldingen) — score niet beschikbaar.",
@@ -71,7 +126,18 @@
       chkTitle: "Voortgang Bijlage I", chkSub: "{d} van {t} vereisten afgevinkt",
       gFilterAll: "Alle", gTopicAll: "Alle thema's", gTopicAnnex: "Bijlage V & VII", gTopicStack: "Frameworks & Stacks", gTopicSme: "MKB & Art. 14", gSearch: "Zoek gidsen (bijv. Next.js, Bijlage VII)…", gCount: "{n} van {t} gidsen weergegeven",
       docPreviewBadge: "EU-Conformiteitsverklaring · Bijlage V · Voorbeeld", copyBtn: "Kopieer voorbeeld", copiedBtn: "Gekopieerd!",
-      sessSave: "Voortgang opslaan (.json)", sessLoad: "Voortgang laden", sessSaved: "Sessiebestand gedownload.", sessLoaded: "Voortgang hersteld ({n} items). Herladen…", sessBad: "Ongeldig sessiebestand. Bestaande gegevens blijven behouden." }
+      sessSave: "Voortgang opslaan (.json)", sessLoad: "Voortgang laden", sessSaved: "Sessiebestand gedownload.", sessLoaded: "Voortgang hersteld ({n} items). Herladen…", sessBad: "Ongeldig sessiebestand. Bestaande gegevens blijven behouden.",
+      cmdTrigger: "Snel zoeken…", cmdPlaceholder: "Ga naar tool, gids, actie of taal…", cmdEmpty: "Geen overeenkomende opdrachten of gidsen.", cmdSecNav: "Werkruimte & Tools", cmdSecAct: "Snelle acties", cmdSecGuides: "EU CRA-gidsen (31)",
+      cmdActDemo: "Start npm-demoscan", cmdActPriv: "Alleen-lokaalmodus wisselen", cmdActTheme: "Licht / Donker thema wisselen",
+      rmTitle: "CRA-voorbereidingstraject", rmStep1: "1. Klasse & Bereik", rmStep2: "2. SBOM & KEV", rmStep3: "3. Checklist Bijlage I", rmStep4: "4. Dossier V / VII", rmDone: "Gereed", rmInProg: "Bezig", rmPending: "Openstaand", rmOffline: "Alleen lokaal",
+      archTitle: "Zero-upload privacy-architectuur", archSub: "Hoe uw manifesten lokaal in de browser worden verwerkt", archN1: "Uw Manifest / SBOM", archN1s: "10 formaten · Lockfiles", archN2: "Lokale browser-engine", archN2s: "SHA-256 · CycloneDX 1.6 · Licenties", archN3: "Optionele OSV.dev-query", archN3s: "Alleen vaste ID's · 0 verzoeken lokaal",
+      delivTitle: "Inhoud van de €39 Pro Compliance Kit", delivSub: "Echte offline bestanden lokaal gegenereerd — geen abonnement",
+      deliv1t: "Bijlage VII Word-dossier (.docx)", deliv1s: "Gestructureerde EU-documentatie met inhoudsopgave & risico's",
+      deliv2t: "4-blads Compliance Excel (.xlsx)", deliv2s: "Vereisten, hersteltaken, leveranciers & beslissingen",
+      deliv3t: "OpenVEX v0.2 & CycloneDX 1.6", deliv3s: "Onderbouwde kwetsbaarheidsverklaringen & standaard SBOM",
+      deliv4t: "Offline App + CI/CD CLI", deliv4s: "file:// multi-projectwerkplek + lokale Python-CLI & GitHub Action",
+      delivBtn: "Interactieve Pro-demo openen",
+      execKev: "Gevolgde CISA KEV", execFmt: "Manifestformaten", execLang: "EU-talen", execGuides: "CRA-gidsen" }
   };
   function lang() { var s = $("#langSelect"); var l = (s && s.value) || document.documentElement.lang || "en"; return T[l] ? l : "en"; }
   function L(k, v) {
@@ -554,7 +620,7 @@
     btn.addEventListener("click", function () {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(pre.textContent || "").then(function () {
-          btn.textContent = L("copiedBtn"); setTimeout(syncDoc, 1600);
+          btn.textContent = L("copiedBtn"); fxToast(L("copiedBtn"), false); setTimeout(syncDoc, 1600);
         }).catch(function () {});
       }
     });
@@ -577,6 +643,7 @@
     function syncSess() { btnSave.textContent = L("sessSave"); btnLoad.textContent = L("sessLoad"); }
     function flash(txt, isErr) {
       msgEl.textContent = txt; msgEl.classList.toggle("err", !!isErr); msgEl.style.display = "block";
+      fxToast(txt, !!isErr);
       setTimeout(function () { msgEl.style.display = "none"; }, 4500);
     }
     btnSave.addEventListener("click", function () {
@@ -620,6 +687,232 @@
     foot.appendChild(fileIn); foot.appendChild(msgEl);
     rerender.push(syncSess);
     syncSess();
+  });
+
+  /* ---------- 13. Enterprise Toast Notification Helper ---------- */
+  var fxToastEl = null, fxToastTimer = 0;
+  function fxToast(msg, isErr) {
+    safe(function () {
+      if (!fxToastEl) { fxToastEl = h("div", "fx-toast"); fxToastEl.setAttribute("role", "status"); fxToastEl.setAttribute("aria-live", "polite"); document.body.appendChild(fxToastEl); }
+      fxToastEl.textContent = msg;
+      fxToastEl.classList.toggle("err", !!isErr);
+      fxToastEl.classList.add("show");
+      clearTimeout(fxToastTimer);
+      fxToastTimer = setTimeout(function () { fxToastEl.classList.remove("show"); }, 3200);
+    });
+  }
+
+  /* ---------- 14. Global Command Palette (Ctrl+K / Cmd+K) + Topbar Quick Search ---------- */
+  safe(function () {
+    var nav = $(".topbar .nav") || $(".topbar-inner");
+    if (!nav) return;
+    var trig = h("button", "nav-btn fx-cmd-trig"); trig.type = "button"; trig.id = "fxCmdTrigger";
+    var trigTxt = h("span", "fx-cmd-trig-txt"), kbd = h("kbd", "fx-kbd", (navigator.platform && /Mac/i.test(navigator.platform)) ? "⌘K" : "Ctrl K");
+    trig.appendChild(trigTxt); trig.appendChild(kbd);
+    nav.insertBefore(trig, nav.firstChild);
+
+    var overlay = h("div", "fx-cmd-overlay hidden"), modal = h("div", "fx-cmd-modal"), inputWrap = h("div", "fx-cmd-inwrap"), inp = h("input", "fx-cmd-input"), escKbd = h("kbd", "fx-kbd", "ESC"), listEl = h("div", "fx-cmd-list");
+    overlay.setAttribute("role", "dialog"); overlay.setAttribute("aria-modal", "true");
+    inp.type = "search"; inp.autocomplete = "off"; inp.spellcheck = false;
+    inputWrap.appendChild(inp); inputWrap.appendChild(escKbd);
+    modal.appendChild(inputWrap); modal.appendChild(listEl); overlay.appendChild(modal);
+    document.body.appendChild(overlay);
+
+    var items = [], activeIdx = 0;
+    function collectItems() {
+      var out = [];
+      /* Views */
+      $$(".sb-item[data-view]").forEach(function (b) {
+        out.push({ sec: "cmdSecNav", label: b.textContent.trim(), badge: "View", run: function () { b.click(); } });
+      });
+      /* Workspace tabs */
+      $$("#view-workspace .tab-btn[data-tab]").forEach(function (b) {
+        out.push({ sec: "cmdSecNav", label: b.textContent.trim(), badge: "Tool", run: function () { goView("view-workspace"); b.click(); } });
+      });
+      /* Quick actions */
+      out.push({ sec: "cmdSecAct", label: L("cmdActDemo"), badge: "Action", run: function () { goView("view-scanner"); var d = $("#demoScanBtn"); if (d) d.click(); } });
+      out.push({ sec: "cmdSecAct", label: L("cmdActPriv"), badge: "Privacy", run: function () { var p = $("#privacyModeBtn"); if (p) p.click(); } });
+      out.push({ sec: "cmdSecAct", label: L("cmdActTheme"), badge: "UI", run: function () { var t = $("#themeToggleBtn"); if (t) t.click(); } });
+      out.push({ sec: "cmdSecAct", label: L("sessSave"), badge: "JSON", run: function () { var s = $("#fxSessionSaveBtn"); if (s) s.click(); } });
+      out.push({ sec: "cmdSecAct", label: L("sessLoad"), badge: "JSON", run: function () { var l = $("#fxSessionLoadBtn"); if (l) l.click(); } });
+      /* All 31 guides */
+      $$("#tab-guides .guide-link").forEach(function (a) {
+        var sp = a.querySelector("span"), tg = a.querySelector(".mono-tag");
+        out.push({ sec: "cmdSecGuides", label: sp ? sp.textContent.trim() : a.textContent.trim(), badge: tg ? tg.textContent.trim() : "EN", run: function () { window.location.href = a.getAttribute("href"); } });
+      });
+      return out;
+    }
+
+    function renderList() {
+      var q = inp.value.trim().toLowerCase();
+      var all = collectItems();
+      items = q ? all.filter(function (it) { return it.label.toLowerCase().indexOf(q) !== -1 || it.badge.toLowerCase().indexOf(q) !== -1; }).slice(0, 18) : all.slice(0, 14);
+      if (activeIdx >= items.length) activeIdx = 0;
+      listEl.textContent = "";
+      if (!items.length) { listEl.appendChild(h("div", "fx-cmd-empty", L("cmdEmpty"))); return; }
+      var lastSec = "";
+      items.forEach(function (it, idx) {
+        if (it.sec !== lastSec) { lastSec = it.sec; listEl.appendChild(h("div", "fx-cmd-sec", L(it.sec))); }
+        var row = h("button", "fx-cmd-item" + (idx === activeIdx ? " on" : "")); row.type = "button";
+        row.appendChild(h("span", "fx-cmd-lbl", it.label));
+        row.appendChild(h("span", "mono-tag", it.badge));
+        row.addEventListener("mouseenter", function () { activeIdx = idx; $$(".fx-cmd-item", listEl).forEach(function (el, j) { el.classList.toggle("on", j === idx); }); });
+        row.addEventListener("click", function () { closeCmd(); it.run(); });
+        listEl.appendChild(row);
+      });
+    }
+    function openCmd() { overlay.classList.remove("hidden"); inp.value = ""; activeIdx = 0; renderList(); setTimeout(function () { inp.focus(); }, 20); }
+    function closeCmd() { overlay.classList.add("hidden"); }
+
+    trig.addEventListener("click", openCmd);
+    overlay.addEventListener("click", function (e) { if (e.target === overlay) closeCmd(); });
+    inp.addEventListener("input", function () { activeIdx = 0; renderList(); });
+    document.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && String(e.key).toLowerCase() === "k") { e.preventDefault(); if (overlay.classList.contains("hidden")) openCmd(); else closeCmd(); return; }
+      if (overlay.classList.contains("hidden")) return;
+      if (e.key === "Escape") { e.preventDefault(); closeCmd(); }
+      else if (e.key === "ArrowDown" && items.length) { e.preventDefault(); activeIdx = (activeIdx + 1) % items.length; renderList(); }
+      else if (e.key === "ArrowUp" && items.length) { e.preventDefault(); activeIdx = (activeIdx - 1 + items.length) % items.length; renderList(); }
+      else if (e.key === "Enter" && items[activeIdx]) { e.preventDefault(); var fn = items[activeIdx].run; closeCmd(); fn(); }
+    });
+    function syncCmd() { trigTxt.textContent = L("cmdTrigger"); inp.placeholder = L("cmdPlaceholder"); }
+    rerender.push(syncCmd); syncCmd();
+  });
+
+  /* ---------- 15. Unified 4-Step Enterprise CRA Readiness Pipeline in Tools ---------- */
+  safe(function () {
+    var ws = $("#view-workspace .container"); if (!ws) return;
+    var headRow = $(".section-head-row", ws);
+    var pipe = h("div", "fx-roadmap");
+    if (headRow && headRow.nextSibling) ws.insertBefore(pipe, headRow.nextSibling);
+    else ws.insertBefore(pipe, ws.firstChild);
+
+    function drawPipeline() {
+      pipe.textContent = "";
+      var scan = window.CRACOMPLY_LAST_SCAN ? window.CRACOMPLY_LAST_SCAN() : null;
+      var boxes = $$('#tab-checklist input[type="checkbox"]');
+      var chkTotal = boxes.length || 10, chkDone = boxes.filter(function (b) { return b.checked; }).length;
+      var wizDone = false;
+      try { wizDone = !!localStorage.getItem("cracomply_v5_wizard"); } catch (e) {}
+      var pvComp = $("#pvCompany"), pvDone = !!(pvComp && pvComp.value && pvComp.value.trim() && pvComp.value.trim() !== "Acme Software S.L.");
+
+      var s2State = !scan ? "pending" : ((scan.evaluation && scan.evaluation.overallStatus === "complete") ? "done" : "prog");
+      var s2Txt = !scan ? L("rmPending") : ((scan.evaluation && scan.evaluation.overallStatus === "omitted_offline") ? L("rmOffline") : (s2State === "done" ? L("rmDone") : L("rmInProg")));
+
+      var steps = [
+        { k: "rmStep1", st: wizDone ? "done" : "pending", txt: wizDone ? L("rmDone") : L("rmPending"), go: function () { var b = $('.tab-btn[data-tab="tab-wizard"]'); if (b) b.click(); } },
+        { k: "rmStep2", st: s2State, txt: s2Txt, go: function () { goView("view-scanner"); } },
+        { k: "rmStep3", st: chkDone >= chkTotal ? "done" : (chkDone > 0 ? "prog" : "pending"), txt: chkDone + "/" + chkTotal, go: function () { var b = $('.tab-btn[data-tab="tab-checklist"]'); if (b) b.click(); } },
+        { k: "rmStep4", st: pvDone ? "done" : "pending", txt: pvDone ? L("rmDone") : L("rmPending"), go: function () { var b = $('.tab-btn[data-tab="tab-preview"]'); if (b) b.click(); } }
+      ];
+      steps.forEach(function (s) {
+        var btn = h("button", "fx-rm-step st-" + s.st); btn.type = "button";
+        var dot = h("span", "fx-rm-dot");
+        var inf = h("div", "fx-rm-inf");
+        inf.appendChild(h("strong", "", L(s.k)));
+        inf.appendChild(h("small", "", s.txt));
+        btn.appendChild(dot); btn.appendChild(inf);
+        btn.addEventListener("click", s.go);
+        pipe.appendChild(btn);
+      });
+    }
+    window.addEventListener("cracomply:scan-updated", function () { setTimeout(drawPipeline, 50); });
+    document.addEventListener("change", function (e) { if (e.target && e.target.closest && e.target.closest("#tab-checklist, #tab-preview, #tab-wizard")) setTimeout(drawPipeline, 40); });
+    rerender.push(drawPipeline);
+    setTimeout(drawPipeline, 150);
+  });
+
+  /* ---------- 16. Overview Executive Telemetry Strip + Pure-SVG Privacy Architecture ---------- */
+  safe(function () {
+    var ov = $("#view-overview .container"); if (!ov) return;
+    var execStrip = h("div", "fx-exec-strip");
+    var archCard = h("div", "fx-arch-card");
+    ov.appendChild(execStrip);
+    ov.appendChild(archCard);
+
+    var kevCountText = "1,800+";
+    function drawOverviewEnterprise() {
+      execStrip.textContent = "";
+      var statEl = $("#kevTotalStat");
+      if (statEl && /^\d+$/.test(statEl.textContent.trim())) kevCountText = statEl.textContent.trim();
+      var metrics = [
+        { val: kevCountText, k: "execKev", go: function () { goView("view-workspace"); var t = $('.tab-btn[data-tab="tab-kev"]'); if (t) t.click(); } },
+        { val: "10", k: "execFmt", go: function () { goView("view-scanner"); } },
+        { val: "6", k: "execLang", go: function () { var s = $("#langSelect"); if (s) s.focus(); } },
+        { val: "31", k: "execGuides", go: function () { goView("view-workspace"); var t = $('.tab-btn[data-tab="tab-guides"]'); if (t) t.click(); } }
+      ];
+      metrics.forEach(function (m) {
+        var b = h("button", "fx-exec-card"); b.type = "button";
+        b.appendChild(h("strong", "mono", m.val));
+        b.appendChild(h("span", "", L(m.k)));
+        b.addEventListener("click", m.go);
+        execStrip.appendChild(b);
+      });
+
+      archCard.textContent = "";
+      var head = h("div", "fx-arch-head");
+      head.appendChild(h("h3", "", L("archTitle")));
+      head.appendChild(h("p", "muted small", L("archSub")));
+      archCard.appendChild(head);
+
+      var flow = h("div", "fx-arch-flow");
+      var arrow = '<svg class="fx-arch-arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>';
+      var nodes = [
+        { t: L("archN1"), s: L("archN1s"), ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>' },
+        { t: L("archN2"), s: L("archN2s"), hi: true, ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' },
+        { t: L("archN3"), s: L("archN3s"), ico: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>' }
+      ];
+      nodes.forEach(function (nd, i) {
+        if (i > 0) flow.insertAdjacentHTML("beforeend", arrow);
+        var card = h("div", "fx-arch-node" + (nd.hi ? " hi" : ""));
+        var ic = h("div", "fx-arch-ico"); ic.innerHTML = nd.ico;
+        var tx = h("div"); tx.appendChild(h("strong", "", nd.t)); tx.appendChild(h("small", "", nd.s));
+        card.appendChild(ic); card.appendChild(tx);
+        flow.appendChild(card);
+      });
+      archCard.appendChild(flow);
+    }
+    var statObs = $("#kevTotalStat");
+    if (statObs && window.MutationObserver) new MutationObserver(drawOverviewEnterprise).observe(statObs, { childList: true, characterData: true, subtree: true });
+    rerender.push(drawOverviewEnterprise);
+    setTimeout(drawOverviewEnterprise, 150);
+  });
+
+  /* ---------- 17. Pro Kit Visual Deliverables Showcase Gallery on Pricing ---------- */
+  safe(function () {
+    var pr = $("#view-pricing .container"); if (!pr) return;
+    var cmp = $(".cmp-card", pr);
+    var gal = h("div", "fx-deliverables");
+    if (cmp) pr.insertBefore(gal, cmp);
+    else pr.appendChild(gal);
+
+    var MOCKS = [
+      '<div class="fx-mock fx-mock-doc"><div class="fx-m-bar"></div><div class="fx-m-l w80"></div><div class="fx-m-l w60"></div><div class="fx-m-tbl"><i></i><i></i><i></i><i></i></div></div>',
+      '<div class="fx-mock fx-mock-xls"><div class="fx-m-tabs"><span>Req</span><span>Tasks</span><span>Vendors</span><span>Dec</span></div><div class="fx-m-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>',
+      '<div class="fx-mock fx-mock-json"><span>"bomFormat": "CycloneDX"</span><span>"specVersion": "1.6"</span><span>"status": "affected"</span></div>',
+      '<div class="fx-mock fx-mock-cli"><span>$ cra_audit_cli.py --offline</span><span class="ok">SBOM + SHA-256 OK</span><span>file:// Workstation</span></div>'
+    ];
+    function drawGallery() {
+      gal.textContent = "";
+      var head = h("div", "fx-deliv-head");
+      var tx = h("div"); tx.appendChild(h("h3", "", L("delivTitle"))); tx.appendChild(h("p", "muted small", L("delivSub")));
+      var cta = h("button", "btn btn-emerald btn-sm", L("delivBtn")); cta.type = "button";
+      cta.addEventListener("click", function () { var d = $("#openProDemoBtn"); if (d) d.click(); });
+      head.appendChild(tx); head.appendChild(cta);
+      gal.appendChild(head);
+
+      var grid = h("div", "fx-deliv-grid");
+      [["deliv1t", "deliv1s"], ["deliv2t", "deliv2s"], ["deliv3t", "deliv3s"], ["deliv4t", "deliv4s"]].forEach(function (d, i) {
+        var card = h("div", "fx-deliv-card");
+        card.insertAdjacentHTML("beforeend", MOCKS[i]);
+        card.appendChild(h("strong", "", L(d[0])));
+        card.appendChild(h("small", "", L(d[1])));
+        grid.appendChild(card);
+      });
+      gal.appendChild(grid);
+    }
+    rerender.push(drawGallery);
+    drawGallery();
   });
 
   /* ---------- language switch: rebuild what this file owns ---------- */
