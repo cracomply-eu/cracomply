@@ -31,10 +31,12 @@ class TestPublicDistribution(unittest.TestCase):
         self.assertGreater(kev.get("totalCount", 0), 100)
         self.assertEqual(len(kev.get("cveIds", [])), kev.get("totalCount"))
 
-        # Guides present, clean UTF-8, valid links
+        # Guides present, clean UTF-8, valid links, and zero orphan guides from index.html
+        idx_html = (PUBLIC / "index.html").read_text(encoding="utf-8")
         guides = sorted((PUBLIC / "guides").glob("*.html"))
         self.assertEqual(len(guides), 31)
         for g in guides:
+            self.assertIn(f'href="guides/{g.name}"', idx_html, f"Orphan guide not linked from index.html: {g.name}")
             txt = g.read_text(encoding="utf-8")
             self.assertFalse(MOJIBAKE_RE.search(txt), f"Mojibake in {g.name}")
             m_lang = re.search(r'<html lang="([a-z]{2})">', txt)

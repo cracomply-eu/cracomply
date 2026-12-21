@@ -23,9 +23,10 @@
 - In **Connected** mode, package names, ecosystems, and pinned versions from your manifests are queried against `api.osv.dev` (public/private package names cannot be distinguished automatically from manifest fields alone; use Strictly Local mode or CLI `--exclude-pattern` / `.cracomply-exclude` for internal scopes).
 - The public web app includes `manifest.webmanifest`, but does not currently register a Service Worker for offline page reload without network.
 
-## Public Automations (Status)
-- **Prepared locally, pending remote activation:** `.github/workflows/daily-update.yml` (strictly validated CISA KEV refresh + SEO/sitemap/RSS staging with atomic rollback) and `.github/workflows/weekly-report.yml` (operational health report reading `VERSION`, without requiring `dist/`).
-- **External services not yet activated:** live Cloudflare Web Analytics, Google Search Console indexing, Polar live checkout/delivery verification, and external failure alerting hooks.
+## Public Automations & Live Deployment
+- **Live Web App:** `https://cracomply.pages.dev/` (deployed via Cloudflare Pages from this clean public repository, including 31 multilingual EU CRA & ecosystem guides and a 32-URL `sitemap.xml`).
+- **Active GitHub Actions:** `.github/workflows/daily-update.yml` (strictly validated daily CISA KEV refresh + SEO/sitemap/RSS staging with atomic rollback) and `.github/workflows/weekly-report.yml` (weekly operational health report reading `VERSION`, without requiring `dist/`).
+- **Analytics & Indexing:** Cookieless Cloudflare Web Analytics enabled on Cloudflare Pages; `sitemap.xml` submitted to Google Search Console and Bing Webmaster Tools. Optional Pro Kit checkout/delivery is hosted on Polar.sh.
 
 ## Quick Local Run (Public Web)
 ```bash
