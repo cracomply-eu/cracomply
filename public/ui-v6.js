@@ -16,32 +16,62 @@
       planTitle: "Fix plan", planSub: "Ranked by risk · target is the highest fixed version", byPkg: "By package", allAdv: "All advisories", upgradeTo: "Upgrade to", adv1: "1 advisory", advN: "{n} advisories", fixedIn: "Fixed in {v}", noFix: "No fix published",
       vGood: "Healthy", vAttn: "Needs attention", vCrit: "At risk", vUneval: "Not evaluated", vPartial: "Partial coverage", vSum: "<b>{v}</b> advisories in <b>{p}</b> of {d} packages · <b>{ch}</b> critical/high · <b>{k}</b> actively exploited", vNone: "No known vulnerabilities in {d} packages.", vOfflineSum: "Inventory parsed ({d} packages). OSV.dev & KEV lookup omitted in Strictly Local Mode.", vFailSum: "Inventory parsed ({d} packages). Vulnerability lookup failed — score unavailable.", vPartSum: "Inventory parsed ({d} packages). Partial OSV/KEV coverage ({v} advisories seen so far) — score unavailable.",
       sevCritical: "Critical", sevHigh: "High", sevMedium: "Medium", sevLow: "Low", gMonitor: "Monitor", gAssess: "Assess", gDocument: "Document", gLearn: "Learn", localData: "Local data",
-      all: "All", search: "Filter package or CVE…", none: "No findings match this filter." },
+      all: "All", search: "Filter package or CVE…", none: "No findings match this filter.",
+      vizCovTitle: "Scan coverage", vizCovEval: "{e}/{t} pinned evaluated", vizSevTitle: "Vulnerability risk mix", vizSevClean: "0 findings (clean)", vizSevUneval: "Not evaluated", vizLicTitle: "License profile", vizLicPerm: "Permissive", vizLicCopy: "Copyleft", vizLicUnk: "Review/Unknown",
+      chkTitle: "Annex I Readiness Progress", chkSub: "{d} of {t} requirements marked complete",
+      gFilterAll: "All", gTopicAll: "All topics", gTopicAnnex: "Annex V & VII", gTopicStack: "Frameworks & Stacks", gTopicSme: "SME & Art. 14", gSearch: "Search guides (e.g. Next.js, Annex VII, Spain)…", gCount: "Showing {n} of {t} guides",
+      docPreviewBadge: "EU Declaration of Conformity · Annex V · Preview", copyBtn: "Copy preview", copiedBtn: "Copied!",
+      sessSave: "Save progress (.json)", sessLoad: "Restore progress", sessSaved: "Session file downloaded.", sessLoaded: "Progress restored ({n} items). Reloading…", sessBad: "Invalid CRAComply session file. Existing data kept intact." },
     es: { kevTitle: "Vulnerabilidades explotadas recientes", kevTracked: "en seguimiento", fmtLine: "Compatible con archivos de bloqueo de npm, PyPI, Go, Rust, PHP, Java y Ruby · CycloneDX · SPDX", viewAll: "Ver todo", howTitle: "Cómo funciona", today: "hoy", dAgo: "hace {n} d", ransom: "Ransomware", kevOffline: "Feed KEV no disponible sin conexión.",
       planTitle: "Plan de corrección", planSub: "Ordenado por riesgo · objetivo: la versión corregida más alta", byPkg: "Por paquete", allAdv: "Todos los avisos", upgradeTo: "Actualizar a", adv1: "1 aviso", advN: "{n} avisos", fixedIn: "Corregido en {v}", noFix: "Sin corrección publicada",
       vGood: "Saludable", vAttn: "Requiere atención", vCrit: "En riesgo", vUneval: "No evaluado", vPartial: "Cobertura parcial", vSum: "<b>{v}</b> avisos en <b>{p}</b> de {d} paquetes · <b>{ch}</b> críticos/altos · <b>{k}</b> explotados activamente", vNone: "Sin vulnerabilidades conocidas en {d} paquetes.", vOfflineSum: "Inventario analizado ({d} paquetes). Consulta OSV.dev y KEV omitida en modo solo local.", vFailSum: "Inventario analizado ({d} paquetes). Consulta de vulnerabilidades fallida — puntuación no disponible.", vPartSum: "Inventario analizado ({d} paquetes). Cobertura OSV/KEV parcial ({v} avisos vistos) — puntuación no disponible.",
       sevCritical: "Crítica", sevHigh: "Alta", sevMedium: "Media", sevLow: "Baja", gMonitor: "Vigilar", gAssess: "Evaluar", gDocument: "Documentar", gLearn: "Aprender", localData: "Datos locales",
-      all: "Todo", search: "Filtrar paquete o CVE…", none: "Ningún hallazgo coincide con el filtro." },
+      all: "Todo", search: "Filtrar paquete o CVE…", none: "Ningún hallazgo coincide con el filtro.",
+      vizCovTitle: "Cobertura del escaneo", vizCovEval: "{e}/{t} versiones fijadas", vizSevTitle: "Distribución de riesgo", vizSevClean: "0 hallazgos (limpio)", vizSevUneval: "Sin evaluar", vizLicTitle: "Perfil de licencias", vizLicPerm: "Permisivas", vizLicCopy: "Copyleft", vizLicUnk: "Revisar/Desconoc.",
+      chkTitle: "Progreso de preparación Anexo I", chkSub: "{d} de {t} requisitos marcados como completos",
+      gFilterAll: "Todas", gTopicAll: "Todos los temas", gTopicAnnex: "Anexo V y VII", gTopicStack: "Frameworks y Stacks", gTopicSme: "Pymes y Art. 14", gSearch: "Buscar guías (ej. Next.js, Anexo VII, España)…", gCount: "Mostrando {n} de {t} guías",
+      docPreviewBadge: "Declaración UE de Conformidad · Anexo V · Vista previa", copyBtn: "Copiar vista previa", copiedBtn: "¡Copiado!",
+      sessSave: "Guardar progreso (.json)", sessLoad: "Cargar progreso", sessSaved: "Archivo de sesión descargado.", sessLoaded: "Progreso restaurado ({n} elementos). Recargando…", sessBad: "Archivo de sesión no válido. Tus datos actuales se mantienen intactos." },
     de: { kevTitle: "Neu ausgenutzte Schwachstellen", kevTracked: "erfasst", fmtLine: "Unterstützt Lockfiles für npm, PyPI, Go, Rust, PHP, Java und Ruby · CycloneDX · SPDX", viewAll: "Alle anzeigen", howTitle: "So funktioniert's", today: "heute", dAgo: "vor {n} T.", ransom: "Ransomware", kevOffline: "KEV-Feed offline nicht verfügbar.",
       planTitle: "Behebungsplan", planSub: "Nach Risiko sortiert · Ziel: höchste behobene Version", byPkg: "Nach Paket", allAdv: "Alle Meldungen", upgradeTo: "Aktualisieren auf", adv1: "1 Meldung", advN: "{n} Meldungen", fixedIn: "Behoben in {v}", noFix: "Kein Fix veröffentlicht",
       vGood: "Unbedenklich", vAttn: "Handlungsbedarf", vCrit: "Gefährdet", vUneval: "Nicht geprüft", vPartial: "Teilweise Abdeckung", vSum: "<b>{v}</b> Meldungen in <b>{p}</b> von {d} Paketen · <b>{ch}</b> kritisch/hoch · <b>{k}</b> aktiv ausgenutzt", vNone: "Keine bekannten Schwachstellen in {d} Paketen.", vOfflineSum: "Inventar erfasst ({d} Pakete). OSV.dev- & KEV-Abfrage im Nur-Lokal-Modus ausgelassen.", vFailSum: "Inventar erfasst ({d} Pakete). Schwachstellenabfrage fehlgeschlagen — Wert nicht verfügbar.", vPartSum: "Inventar erfasst ({d} Pakete). Teilweise OSV/KEV-Abdeckung ({v} Meldungen) — Wert nicht verfügbar.",
       sevCritical: "Kritisch", sevHigh: "Hoch", sevMedium: "Mittel", sevLow: "Niedrig", gMonitor: "Überwachen", gAssess: "Bewerten", gDocument: "Dokumentieren", gLearn: "Lernen", localData: "Lokale Daten",
-      all: "Alle", search: "Paket oder CVE filtern…", none: "Keine Treffer für diesen Filter." },
+      all: "Alle", search: "Paket oder CVE filtern…", none: "Keine Treffer für diesen Filter.",
+      vizCovTitle: "Scan-Abdeckung", vizCovEval: "{e}/{t} fixiert geprüft", vizSevTitle: "Risikoverteilung", vizSevClean: "0 Funde (sauber)", vizSevUneval: "Nicht geprüft", vizLicTitle: "Lizenzprofil", vizLicPerm: "Permissiv", vizLicCopy: "Copyleft", vizLicUnk: "Prüfen/Unbek.",
+      chkTitle: "Anhang-I-Fortschritt", chkSub: "{d} von {t} Anforderungen als erledigt markiert",
+      gFilterAll: "Alle", gTopicAll: "Alle Themen", gTopicAnnex: "Anhang V & VII", gTopicStack: "Frameworks & Stacks", gTopicSme: "KMU & Art. 14", gSearch: "Leitfäden suchen (z. B. Next.js, Anhang VII)…", gCount: "{n} von {t} Leitfäden angezeigt",
+      docPreviewBadge: "EU-Konformitätserklärung · Anhang V · Vorschau", copyBtn: "Vorschau kopieren", copiedBtn: "Kopiert!",
+      sessSave: "Fortschritt speichern (.json)", sessLoad: "Fortschritt laden", sessSaved: "Sitzungsdatei heruntergeladen.", sessLoaded: "Fortschritt wiederhergestellt ({n} Einträge). Lädt neu…", sessBad: "Ungültige Sitzungsdatei. Bestehende Daten bleiben unverändert." },
     fr: { kevTitle: "Vulnérabilités récemment exploitées", kevTracked: "suivies", fmtLine: "Prend en charge les lockfiles npm, PyPI, Go, Rust, PHP, Java et Ruby · CycloneDX · SPDX", viewAll: "Tout voir", howTitle: "Comment ça marche", today: "aujourd'hui", dAgo: "il y a {n} j", ransom: "Ransomware", kevOffline: "Flux KEV indisponible hors ligne.",
       planTitle: "Plan de correction", planSub: "Classé par risque · cible : la version corrigée la plus récente", byPkg: "Par paquet", allAdv: "Tous les avis", upgradeTo: "Passer à", adv1: "1 avis", advN: "{n} avis", fixedIn: "Corrigé en {v}", noFix: "Aucun correctif publié",
       vGood: "Sain", vAttn: "À surveiller", vCrit: "À risque", vUneval: "Non évalué", vPartial: "Couverture partielle", vSum: "<b>{v}</b> avis dans <b>{p}</b> paquets sur {d} · <b>{ch}</b> critiques/élevés · <b>{k}</b> activement exploités", vNone: "Aucune vulnérabilité connue dans {d} paquets.", vOfflineSum: "Inventaire analysé ({d} paquets). Requête OSV.dev et KEV omise en mode strictement local.", vFailSum: "Inventaire analysé ({d} paquets). Échec de la recherche de vulnérabilités — score indisponible.", vPartSum: "Inventaire analysé ({d} paquets). Couverture OSV/KEV partielle ({v} avis vus) — score indisponible.",
       sevCritical: "Critique", sevHigh: "Élevée", sevMedium: "Moyenne", sevLow: "Faible", gMonitor: "Surveiller", gAssess: "Évaluer", gDocument: "Documenter", gLearn: "Apprendre", localData: "Données locales",
-      all: "Tout", search: "Filtrer paquet ou CVE…", none: "Aucun résultat pour ce filtre." },
+      all: "Tout", search: "Filtrer paquet ou CVE…", none: "Aucun résultat pour ce filtre.",
+      vizCovTitle: "Couverture du scan", vizCovEval: "{e}/{t} versions figées", vizSevTitle: "Répartition des risques", vizSevClean: "0 alerte (propre)", vizSevUneval: "Non évalué", vizLicTitle: "Profil de licences", vizLicPerm: "Permissives", vizLicCopy: "Copyleft", vizLicUnk: "À vérifier",
+      chkTitle: "Progression Annexe I", chkSub: "{d} sur {t} exigences marquées complètes",
+      gFilterAll: "Tous", gTopicAll: "Tous les thèmes", gTopicAnnex: "Annexe V & VII", gTopicStack: "Frameworks & Stacks", gTopicSme: "PME & Art. 14", gSearch: "Rechercher un guide (ex. Next.js, Annexe VII)…", gCount: "{n} sur {t} guides affichés",
+      docPreviewBadge: "Déclaration UE de Conformité · Annexe V · Aperçu", copyBtn: "Copier l'aperçu", copiedBtn: "Copié !",
+      sessSave: "Sauvegarder (.json)", sessLoad: "Restaurer session", sessSaved: "Fichier de session téléchargé.", sessLoaded: "Progression restaurée ({n} éléments). Rechargement…", sessBad: "Fichier de session invalide. Vos données actuelles sont intactes." },
     it: { kevTitle: "Vulnerabilità sfruttate di recente", kevTracked: "monitorate", fmtLine: "Supporta lockfile npm, PyPI, Go, Rust, PHP, Java e Ruby · CycloneDX · SPDX", viewAll: "Vedi tutto", howTitle: "Come funziona", today: "oggi", dAgo: "{n} g fa", ransom: "Ransomware", kevOffline: "Feed KEV non disponibile offline.",
       planTitle: "Piano di correzione", planSub: "Ordinato per rischio · obiettivo: la versione corretta più alta", byPkg: "Per pacchetto", allAdv: "Tutti gli avvisi", upgradeTo: "Aggiorna a", adv1: "1 avviso", advN: "{n} avvisi", fixedIn: "Corretto in {v}", noFix: "Nessuna correzione pubblicata",
       vGood: "Sano", vAttn: "Richiede attenzione", vCrit: "A rischio", vUneval: "Non valutato", vPartial: "Copertura parziale", vSum: "<b>{v}</b> avvisi in <b>{p}</b> di {d} pacchetti · <b>{ch}</b> critici/alti · <b>{k}</b> sfruttati attivamente", vNone: "Nessuna vulnerabilità nota in {d} pacchetti.", vOfflineSum: "Inventario analizzato ({d} pacchetti). Ricerca OSV.dev e KEV omessa in modalità solo locale.", vFailSum: "Inventario analizzato ({d} pacchetti). Ricerca vulnerabilità fallita — punteggio non disponibile.", vPartSum: "Inventario analizzato ({d} pacchetti). Copertura OSV/KEV parziale ({v} avvisi) — punteggio non disponibile.",
       sevCritical: "Critica", sevHigh: "Alta", sevMedium: "Media", sevLow: "Bassa", gMonitor: "Monitorare", gAssess: "Valutare", gDocument: "Documentare", gLearn: "Imparare", localData: "Dati locali",
-      all: "Tutti", search: "Filtra pacchetto o CVE…", none: "Nessun risultato per questo filtro." },
+      all: "Tutti", search: "Filtra pacchetto o CVE…", none: "Nessun risultato per questo filtro.",
+      vizCovTitle: "Copertura scansione", vizCovEval: "{e}/{t} versioni fissate", vizSevTitle: "Distribuzione rischi", vizSevClean: "0 avvisi (pulito)", vizSevUneval: "Non valutato", vizLicTitle: "Profilo licenze", vizLicPerm: "Permissive", vizLicCopy: "Copyleft", vizLicUnk: "Da verificare",
+      chkTitle: "Avanzamento Allegato I", chkSub: "{d} di {t} requisiti completati",
+      gFilterAll: "Tutte", gTopicAll: "Tutti i temi", gTopicAnnex: "Allegato V & VII", gTopicStack: "Framework & Stack", gTopicSme: "PMI & Art. 14", gSearch: "Cerca guide (es. Next.js, Allegato VII)…", gCount: "Mostrate {n} di {t} guide",
+      docPreviewBadge: "Dichiarazione UE di Conformità · Allegato V · Anteprima", copyBtn: "Copia anteprima", copiedBtn: "Copiato!",
+      sessSave: "Salva progressi (.json)", sessLoad: "Ripristina progressi", sessSaved: "File di sessione scaricato.", sessLoaded: "Progressi ripristinati ({n} elementi). Ricaricamento…", sessBad: "File di sessione non valido. I dati esistenti restano intatti." },
     nl: { kevTitle: "Recent misbruikte kwetsbaarheden", kevTracked: "gevolgd", fmtLine: "Ondersteunt lockfiles voor npm, PyPI, Go, Rust, PHP, Java en Ruby · CycloneDX · SPDX", viewAll: "Alles bekijken", howTitle: "Hoe het werkt", today: "vandaag", dAgo: "{n}d geleden", ransom: "Ransomware", kevOffline: "KEV-feed offline niet beschikbaar.",
       planTitle: "Herstelplan", planSub: "Gesorteerd op risico · doel: de hoogste opgeloste versie", byPkg: "Per pakket", allAdv: "Alle meldingen", upgradeTo: "Upgrade naar", adv1: "1 melding", advN: "{n} meldingen", fixedIn: "Opgelost in {v}", noFix: "Geen fix gepubliceerd",
       vGood: "Gezond", vAttn: "Aandacht nodig", vCrit: "Risico", vUneval: "Niet geëvalueerd", vPartial: "Gedeeltelijke dekking", vSum: "<b>{v}</b> meldingen in <b>{p}</b> van {d} pakketten · <b>{ch}</b> kritiek/hoog · <b>{k}</b> actief misbruikt", vNone: "Geen bekende kwetsbaarheden in {d} pakketten.", vOfflineSum: "Inventaris verwerkt ({d} pakketten). OSV.dev- & KEV-controle overgeslagen in alleen-lokaalmodus.", vFailSum: "Inventaris verwerkt ({d} pakketten). Kwetsbaarheidscontrole mislukt — score niet beschikbaar.", vPartSum: "Inventaris verwerkt ({d} pakketten). Gedeeltelijke OSV/KEV-dekking ({v} meldingen) — score niet beschikbaar.",
       sevCritical: "Kritiek", sevHigh: "Hoog", sevMedium: "Gemiddeld", sevLow: "Laag", gMonitor: "Monitoren", gAssess: "Beoordelen", gDocument: "Documenteren", gLearn: "Leren", localData: "Lokale gegevens",
-      all: "Alles", search: "Filter pakket of CVE…", none: "Geen resultaten voor dit filter." }
+      all: "Alles", search: "Filter pakket of CVE…", none: "Geen resultaten voor dit filter.",
+      vizCovTitle: "Scandekking", vizCovEval: "{e}/{t} vastgezet", vizSevTitle: "Risicoverdeling", vizSevClean: "0 meldingen (schoon)", vizSevUneval: "Niet geëvalueerd", vizLicTitle: "Licentieprofiel", vizLicPerm: "Permissief", vizLicCopy: "Copyleft", vizLicUnk: "Controleren",
+      chkTitle: "Voortgang Bijlage I", chkSub: "{d} van {t} vereisten afgevinkt",
+      gFilterAll: "Alle", gTopicAll: "Alle thema's", gTopicAnnex: "Bijlage V & VII", gTopicStack: "Frameworks & Stacks", gTopicSme: "MKB & Art. 14", gSearch: "Zoek gidsen (bijv. Next.js, Bijlage VII)…", gCount: "{n} van {t} gidsen weergegeven",
+      docPreviewBadge: "EU-Conformiteitsverklaring · Bijlage V · Voorbeeld", copyBtn: "Kopieer voorbeeld", copiedBtn: "Gekopieerd!",
+      sessSave: "Voortgang opslaan (.json)", sessLoad: "Voortgang laden", sessSaved: "Sessiebestand gedownload.", sessLoaded: "Voortgang hersteld ({n} items). Herladen…", sessBad: "Ongeldig sessiebestand. Bestaande gegevens blijven behouden." }
   };
   function lang() { var s = $("#langSelect"); var l = (s && s.value) || document.documentElement.lang || "en"; return T[l] ? l : "en"; }
   function L(k, v) {
@@ -338,6 +368,258 @@
       if (wasHidden && !hidden) setTimeout(function () { window.scrollTo({ top: res.getBoundingClientRect().top + window.scrollY - 80, behavior: reduce ? "auto" : "smooth" }); }, 160);
       wasHidden = hidden;
     }).observe(res, { attributes: true, attributeFilter: ["class"] });
+  });
+
+  /* ---------- 8. Visual Analytics Strip in Scanner (pure SVG, zero external libs) ---------- */
+  safe(function () {
+    var results = $("#scanResults"); if (!results) return;
+    var strip = h("div", "fx-viz-grid");
+    var verdict = $(".verdict", results);
+    if (verdict && verdict.nextSibling) results.insertBefore(strip, verdict.nextSibling);
+    else results.insertBefore(strip, results.firstChild);
+
+    function makeRing(pct, color, centerText) {
+      var r = 24, c = 2 * Math.PI * r, dash = pct != null ? (c * (1 - Math.max(0, Math.min(100, pct)) / 100)).toFixed(1) : c.toFixed(1);
+      var svg = '<svg class="fx-donut" viewBox="0 0 60 60" aria-hidden="true">' +
+        '<circle class="fx-d-bg" cx="30" cy="30" r="' + r + '"/>' +
+        '<circle class="fx-d-fg" cx="30" cy="30" r="' + r + '" style="stroke:' + color + ';stroke-dasharray:' + c.toFixed(1) + ';stroke-dashoffset:' + dash + '"/>' +
+        '<text x="30" y="34" text-anchor="middle" class="fx-d-txt">' + centerText + '</text></svg>';
+      return svg;
+    }
+
+    function drawViz() {
+      var scan = window.CRACOMPLY_LAST_SCAN ? window.CRACOMPLY_LAST_SCAN() : null;
+      if (!scan) { strip.style.display = "none"; return; }
+      strip.style.display = "";
+      strip.textContent = "";
+
+      var ev = scan.evaluation || {};
+      var evSt = ev.overallStatus || "complete";
+      var totalDeps = (scan.inventory && scan.inventory.totalCount) || (scan.deps && scan.deps.length) || 0;
+      var evalDeps = (ev.evaluatedCount != null) ? ev.evaluatedCount : (evSt === "complete" ? totalDeps : 0);
+      var covPct = totalDeps > 0 ? Math.round((evalDeps / totalDeps) * 100) : 0;
+      var covColor = evSt === "complete" ? "var(--c-ok)" : (evSt === "partial" ? "var(--c-med)" : "var(--muted)");
+
+      /* Card 1: Coverage Ring */
+      var c1 = h("div", "fx-viz-card fx-viz-ring-card");
+      c1.innerHTML = makeRing(evSt === "complete" || evSt === "partial" ? covPct : 0, covColor, evSt === "complete" || evSt === "partial" ? (covPct + "%") : "N/A");
+      var m1 = h("div", "fx-viz-meta");
+      m1.appendChild(h("div", "fx-viz-k", L("vizCovTitle")));
+      m1.appendChild(h("div", "fx-viz-v", L("vizCovEval", { e: evalDeps, t: totalDeps })));
+      c1.appendChild(m1);
+      strip.appendChild(c1);
+
+      /* Card 2: Vulnerability Risk Mix Bar */
+      var c2 = h("div", "fx-viz-card");
+      c2.appendChild(h("div", "fx-viz-k", L("vizSevTitle")));
+      var finds = Array.isArray(scan.findings) ? scan.findings : [];
+      var bar2 = h("div", "fx-hbar"), leg2 = h("div", "fx-hleg");
+      if (evSt === "omitted_offline" || evSt === "failed" || evSt === "not_evaluated") {
+        var segU = h("i"); segU.style.flexGrow = 1; segU.style.background = "var(--line-2)"; bar2.appendChild(segU);
+        leg2.appendChild(h("span", "", L("vizSevUneval")));
+      } else if (!finds.length) {
+        var segC = h("i"); segC.style.flexGrow = 1; segC.style.background = "var(--c-ok)"; bar2.appendChild(segC);
+        leg2.appendChild(h("span", "", L("vizSevClean")));
+      } else {
+        var cnt = { CRITICAL: 0, HIGH: 0, MEDIUM: 0, LOW: 0 };
+        finds.forEach(function (f) { var s = String(f.severity || "MEDIUM").toUpperCase(); if (cnt[s] !== undefined) cnt[s]++; else cnt.MEDIUM++; });
+        [["CRITICAL", "--c-crit", "sevCritical"], ["HIGH", "--c-high", "sevHigh"], ["MEDIUM", "--c-med", "sevMedium"], ["LOW", "--c-low", "sevLow"]].forEach(function (it) {
+          if (!cnt[it[0]]) return;
+          var seg = h("i"); seg.style.flexGrow = cnt[it[0]]; seg.style.background = "var(" + it[1] + ")"; bar2.appendChild(seg);
+          var sp = h("span"), dot = h("b"); dot.style.background = "var(" + it[1] + ")"; sp.appendChild(dot); sp.appendChild(document.createTextNode(L(it[2]) + " " + cnt[it[0]])); leg2.appendChild(sp);
+        });
+      }
+      c2.appendChild(bar2); c2.appendChild(leg2);
+      strip.appendChild(c2);
+
+      /* Card 3: License Profile Bar */
+      var c3 = h("div", "fx-viz-card");
+      c3.appendChild(h("div", "fx-viz-k", L("vizLicTitle")));
+      var perm = 0, copy = 0, unk = 0;
+      (scan.deps || []).forEach(function (d) {
+        var lic = String(d.license || "").toUpperCase();
+        if (!lic || lic === "UNKNOWN" || lic === "NOASSERTION") unk++;
+        else if (/GPL|AGPL|LGPL|MPL|SSPL|EUPL|CDDL/.test(lic)) copy++;
+        else perm++;
+      });
+      var bar3 = h("div", "fx-hbar"), leg3 = h("div", "fx-hleg");
+      [[perm, "--c-ok", "vizLicPerm"], [copy, "--c-high", "vizLicCopy"], [unk, "--c-med", "vizLicUnk"]].forEach(function (it) {
+        if (!it[0]) return;
+        var seg = h("i"); seg.style.flexGrow = it[0]; seg.style.background = "var(" + it[1] + ")"; bar3.appendChild(seg);
+        var sp = h("span"), dot = h("b"); dot.style.background = "var(" + it[1] + ")"; sp.appendChild(dot); sp.appendChild(document.createTextNode(L(it[2]) + " " + it[0])); leg3.appendChild(sp);
+      });
+      if (!perm && !copy && !unk) { var s0 = h("i"); s0.style.flexGrow = 1; s0.style.background = "var(--line-2)"; bar3.appendChild(s0); }
+      c3.appendChild(bar3); c3.appendChild(leg3);
+      strip.appendChild(c3);
+    }
+
+    window.addEventListener("cracomply:scan-updated", function () { setTimeout(drawViz, 30); });
+    rerender.push(drawViz);
+    setTimeout(drawViz, 80);
+  });
+
+  /* ---------- 9. Checklist Visual Progress Ring ---------- */
+  safe(function () {
+    var tab = $("#tab-checklist"); if (!tab) return;
+    var box = h("div", "fx-chk-viz");
+    tab.insertBefore(box, tab.firstChild);
+    function drawChk() {
+      var boxes = $$('input[type="checkbox"]', tab);
+      var total = boxes.length || 10, done = boxes.filter(function (b) { return b.checked; }).length;
+      var pct = Math.round((done / total) * 100);
+      var r = 20, c = 2 * Math.PI * r, dash = (c * (1 - pct / 100)).toFixed(1);
+      var col = pct >= 80 ? "var(--c-ok)" : (pct >= 40 ? "var(--c-med)" : "var(--accent)");
+      box.innerHTML = '<svg class="fx-donut sm" viewBox="0 0 50 50" aria-hidden="true">' +
+        '<circle class="fx-d-bg" cx="25" cy="25" r="' + r + '"/>' +
+        '<circle class="fx-d-fg" cx="25" cy="25" r="' + r + '" style="stroke:' + col + ';stroke-dasharray:' + c.toFixed(1) + ';stroke-dashoffset:' + dash + '"/>' +
+        '<text x="25" y="29" text-anchor="middle" class="fx-d-txt">' + pct + '%</text></svg>' +
+        '<div class="fx-chk-meta"><div class="fx-chk-t"></div><div class="fx-chk-s"></div><div class="fx-hbar"><i style="flex-grow:' + Math.max(done, 0.001) + ';background:' + col + '"></i><i style="flex-grow:' + Math.max(total - done, 0.001) + ';background:var(--line)"></i></div></div>';
+      $(".fx-chk-t", box).textContent = L("chkTitle");
+      $(".fx-chk-s", box).textContent = L("chkSub", { d: done, t: total });
+    }
+    tab.addEventListener("change", drawChk);
+    new MutationObserver(drawChk).observe(tab, { childList: true, subtree: true });
+    rerender.push(drawChk);
+    setTimeout(drawChk, 120);
+  });
+
+  /* ---------- 10. Interactive Filter & Search Bar for the 31 Guides ---------- */
+  safe(function () {
+    var tab = $("#tab-guides"), grid = tab && $(".guides-grid", tab); if (!tab || !grid) return;
+    var links = $$(".guide-link", grid);
+    if (!links.length) return;
+    var bar = h("div", "fx-guide-bar"), langRow = h("div", "fx-g-row"), topicRow = h("div", "fx-g-row"), search = h("input", "input fx-g-search"), countEl = h("div", "fx-g-count");
+    search.type = "search";
+    bar.appendChild(langRow); bar.appendChild(topicRow); bar.appendChild(search); bar.appendChild(countEl);
+    tab.insertBefore(bar, grid);
+
+    var curLang = "ALL", curTopic = "ALL", curQ = "";
+    var LANGS = ["ALL", "EN", "ES", "DE", "FR", "IT", "NL"];
+    var TOPICS = [["ALL", "gTopicAll"], ["ANNEX", "gTopicAnnex"], ["STACK", "gTopicStack"], ["SME", "gTopicSme"]];
+
+    function classify(a) {
+      var href = (a.getAttribute("href") || "").toLowerCase();
+      if (/annex|anexo|anhang|annexe|allegato|bijlage/.test(href)) return "ANNEX";
+      if (/nextjs|django|spring|laravel|ruby|npm|python|java|go-rust|wordpress|cyclonedx/.test(href)) return "STACK";
+      return "SME";
+    }
+    links.forEach(function (a) {
+      var tag = $(".mono-tag", a);
+      a.setAttribute("data-glang", tag ? tag.textContent.trim().toUpperCase() : "EN");
+      a.setAttribute("data-gtopic", classify(a));
+    });
+
+    function buildBtns() {
+      langRow.textContent = ""; topicRow.textContent = "";
+      LANGS.forEach(function (lc) {
+        var b = h("button", "fx-chip" + (curLang === lc ? " on" : ""), lc === "ALL" ? L("gFilterAll") : lc);
+        b.type = "button";
+        b.addEventListener("click", function () { curLang = lc; applyGuides(); });
+        langRow.appendChild(b);
+      });
+      TOPICS.forEach(function (tp) {
+        var b = h("button", "fx-chip" + (curTopic === tp[0] ? " on" : ""), L(tp[1]));
+        b.type = "button";
+        b.addEventListener("click", function () { curTopic = tp[0]; applyGuides(); });
+        topicRow.appendChild(b);
+      });
+      search.placeholder = search.title = L("gSearch");
+    }
+    function applyGuides() {
+      buildBtns();
+      var shown = 0;
+      links.forEach(function (a) {
+        var okL = curLang === "ALL" || a.getAttribute("data-glang") === curLang;
+        var okT = curTopic === "ALL" || a.getAttribute("data-gtopic") === curTopic;
+        var okQ = !curQ || a.textContent.toLowerCase().indexOf(curQ) !== -1 || (a.getAttribute("href") || "").toLowerCase().indexOf(curQ) !== -1;
+        a.style.display = (okL && okT && okQ) ? "" : "none";
+        if (okL && okT && okQ) shown++;
+      });
+      countEl.textContent = L("gCount", { n: shown, t: links.length });
+    }
+    search.addEventListener("input", function () { curQ = search.value.trim().toLowerCase(); applyGuides(); });
+    rerender.push(applyGuides);
+    applyGuides();
+  });
+
+  /* ---------- 11. Annex V Visual Document Header + Copy Button ---------- */
+  safe(function () {
+    var pre = $("#annexVPreview"); if (!pre || !pre.parentNode) return;
+    var wrap = h("div", "fx-doc-shell"), head = h("div", "fx-doc-head"), badge = h("span", "fx-doc-badge"), btn = h("button", "btn btn-ghost btn-sm fx-doc-copy");
+    btn.type = "button";
+    head.appendChild(badge); head.appendChild(btn);
+    pre.parentNode.insertBefore(wrap, pre);
+    wrap.appendChild(head); wrap.appendChild(pre);
+    function syncDoc() { badge.textContent = L("docPreviewBadge"); btn.textContent = L("copyBtn"); }
+    btn.addEventListener("click", function () {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(pre.textContent || "").then(function () {
+          btn.textContent = L("copiedBtn"); setTimeout(syncDoc, 1600);
+        }).catch(function () {});
+      }
+    });
+    rerender.push(syncDoc);
+    syncDoc();
+  });
+
+  /* ---------- 12. Portable Local Session Save / Restore (0 EUR, no server, strict allowlist) ---------- */
+  safe(function () {
+    var foot = $(".sb-foot"); if (!foot) return;
+    var ALLOWED_KEYS = [
+      "cracomply_lang_v1", "cracomply_v5_theme", "cracomply_v5_strict_local",
+      "cracomply_annex1_checklist_v1", "cracomply_annexv_preview_v1",
+      "cracomply_v5_wizard", "cracomply_scan_history_v1", "cracomply_v5_projects"
+    ];
+    var btnSave = h("button", "nav-btn fx-sess-btn"); btnSave.type = "button"; btnSave.id = "fxSessionSaveBtn";
+    var btnLoad = h("button", "nav-btn fx-sess-btn"); btnLoad.type = "button"; btnLoad.id = "fxSessionLoadBtn";
+    var fileIn = h("input"); fileIn.type = "file"; fileIn.accept = ".json,application/json"; fileIn.style.display = "none";
+    var msgEl = h("div", "fx-sess-msg");
+    function syncSess() { btnSave.textContent = L("sessSave"); btnLoad.textContent = L("sessLoad"); }
+    function flash(txt, isErr) {
+      msgEl.textContent = txt; msgEl.classList.toggle("err", !!isErr); msgEl.style.display = "block";
+      setTimeout(function () { msgEl.style.display = "none"; }, 4500);
+    }
+    btnSave.addEventListener("click", function () {
+      var data = {};
+      ALLOWED_KEYS.forEach(function (k) {
+        try { var v = localStorage.getItem(k); if (v !== null) data[k] = v; } catch (e) {}
+      });
+      var payload = { schema: "cracomply-free-session-v1", exportedAt: new Date().toISOString(), keys: data };
+      var blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      var a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = "cracomply-session-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+      flash(L("sessSaved"), false);
+    });
+    btnLoad.addEventListener("click", function () { fileIn.value = ""; fileIn.click(); });
+    fileIn.addEventListener("change", function () {
+      var f = fileIn.files && fileIn.files[0]; if (!f) return;
+      if (f.size > 2 * 1024 * 1024) { flash(L("sessBad"), true); return; }
+      var rd = new FileReader();
+      rd.onload = function () {
+        try {
+          var obj = JSON.parse(String(rd.result || ""));
+          if (!obj || obj.schema !== "cracomply-free-session-v1" || !obj.keys || typeof obj.keys !== "object" || Array.isArray(obj.keys)) {
+            flash(L("sessBad"), true); return;
+          }
+          var entries = Object.keys(obj.keys).filter(function (k) { return ALLOWED_KEYS.indexOf(k) !== -1 && typeof obj.keys[k] === "string"; });
+          if (!entries.length) { flash(L("sessBad"), true); return; }
+          entries.forEach(function (k) { localStorage.setItem(k, obj.keys[k]); });
+          flash(L("sessLoaded", { n: entries.length }), false);
+          setTimeout(function () { window.location.reload(); }, 900);
+        } catch (e) {
+          flash(L("sessBad"), true);
+        }
+      };
+      rd.readAsText(f);
+    });
+    var eraseBtn = $("#eraseAllLocalBtn", foot);
+    if (eraseBtn) { foot.insertBefore(btnSave, eraseBtn); foot.insertBefore(btnLoad, eraseBtn); }
+    else { foot.appendChild(btnSave); foot.appendChild(btnLoad); }
+    foot.appendChild(fileIn); foot.appendChild(msgEl);
+    rerender.push(syncSess);
+    syncSess();
   });
 
   /* ---------- language switch: rebuild what this file owns ---------- */

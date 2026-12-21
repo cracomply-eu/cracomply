@@ -644,3 +644,48 @@ input, textarea { color: var(--text); }
   background: rgba(5, 150, 105, 0.06);
   border-color: rgba(5, 150, 105, 0.25);
 }
+
+/* ---------- Visual Analytics Strip (SVG Donuts + Proportional Bars) ---------- */
+.fx-viz-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.9rem; margin: 1rem 0 1.2rem; }
+.fx-viz-card { border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); padding: 0.95rem 1.05rem; display: flex; flex-direction: column; justify-content: center; gap: 0.45rem; min-width: 0; }
+.fx-viz-ring-card { flex-direction: row; align-items: center; gap: 0.85rem; }
+.fx-viz-meta { min-width: 0; }
+.fx-viz-k { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); font-weight: 600; }
+.fx-viz-v { font-size: 0.86rem; font-weight: 600; color: var(--text); margin-top: 0.15rem; }
+.fx-donut { width: 58px; height: 58px; flex: none; }
+.fx-donut.sm { width: 48px; height: 48px; }
+.fx-d-bg { fill: none; stroke: var(--line-2); stroke-width: 5.5; }
+.fx-d-fg { fill: none; stroke-width: 5.5; stroke-linecap: round; transform: rotate(-90deg); transform-origin: 50% 50%; transition: stroke-dashoffset 600ms var(--ease-out); }
+.fx-d-txt { fill: var(--text); font-size: 12px; font-weight: 700; font-family: inherit; }
+.fx-hbar { display: flex; height: 8px; border-radius: 6px; overflow: hidden; background: var(--hover-2); gap: 2px; }
+.fx-hbar i { display: block; height: 100%; border-radius: 3px; transition: flex-grow 400ms var(--ease-out); }
+.fx-hleg { display: flex; flex-wrap: wrap; gap: 0.35rem 0.7rem; font-size: 0.74rem; color: var(--muted); }
+.fx-hleg span { display: inline-flex; align-items: center; gap: 0.3rem; }
+.fx-hleg b { display: inline-block; width: 7px; height: 7px; border-radius: 50%; }
+
+/* ---------- Checklist Visual Progress Card ---------- */
+.fx-chk-viz { display: flex; align-items: center; gap: 1rem; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); padding: 0.9rem 1.1rem; margin-bottom: 1.1rem; }
+.fx-chk-meta { flex: 1; min-width: 0; display: grid; gap: 0.3rem; }
+.fx-chk-t { font-size: 0.9rem; font-weight: 600; color: var(--text); }
+.fx-chk-s { font-size: 0.78rem; color: var(--muted); }
+
+/* ---------- 31-Guides Filter & Search Bar ---------- */
+.fx-guide-bar { display: grid; gap: 0.6rem; margin-bottom: 1rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--line); }
+.fx-g-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.fx-g-search { max-width: 420px; }
+.fx-g-count { font-size: 0.76rem; color: var(--subtle); }
+
+/* ---------- Annex V Visual Document Preview Card ---------- */
+.fx-doc-shell { border: 1px solid var(--line-2); border-radius: var(--r); overflow: hidden; background: var(--bg); }
+.fx-doc-head { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.6rem 0.9rem; background: var(--hover); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.fx-doc-badge { font-size: 0.74rem; font-weight: 600; color: var(--muted); letter-spacing: 0.02em; }
+.fx-doc-shell .code-preview { margin: 0; border: none; border-radius: 0; }
+
+/* ---------- Portable Session Controls ---------- */
+.fx-sess-msg { display: none; font-size: 0.73rem; padding: 0.35rem 0.6rem; border-radius: 6px; margin-top: 0.25rem; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); line-height: 1.35; }
+.fx-sess-msg.err { background: rgba(239, 68, 68, 0.14); color: #f87171; }
+[data-theme="light"] .fx-sess-msg.err { color: #b91c1c; }
+
+@media (max-width: 860px) {
+  .fx-viz-grid { grid-template-columns: minmax(0, 1fr); }
+}
