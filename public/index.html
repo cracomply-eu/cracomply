@@ -20,7 +20,7 @@
   <meta name="twitter:title" content="CRAComply — EU Cyber Resilience Act Workstation">
   <meta name="twitter:description" content="Client-side CycloneDX 1.6 SBOM generator, OSV.dev + CISA KEV Art. 14 scanner, and CRA Annex VII/V offline Pro Kit.">
   <link rel="stylesheet" href="styles.css?v=cfd10d62">
-  <link rel="stylesheet" href="ui-v6.css?v=1f33acdf">
+  <link rel="stylesheet" href="ui-v6.css?v=9f58b17a">
   <link rel="alternate" type="application/rss+xml" title="CRAComply Art. 14 KEV Feed" href="feed.xml">
   <script type="application/ld+json">
   {
@@ -124,12 +124,17 @@
           </div>
 
           <aside class="deadline-card" aria-label="CRA timeline">
+            <svg class="dl-art" viewBox="0 0 320 120" fill="none" aria-hidden="true">
+              <path d="M10 92 C60 92 70 40 120 44 S190 96 240 58 S300 20 312 26" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5" opacity=".5"/>
+              <circle cx="120" cy="44" r="3.5" fill="currentColor" opacity=".7"/><circle cx="240" cy="58" r="3.5" fill="currentColor" opacity=".7"/>
+              <circle class="dl-art-hot" cx="312" cy="26" r="5" fill="currentColor"/>
+            </svg>
             <div class="dl-head">
               <span class="dl-label" data-i18n="stat_countdown">Full Enforcement</span>
               <small data-i18n="stat_countdown_sub">Dec 11, 2027 (CE Mark)</small>
             </div>
             <strong id="craCountdown" class="dl-days mono">365d</strong>
-            <div class="dl-bar" aria-hidden="true"><i id="dlFill"></i></div>
+            <div class="dl-bar" aria-hidden="true"><i id="dlFill"></i><b class="dl-tick" style="left:58%"></b></div>
             <ol class="milestones">
               <li class="ms done"><span class="ms-dot"></span><div><strong>Dec 2024</strong><small data-i18n="tl_1">In Force</small></div></li>
               <li class="ms done"><span class="ms-dot"></span><div><strong>Sept 2026</strong><small data-i18n="tl_2">24h ENISA Live</small></div></li>
@@ -178,6 +183,9 @@
             </div>
             <p class="drop-title" data-i18n="drop_title">Drop a dependency manifest or SBOM here</p>
             <p class="drop-hint" data-fx="fmtLine">Supports npm, PyPI, Go, Rust, PHP, Java and Ruby lockfiles · CycloneDX · SPDX</p>
+            <ul class="fmt-chips" aria-label="Formats">
+              <li>package-lock.json</li><li>package.json</li><li>requirements.txt</li><li>poetry.lock</li><li>go.mod</li><li>Cargo.lock</li><li>composer.lock</li><li>pom.xml</li><li>Gemfile.lock</li><li>CycloneDX · SPDX</li>
+            </ul>
             <div class="cta-row center">
               <button type="button" class="btn btn-white btn-sm" id="browseBtn" data-i18n="btn_choose">Select File</button>
               <button type="button" class="btn btn-secondary btn-sm" id="demoBtn" data-i18n="btn_demo_npm">Load npm Demo</button>
@@ -662,7 +670,7 @@
   <script src="i18n-assistant.js?v=54975b7e"></script>
   <script src="v5-workspace.js?v=4cdbbf26"></script>
   <script src="app.js?v=f12eec8d"></script>
-  <script src="ui-v6.js?v=b4afbcbe"></script>
+  <script src="ui-v6.js?v=0ced763e"></script>
   <script src="i18n-extra.js?v=c264c657"></script>
 </body>
 </html>

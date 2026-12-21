@@ -761,7 +761,7 @@
         out.push({ sec: "cmdSecNav", label: b.textContent.trim(), badge: "Tool", run: function () { goView("view-workspace"); b.click(); } });
       });
       /* Quick actions */
-      out.push({ sec: "cmdSecAct", label: L("cmdActDemo"), badge: "Action", run: function () { goView("view-scanner"); var d = $("#demoScanBtn"); if (d) d.click(); } });
+      out.push({ sec: "cmdSecAct", label: L("cmdActDemo"), badge: "Action", run: function () { goView("view-scanner"); var d = $("#demoBtn"); if (d) d.click(); } });
       out.push({ sec: "cmdSecAct", label: L("cmdActPriv"), badge: "Privacy", run: function () { var p = $("#privacyModeBtn"); if (p) p.click(); } });
       out.push({ sec: "cmdSecAct", label: L("cmdActTheme"), badge: "UI", run: function () { var t = $("#themeToggleBtn"); if (t) t.click(); } });
       out.push({ sec: "cmdSecAct", label: L("sessSave"), badge: "JSON", run: function () { var s = $("#fxSessionSaveBtn"); if (s) s.click(); } });
@@ -1091,6 +1091,21 @@
     });
     rerender.push(syncBtn);
     syncBtn();
+  });
+
+  /* ---------- 21. Pointer spotlight: cards get a soft light that follows the cursor (no layout work, one rAF) ---------- */
+  safe(function () {
+    if (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) return;
+    var SEL = ".surface-card,.ov-card,.deadline-card,.fx-exec-card,.fx-deliv-card,.fx-viz-card,.fx-calc-card,.fx-arch-card,.fx-deliverables,.fx-rm-step,.metric-pill,.verdict,.pricing-card,.chk-card,.guide-link,.fx-plan";
+    var raf = 0, ev = null;
+    document.addEventListener("pointermove", function (e) {
+      ev = e; if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0; var t = ev && ev.target && ev.target.closest ? ev.target.closest(SEL) : null; if (!t) return;
+        var r = t.getBoundingClientRect();
+        t.style.setProperty("--mx", (ev.clientX - r.left).toFixed(0) + "px"); t.style.setProperty("--my", (ev.clientY - r.top).toFixed(0) + "px");
+      });
+    }, { passive: true });
   });
 
   /* ---------- language switch: rebuild what this file owns ---------- */
