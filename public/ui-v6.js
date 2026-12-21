@@ -537,7 +537,12 @@
       strip.appendChild(c3);
     }
 
-    window.addEventListener("cracomply:scan-updated", function () { setTimeout(drawViz, 30); });
+    var vizTm = 0;
+    function scheduleViz() { clearTimeout(vizTm); vizTm = setTimeout(drawViz, 40); }
+    window.addEventListener("cracomply:scan-updated", scheduleViz);
+    var vHash = $("#scannedFileHash"), vBody = $("#vulnTableBody");
+    if (vHash && window.MutationObserver) new MutationObserver(scheduleViz).observe(vHash, { childList: true, characterData: true, subtree: true });
+    if (vBody && window.MutationObserver) new MutationObserver(scheduleViz).observe(vBody, { childList: true });
     rerender.push(drawViz);
     setTimeout(drawViz, 80);
   });
