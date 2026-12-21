@@ -33,7 +33,7 @@ class TestPublicDistribution(unittest.TestCase):
 
         # Guides present, clean UTF-8, valid links
         guides = sorted((PUBLIC / "guides").glob("*.html"))
-        self.assertEqual(len(guides), 13)
+        self.assertEqual(len(guides), 31)
         for g in guides:
             txt = g.read_text(encoding="utf-8")
             self.assertFalse(MOJIBAKE_RE.search(txt), f"Mojibake in {g.name}")

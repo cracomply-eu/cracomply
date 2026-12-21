@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EU CRA CycloneDX SBOM &amp; OSV Guide for Java Spring Boot Teams (pom.xml) | CRAComply</title>
+  <meta name="description" content="How Java and Spring Boot teams audit Maven pom.xml dependencies, handle property versions, export CycloneDX 1.6 SBOMs, and monitor CRA Art. 14 KEV alerts.">
+  <link rel="canonical" href="https://cracomply.pages.dev/guides/spring-boot-java-cra-sbom-guide.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CRAComply">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://cracomply.pages.dev/guides/spring-boot-java-cra-sbom-guide.html">
+  <meta property="og:title" content="EU CRA CycloneDX SBOM &amp; OSV Guide for Java Spring Boot Teams (pom.xml)">
+  <meta property="og:description" content="How Java and Spring Boot teams audit Maven pom.xml dependencies, handle property versions, export CycloneDX 1.6 SBOMs, and monitor CRA Art. 14 KEV alerts.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="EU CRA CycloneDX SBOM &amp; OSV Guide for Java Spring Boot Teams (pom.xml)">
+  <meta name="twitter:description" content="How Java and Spring Boot teams audit Maven pom.xml dependencies, handle property versions, export CycloneDX 1.6 SBOMs, and monitor CRA Art. 14 KEV alerts.">
+  <link rel="stylesheet" href="../styles.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "EU CRA CycloneDX SBOM & OSV Guide for Java Spring Boot Teams (pom.xml)", "description": "How Java and Spring Boot teams audit Maven pom.xml dependencies, handle property versions, export CycloneDX 1.6 SBOMs, and monitor CRA Art. 14 KEV alerts.", "dateModified": "2026-12-11", "inLanguage": "en", "author": {"@type": "Organization", "name": "CRAComply"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/spring-boot-java-cra-sbom-guide.html"}, "url": "https://cracomply.pages.dev/guides/spring-boot-java-cra-sbom-guide.html"}</script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="../index.html">CRAComply<span>EU 2024/2847</span></a>
+      <nav class="nav">
+        <a href="../index.html#scanner">Free SBOM Scanner</a>
+        <a href="../index.html#classifier">CRA Classifier</a>
+        <a href="../index.html#kev-tracker">Art. 14 KEV Tracker</a>
+        <a class="btn btn-sm btn-primary" href="../index.html#pro-kit">Pro Kit — €39</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container guide-article">
+    <p class="eyebrow">Ecosystem: Maven (Spring Boot) · Lockfile: <code>pom.xml</code> · Catalog: 2026-12-11</p>
+    <h1>EU CRA CycloneDX SBOM &amp; OSV Guide for Java Spring Boot Teams (pom.xml)</h1>
+    <p class="lead">How Java and Spring Boot teams audit Maven pom.xml dependencies, handle property versions, export CycloneDX 1.6 SBOMs, and monitor CRA Art. 14 KEV alerts.</p>
+    <div class="card">
+      <h2>Actionable CRA Compliance Steps</h2>
+      <ol class="guide-steps"><li>Resolve Maven &lt;properties&gt; and verify BOM-managed dependencies so no component version remains unresolved.</li>
+<li>Inspect pom.xml locally in CRAComply to generate a CycloneDX 1.6 SBOM and check OSV.dev + CISA KEV advisories.</li>
+<li>Document non-exploitable transitive CVEs with explicit justification and evidence in OpenVEX v0.2.</li>
+<li>Archive release SBOMs and technical documentation for at least 10 years per CRA Article 13(13).</li></ol>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="../index.html#scanner">Run Free Client-Side SBOM Scan</a>
+        <a class="btn btn-outline" href="../index.html#pro-kit">Compare Free vs. Pro Kit (€39)</a>
+        <a class="btn btn-outline" href="https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ" target="_blank" rel="noopener noreferrer">Pro Kit Checkout via Polar.sh (€39)</a>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Latest Actively Exploited CVEs (CRA Art. 14 24h ENISA Watchlist)</h2>
+      <p class="muted">Refreshed from CISA KEV (1826 tracked vulnerabilities, catalog 2026.12.11).</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>CVE ID</th><th>Vendor &amp; Product</th><th>Date Added</th></tr></thead>
+          <tbody><tr><td><code>CVE-2026-140097</code></td><td>Vite — Vite</td><td>2026-12-11</td></tr>
+<tr><td><code>CVE-2026-136858</code></td><td>JetBrains — TeamCity</td><td>2026-12-10</td></tr>
+<tr><td><code>CVE-2026-147577</code></td><td>Fortinet — FortiAnalyzer and FortiManager</td><td>2026-12-10</td></tr>
+<tr><td><code>CVE-2026-0342</code></td><td>Palo Alto Networks — PAN-OS</td><td>2026-12-10</td></tr>
+<tr><td><code>CVE-2026-105519</code></td><td>Microsoft — Windows</td><td>2026-12-10</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Related EU CRA Guides</h2>
+      <ul class="guide-steps"><li><a href="npm-cra-sbom-compliance.html">EU CRA Compliance &amp; CycloneDX SBOM Guide for Node.js / npm Projects (2026–2027)</a></li>
+<li><a href="python-pypi-cra-sbom-compliance.html">EU Cyber Resilience Act (CRA) SBOM &amp; Vulnerability Guide for Python / PyPI Teams</a></li>
+<li><a href="go-rust-php-cra-compliance.html">EU CRA Compliance for Go (go.mod), Rust (Cargo.lock) &amp; PHP (composer.lock)</a></li>
+<li><a href="article-14-enisa-24h-reporting.html">EU CRA Article 14: 24-Hour ENISA Vulnerability Reporting Playbook (Active Since Sept 2026)</a></li></ul>
+    </div>
+  </main>
+  <footer class="footer">
+    <div class="container">
+      <p>CRAComply · EU 2024/2847 · <a href="../index.html">Back to Scanner</a> · <a href="../feed.xml">RSS Feed</a> · <a href="../sitemap.xml">Sitemap</a></p>
+      <p class="muted small">Technical preparation toolkit — not formal legal counsel; does not certify compliance or submit Art. 14 notifications automatically.</p>
+    </div>
+  </footer>
+</body>
+</html>

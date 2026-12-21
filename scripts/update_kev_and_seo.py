@@ -253,6 +253,258 @@ GUIDES = [
             "Start today at €0 with CRAComply's browser scanner, then complete your Annex VII file with the €39 Pro Kit.",
         ],
     },
+    {
+        "slug": "cra-annex-vii-technical-documentation-checklist",
+        "lang": "en",
+        "title": "EU CRA Annex VII Technical Documentation Checklist & Template Guide (2026–2027)",
+        "description": "What must be inside your EU Cyber Resilience Act Annex VII Technical File: product architecture, risk assessment, SBOM, support period, and 10-year retention.",
+        "ecosystem": "All Digital Products",
+        "lockfile": "CycloneDX 1.6 / Lockfiles",
+        "steps": [
+            "Document the product's intended purpose, software versions affecting compliance, and architecture data flows (Annex VII point 1).",
+            "Maintain a documented Cybersecurity Risk Assessment mapping threats to Annex I essential requirements (Annex VII point 3).",
+            "Record your declared security support period (minimum 5 years under Art. 13(8), unless expected product lifetime is shorter) and 10-year update retention.",
+            "Archive your machine-readable CycloneDX 1.6 SBOM and vulnerability handling evidence alongside the technical file for market surveillance authorities.",
+        ],
+    },
+    {
+        "slug": "anexo-vii-documentacion-tecnica-cra-guia",
+        "lang": "es",
+        "title": "Anexo VII del CRA: Guía y Plantilla de Documentación Técnica de Software (UE 2024/2847)",
+        "description": "Contenido obligatorio del Expediente Técnico del Anexo VII del Cyber Resilience Act: arquitectura, evaluación de riesgos, SBOM CycloneDX, soporte y retención de 10 años.",
+        "ecosystem": "Todos los ecosistemas",
+        "lockfile": "CycloneDX 1.6 / Manifiestos",
+        "steps": [
+            "Describe la finalidad prevista del producto, las versiones de software que afectan a la conformidad y el diseño técnico (Anexo VII punto 1).",
+            "Incluye la evaluación de riesgos de ciberseguridad vinculada a los requisitos esenciales del Anexo I (Anexo VII punto 3).",
+            "Documenta el periodo de soporte de seguridad declarado (mínimo 5 años según Art. 13(8), salvo vida útil esperada inferior) y conserva la documentación 10 años.",
+            "Adjunta el inventario SBOM legible por máquina (CycloneDX 1.6) generado en local y el registro de decisiones de cumplimiento.",
+        ],
+    },
+    {
+        "slug": "anhang-vii-technische-dokumentation-cra",
+        "lang": "de",
+        "title": "EU CRA Anhang VII: Technische Dokumentation für Software-Produkte (2026–2027)",
+        "description": "Pflichtinhalte der Technischen Dokumentation nach Anhang VII der EU-Verordnung 2024/2847: Risikoanalyse, CycloneDX-SBOM, Support-Zeitraum und 10-Jahres-Aufbewahrung.",
+        "ecosystem": "Alle Ökosysteme",
+        "lockfile": "CycloneDX 1.6 / Lockfiles",
+        "steps": [
+            "Dokumentieren Sie Zweckbestimmung, sicherheitsrelevante Softwareversionen und Systemarchitektur (Anhang VII Punkt 1).",
+            "Erstellen Sie eine Cybersicherheits-Risikobewertung mit Bezug auf die grundlegenden Anforderungen in Anhang I (Anhang VII Punkt 3).",
+            "Legen Sie den Unterstützungszeitraum fest (mindestens 5 Jahre nach Art. 13(8), sofern die erwartete Lebensdauer nicht kürzer ist) und bewahren Sie Nachweise 10 Jahre auf.",
+            "Archivieren Sie Ihre maschinenlesbare CycloneDX-1.6-SBOM lokal zusammen mit den technischen Nachweisen.",
+        ],
+    },
+    {
+        "slug": "annexe-vii-documentation-technique-cra",
+        "lang": "fr",
+        "title": "Annexe VII du CRA : Guide du Dossier Technique Logiciel (Règlement UE 2024/2847)",
+        "description": "Contenu requis du dossier technique Annexe VII du Cyber Resilience Act : architecture, analyse de risques, SBOM CycloneDX 1.6, période de support et conservation 10 ans.",
+        "ecosystem": "Tous écosystèmes",
+        "lockfile": "CycloneDX 1.6 / Lockfiles",
+        "steps": [
+            "Décrivez la finalité prévue du produit, les versions logicielles impactant la conformité et l'architecture technique (Annexe VII point 1).",
+            "Formalisez l'évaluation des risques de cybersécurité en lien avec les exigences essentielles de l'Annexe I (Annexe VII point 3).",
+            "Déclarez la période de support de sécurité (minimum 5 ans selon l'Art. 13(8), sauf durée de vie attendue plus courte) et conservez le dossier 10 ans.",
+            "Archivez votre SBOM CycloneDX 1.6 lisible par machine et vos preuves de gestion des vulnérabilités.",
+        ],
+    },
+    {
+        "slug": "allegato-vii-documentazione-tecnica-cra",
+        "lang": "it",
+        "title": "Allegato VII CRA: Guida al Fascicolo Tecnico Software (Regolamento UE 2024/2847)",
+        "description": "Cosa includere nel Fascicolo Tecnico Allegato VII del Cyber Resilience Act: architettura, valutazione dei rischi, SBOM CycloneDX 1.6 e conservazione per 10 anni.",
+        "ecosystem": "Tutti gli ecosistemi",
+        "lockfile": "CycloneDX 1.6 / Lockfile",
+        "steps": [
+            "Documenta finalità prevista, versioni software rilevanti per la conformità e architettura del prodotto (Allegato VII punto 1).",
+            "Prepara la valutazione dei rischi di cibersicurezza mappata sui requisiti essenziali dell'Allegato I (Allegato VII punto 3).",
+            "Dichiara il periodo di supporto di sicurezza (minimo 5 anni ai sensi dell'Art. 13(8), salvo durata attesa inferiore) e conserva il fascicolo 10 anni.",
+            "Archivia lo SBOM CycloneDX 1.6 leggibile da macchina insieme alle evidenze di gestione delle vulnerabilità.",
+        ],
+    },
+    {
+        "slug": "bijlage-vii-technische-documentatie-cra",
+        "lang": "nl",
+        "title": "EU CRA Bijlage VII: Gids voor Technische Documentatie van Software (2026–2027)",
+        "description": "Verplichte onderdelen van het Bijlage VII technisch dossier onder de EU Cyber Resilience Act: risicobeoordeling, CycloneDX 1.6 SBOM, ondersteuningsperiode en 10 jaar bewaarplicht.",
+        "ecosystem": "Alle ecosystemen",
+        "lockfile": "CycloneDX 1.6 / Lockfiles",
+        "steps": [
+            "Beschrijf het beoogde doel, softwareversies die de conformiteit beïnvloeden en de architectuur (Bijlage VII punt 1).",
+            "Leg een cyberbeveiligingsrisicobeoordeling vast gekoppeld aan de essentiële eisen van Bijlage I (Bijlage VII punt 3).",
+            "Documenteer de verklaarde ondersteuningsperiode (minimaal 5 jaar volgens Art. 13(8), tenzij de verwachte levensduur korter is) en bewaar het dossier 10 jaar.",
+            "Archiveer uw machineleesbare CycloneDX 1.6 SBOM lokaal samen met uw kwetsbaarheidsbeheer.",
+        ],
+    },
+    {
+        "slug": "cra-annex-v-eu-declaration-of-conformity",
+        "lang": "en",
+        "title": "EU CRA Annex V: 8-Point EU Declaration of Conformity & CE Marking Guide",
+        "description": "How to prepare the 8 mandatory elements of the EU Declaration of Conformity under CRA Annex V and Article 28 before affixing the CE mark.",
+        "ecosystem": "All Digital Products",
+        "lockfile": "Annex V / Technical File",
+        "steps": [
+            "Identify the exact product name, version/type, and manufacturer legal name and full registered address (Annex V points 1–2).",
+            "Include the mandatory sole-responsibility statement and clear object identification for traceability (Annex V points 3–4).",
+            "Reference Regulation (EU) 2024/2847 and list any harmonised standards, common specifications, or Notified Body details where applicable (Annex V points 5–7).",
+            "Keep draft declarations clearly marked pending until formally approved and externally signed with place and date by an authorized representative (Annex V point 8).",
+        ],
+    },
+    {
+        "slug": "anexo-v-declaracion-conformidad-ue-cra",
+        "lang": "es",
+        "title": "Anexo V del CRA: Declaración UE de Conformidad (8 Puntos) y Marcado CE",
+        "description": "Guía práctica sobre los 8 puntos obligatorios de la Declaración UE de Conformidad del Anexo V y Artículo 28 del Reglamento (UE) 2024/2847.",
+        "ecosystem": "Todos los ecosistemas",
+        "lockfile": "Anexo V / Expediente Técnico",
+        "steps": [
+            "Identifica con precisión el producto, versión y razón social más dirección postal completa del fabricante (Anexo V puntos 1–2).",
+            "Incluye la declaración de responsabilidad exclusiva del fabricante y la descripción del objeto para trazabilidad (Anexo V puntos 3–4).",
+            "Cita el Reglamento (UE) 2024/2847, las normas armonizadas aplicables y los datos del Organismo Notificado solo cuando proceda (Anexo V puntos 5–7).",
+            "Mantén el documento como borrador pendiente hasta su firma externa efectiva con lugar, fecha y cargo autorizado (Anexo V punto 8).",
+        ],
+    },
+    {
+        "slug": "anhang-v-eu-konformitaetserklaerung-cra",
+        "lang": "de",
+        "title": "EU CRA Anhang V: EU-Konformitätserklärung (8 Punkte) & CE-Kennzeichnung",
+        "description": "Die 8 Pflichtangaben der EU-Konformitätserklärung nach Anhang V und Artikel 28 der EU-Verordnung 2024/2847 verständlich erklärt.",
+        "ecosystem": "Alle Ökosysteme",
+        "lockfile": "Anhang V / Technische Doku",
+        "steps": [
+            "Geben Sie Produktbezeichnung, Version sowie vollständigen Namen und Anschrift des Herstellers an (Anhang V Punkte 1–2).",
+            "Nehmen Sie die Erklärung über die alleinige Verantwortung des Herstellers und die eindeutige Produktidentifikation auf (Anhang V Punkte 3–4).",
+            "Verweisen Sie auf Verordnung (EU) 2024/2847, angewandte harmonisierte Normen und ggf. die notifizierte Stelle (Anhang V Punkte 5–7).",
+            "Kennzeichnen Sie Entwürfe eindeutig als ausstehend bis zur formalen externen Unterzeichnung mit Ort und Datum (Anhang V Punkt 8).",
+        ],
+    },
+    {
+        "slug": "annexe-v-declaration-ue-conformite-cra",
+        "lang": "fr",
+        "title": "Annexe V du CRA : Déclaration UE de Conformité (8 Points) et Marquage CE",
+        "description": "Les 8 mentions obligatoires de la Déclaration UE de Conformité au titre de l'Annexe V et de l'Article 28 du Règlement (UE) 2024/2847.",
+        "ecosystem": "Tous écosystèmes",
+        "lockfile": "Annexe V / Dossier Technique",
+        "steps": [
+            "Indiquez le produit, la version ainsi que la raison sociale et l'adresse complète du fabricant (Annexe V points 1–2).",
+            "Incluez la mention de responsabilité exclusive du fabricant et l'identification précise de l'objet (Annexe V points 3–4).",
+            "Référencez le Règlement (UE) 2024/2847, les normes harmonisées pertinentes et l'organisme notifié le cas échéant (Annexe V points 5–7).",
+            "Conservez le document en brouillon en attente jusqu'à signature externe formelle avec lieu et date (Annexe V point 8).",
+        ],
+    },
+    {
+        "slug": "allegato-v-dichiarazione-conformita-ue-cra",
+        "lang": "it",
+        "title": "Allegato V CRA: Dichiarazione UE di Conformità (8 Punti) e Marcatura CE",
+        "description": "Guida agli 8 punti obbligatori della Dichiarazione UE di Conformità ai sensi dell'Allegato V e dell'Articolo 28 del Regolamento (UE) 2024/2847.",
+        "ecosystem": "Tutti gli ecosistemi",
+        "lockfile": "Allegato V / Fascicolo Tecnico",
+        "steps": [
+            "Indica nome del prodotto, versione, ragione sociale e indirizzo completo del produttore (Allegato V punti 1–2).",
+            "Inserisci la dichiarazione di responsabilità esclusiva del produttore e l'identificazione dell'oggetto (Allegato V punti 3–4).",
+            "Cita il Regolamento (UE) 2024/2847, le norme armonizzate applicate e l'eventuale organismo notificato (Allegato V punti 5–7).",
+            "Mantieni la bozza chiaramente in sospeso fino alla firma esterna effettiva con luogo e data (Allegato V punto 8).",
+        ],
+    },
+    {
+        "slug": "bijlage-v-eu-conformiteitsverklaring-cra",
+        "lang": "nl",
+        "title": "EU CRA Bijlage V: EU-Conformiteitsverklaring (8 Punten) & CE-Markering",
+        "description": "Overzicht van de 8 verplichte onderdelen van de EU-conformiteitsverklaring onder CRA Bijlage V en Artikel 28 (Verordening EU 2024/2847).",
+        "ecosystem": "Alle ecosystemen",
+        "lockfile": "Bijlage V / Technisch Dossier",
+        "steps": [
+            "Vermeld productnaam, versie en de volledige naam en vestigingsadres van de fabrikant (Bijlage V punten 1–2).",
+            "Neem de verklaring van uitsluitende verantwoordelijkheid van de fabrikant en eenduidige productidentificatie op (Bijlage V punten 3–4).",
+            "Verwijs naar Verordening (EU) 2024/2847, toegepaste geharmoniseerde normen en eventueel de aangemelde instantie (Bijlage V punten 5–7).",
+            "Markeer concepten duidelijk als openstaand tot formele externe ondertekening met plaats en datum (Bijlage V punt 8).",
+        ],
+    },
+    {
+        "slug": "nextjs-react-typescript-cra-sbom",
+        "lang": "en",
+        "title": "EU CRA SBOM & Vulnerability Guide for Next.js, React & TypeScript Apps",
+        "description": "Generate CycloneDX 1.6 SBOMs from package-lock.json for Next.js, React, and TypeScript products and monitor OSV.dev + CISA KEV Art. 14 alerts locally.",
+        "ecosystem": "npm (Next.js / React)",
+        "lockfile": "package-lock.json",
+        "steps": [
+            "Always scan package-lock.json rather than package.json alone so transitive React/Next.js dependencies have exact pinned SemVer versions.",
+            "Run CRAComply in Strictly Local mode if your lockfile contains private scoped packages, or exclude internal scopes in the Pro CLI.",
+            "Export a CycloneDX 1.6 SBOM per production release and verify any CVSS Critical/High advisories with OSV.dev.",
+            "Track actively exploited CVEs against CISA KEV to prepare your Article 14 24-hour ENISA response workflow.",
+        ],
+    },
+    {
+        "slug": "django-fastapi-python-cra-compliance",
+        "lang": "en",
+        "title": "EU CRA Compliance for Django & FastAPI Python Applications (requirements.txt / poetry.lock)",
+        "description": "Practical CRA workflow for Python web teams using Django or FastAPI: pin exact versions, export CycloneDX 1.6 SBOMs, and prepare Annex VII documentation.",
+        "ecosystem": "PyPI (Django / FastAPI)",
+        "lockfile": "requirements.txt / poetry.lock",
+        "steps": [
+            "Export pinned requirements.txt (exact == versions) or commit poetry.lock so unpinned ranges do not leave coverage gaps.",
+            "Scan your lockfile client-side in CRAComply to produce a CycloneDX 1.6 SBOM and SHA-256 manifest fingerprint.",
+            "Review license flags and OSV.dev fixed versions before tagging a release.",
+            "Hand off your free diagnostic JSON into the offline Pro Workstation to maintain Annex VII, Annex V, and remediation records.",
+        ],
+    },
+    {
+        "slug": "spring-boot-java-cra-sbom-guide",
+        "lang": "en",
+        "title": "EU CRA CycloneDX SBOM & OSV Guide for Java Spring Boot Teams (pom.xml)",
+        "description": "How Java and Spring Boot teams audit Maven pom.xml dependencies, handle property versions, export CycloneDX 1.6 SBOMs, and monitor CRA Art. 14 KEV alerts.",
+        "ecosystem": "Maven (Spring Boot)",
+        "lockfile": "pom.xml",
+        "steps": [
+            "Resolve Maven <properties> and verify BOM-managed dependencies so no component version remains unresolved.",
+            "Inspect pom.xml locally in CRAComply to generate a CycloneDX 1.6 SBOM and check OSV.dev + CISA KEV advisories.",
+            "Document non-exploitable transitive CVEs with explicit justification and evidence in OpenVEX v0.2.",
+            "Archive release SBOMs and technical documentation for at least 10 years per CRA Article 13(13).",
+        ],
+    },
+    {
+        "slug": "laravel-symfony-php-cra-compliance",
+        "lang": "en",
+        "title": "EU CRA Compliance & composer.lock SBOM Guide for Laravel & Symfony Teams",
+        "description": "Scan PHP composer.lock dependencies locally, export CycloneDX 1.6 SBOMs, and prepare EU Cyber Resilience Act Annex VII files for Laravel and Symfony apps.",
+        "ecosystem": "Packagist (Laravel / Symfony)",
+        "lockfile": "composer.lock",
+        "steps": [
+            "Commit composer.lock for every release so exact Packagist versions (not dev branches) are inventoried.",
+            "Drop composer.lock into CRAComply's browser scanner for CycloneDX 1.6 SBOM export and OSV.dev + CISA KEV screening.",
+            "Document your minimum 5-year security support policy and publish a SECURITY.md disclosure contact.",
+            "Export your Free diagnostic JSON handoff to assemble multilingual Annex VII/V records offline.",
+        ],
+    },
+    {
+        "slug": "ruby-rails-gemfile-lock-cra-sbom",
+        "lang": "en",
+        "title": "EU CRA SBOM & Vulnerability Scanning for Ruby on Rails (Gemfile.lock)",
+        "description": "How Ruby on Rails engineering teams parse Gemfile.lock locally, generate CycloneDX 1.6 SBOMs, and track CRA Article 14 KEV vulnerabilities.",
+        "ecosystem": "RubyGems (Rails)",
+        "lockfile": "Gemfile.lock",
+        "steps": [
+            "Use Gemfile.lock (not Gemfile) so every transitive RubyGem is captured with its exact installed version.",
+            "Generate a CycloneDX 1.6 SBOM in your browser with CRAComply without uploading source code.",
+            "Cross-check OSV.dev RubyGems advisories and flag any CISA KEV actively exploited vulnerability for 24h Art. 14 triage.",
+            "Maintain versioned release diffs and supplier records inside your Annex VII Technical Documentation.",
+        ],
+    },
+    {
+        "slug": "cyclonedx-vs-spdx-eu-cra-sbom",
+        "lang": "en",
+        "title": "CycloneDX 1.6 vs. SPDX 2.3 for EU Cyber Resilience Act SBOM Compliance",
+        "description": "Practical comparison of CycloneDX 1.6 and SPDX 2.3 JSON under Regulation (EU) 2024/2847, BSI TR-03183-2, and OpenVEX vulnerability triage.",
+        "ecosystem": "SBOM Standards",
+        "lockfile": "CycloneDX 1.6 / SPDX 2.3 JSON",
+        "steps": [
+            "Both CycloneDX and SPDX are widely recognized machine-readable SBOM formats aligned with CRA Annex I Part II(1).",
+            "Ensure every SBOM component carries an exact pinned version (ranges such as ^2.0.0 or >=1.2 cannot be reliably evaluated against vulnerability feeds).",
+            "CRAComply reads both CycloneDX 1.6 JSON and SPDX 2.3 JSON for diagnostics and exports CycloneDX 1.6 JSON free in the browser.",
+            "Pair your release SBOM with OpenVEX v0.2 statements when documenting why a reported CVE is not exploitable in your product.",
+        ],
+    },
 ]
 
 
@@ -794,14 +1046,33 @@ GUIDE_UI: dict[str, dict[str, str]] = {
     },
 }
 
-# Only genuinely equivalent regional SME overview guides carry reciprocal hreflang annotations
-SME_HREFLANG_SLUGS: dict[str, str] = {
-    "es": "guia-cra-espana-pymes-software",
-    "de": "cra-leitfaden-kmu-deutschland",
-    "fr": "guide-cra-pme-logiciel-france",
-    "it": "guida-cra-pmi-software-italia",
-    "nl": "cra-gids-mkb-software-nederland",
-}
+# Only genuinely equivalent regional/topical guides carry reciprocal hreflang annotations
+HREFLANG_CLUSTERS: list[dict[str, str]] = [
+    {
+        "es": "guia-cra-espana-pymes-software",
+        "de": "cra-leitfaden-kmu-deutschland",
+        "fr": "guide-cra-pme-logiciel-france",
+        "it": "guida-cra-pmi-software-italia",
+        "nl": "cra-gids-mkb-software-nederland",
+    },
+    {
+        "en": "cra-annex-vii-technical-documentation-checklist",
+        "es": "anexo-vii-documentacion-tecnica-cra-guia",
+        "de": "anhang-vii-technische-dokumentation-cra",
+        "fr": "annexe-vii-documentation-technique-cra",
+        "it": "allegato-vii-documentazione-tecnica-cra",
+        "nl": "bijlage-vii-technische-documentatie-cra",
+    },
+    {
+        "en": "cra-annex-v-eu-declaration-of-conformity",
+        "es": "anexo-v-declaracion-conformidad-ue-cra",
+        "de": "anhang-v-eu-konformitaetserklaerung-cra",
+        "fr": "annexe-v-declaration-ue-conformite-cra",
+        "it": "allegato-v-dichiarazione-conformita-ue-cra",
+        "nl": "bijlage-v-eu-conformiteitsverklaring-cra",
+    },
+]
+SME_HREFLANG_SLUGS: dict[str, str] = HREFLANG_CLUSTERS[0]
 
 
 def render_guides_and_feeds(kev_data: dict[str, Any], now_dt: datetime.datetime | None = None) -> dict[str, str]:
@@ -824,12 +1095,14 @@ def render_guides_and_feeds(kev_data: dict[str, Any], now_dt: datetime.datetime 
         urls.append(page_url)
 
         hreflang_links = ""
-        if g["slug"] in SME_HREFLANG_SLUGS.values():
-            hl_lines = [
-                f'  <link rel="alternate" hreflang="{hl}" href="{SITE_URL}/guides/{slug}.html">'
-                for hl, slug in SME_HREFLANG_SLUGS.items()
-            ]
-            hreflang_links = "\n" + "\n".join(hl_lines)
+        for cluster in HREFLANG_CLUSTERS:
+            if g["slug"] in cluster.values():
+                hl_lines = [
+                    f'  <link rel="alternate" hreflang="{hl}" href="{SITE_URL}/guides/{slug}.html">'
+                    for hl, slug in cluster.items()
+                ]
+                hreflang_links = "\n" + "\n".join(hl_lines)
+                break
 
         related_candidates = [
             og for og in GUIDES
