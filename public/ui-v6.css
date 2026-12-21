@@ -1074,4 +1074,5 @@ tbody tr:hover { background: var(--hover); }
 .pricing-card.featured { background-image: none; }
 @media (min-width: 641px) {
   .app-main { padding-bottom: 6rem; }
+  .footer { padding-bottom: 4.5rem; }
 }
