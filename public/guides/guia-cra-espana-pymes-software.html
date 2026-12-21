@@ -6,54 +6,76 @@
   <title>Guía EU Cyber Resilience Act (CRA) para Pymes de Software en España (2026–2027) | CRAComply</title>
   <meta name="description" content="Todo lo que las pymes de software, agencias y desarrolladores independientes deben cumplir bajo el Reglamento (UE) 2024/2847: SBOM, Anexo VII y reporte ENISA 24h.">
   <link rel="canonical" href="https://cracomply.pages.dev/guides/guia-cra-espana-pymes-software.html">
+  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/guia-cra-espana-pymes-software.html">
+  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/cra-leitfaden-kmu-deutschland.html">
+  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/guide-cra-pme-logiciel-france.html">
+  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/guida-cra-pmi-software-italia.html">
+  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/cra-gids-mkb-software-nederland.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CRAComply">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://cracomply.pages.dev/guides/guia-cra-espana-pymes-software.html">
+  <meta property="og:title" content="Guía EU Cyber Resilience Act (CRA) para Pymes de Software en España (2026–2027)">
+  <meta property="og:description" content="Todo lo que las pymes de software, agencias y desarrolladores independientes deben cumplir bajo el Reglamento (UE) 2024/2847: SBOM, Anexo VII y reporte ENISA 24h.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Guía EU Cyber Resilience Act (CRA) para Pymes de Software en España (2026–2027)">
+  <meta name="twitter:description" content="Todo lo que las pymes de software, agencias y desarrolladores independientes deben cumplir bajo el Reglamento (UE) 2024/2847: SBOM, Anexo VII y reporte ENISA 24h.">
   <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Guía EU Cyber Resilience Act (CRA) para Pymes de Software en España (2026–2027)", "description": "Todo lo que las pymes de software, agencias y desarrolladores independientes deben cumplir bajo el Reglamento (UE) 2024/2847: SBOM, Anexo VII y reporte ENISA 24h.", "dateModified": "2026-12-20", "inLanguage": "es", "author": {"@type": "Organization", "name": "CRAComply"}, "url": "https://cracomply.pages.dev/guides/guia-cra-espana-pymes-software.html"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Guía EU Cyber Resilience Act (CRA) para Pymes de Software en España (2026–2027)", "description": "Todo lo que las pymes de software, agencias y desarrolladores independientes deben cumplir bajo el Reglamento (UE) 2024/2847: SBOM, Anexo VII y reporte ENISA 24h.", "dateModified": "2026-12-11", "inLanguage": "es", "author": {"@type": "Organization", "name": "CRAComply"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/guia-cra-espana-pymes-software.html"}, "url": "https://cracomply.pages.dev/guides/guia-cra-espana-pymes-software.html"}</script>
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
-      <a class="brand" href="../index.html">CRAComply<span>EU 2024/2847</span></a>
+      <a class="brand" href="../index.html?lang=es">CRAComply<span>EU 2024/2847</span></a>
       <nav class="nav">
-        <a href="../index.html#scanner">Free SBOM Scanner</a>
-        <a href="../index.html#classifier">CRA Classifier</a>
-        <a href="../index.html#kev-tracker">Art. 14 KEV Tracker</a>
-        <a class="btn btn-sm btn-primary" href="../index.html#pro-kit">Pro Kit — €39</a>
+        <a href="../index.html?lang=es#scanner">Escáner SBOM Gratis</a>
+        <a href="../index.html?lang=es#classifier">Clasificador CRA</a>
+        <a href="../index.html?lang=es#kev-tracker">Monitor KEV Art. 14</a>
+        <a class="btn btn-sm btn-primary" href="../index.html?lang=es#pro-kit">Kit Pro — 39 €</a>
       </nav>
     </div>
   </header>
   <main class="container guide-article">
-    <p class="eyebrow">Ecosystem: Todos los ecosistemas · Lockfile: <code>package-lock.json / requirements.txt / composer.lock</code> · Updated: 2026-12-20</p>
+    <p class="eyebrow">Ecosistema: Todos los ecosistemas · Manifiesto: <code>package-lock.json / requirements.txt / composer.lock</code> · Catálogo: 2026-12-11</p>
     <h1>Guía EU Cyber Resilience Act (CRA) para Pymes de Software en España (2026–2027)</h1>
     <p class="lead">Todo lo que las pymes de software, agencias y desarrolladores independientes deben cumplir bajo el Reglamento (UE) 2024/2847: SBOM, Anexo VII y reporte ENISA 24h.</p>
     <div class="card">
-      <h2>Actionable CRA Compliance Steps</h2>
+      <h2>Pasos Prácticos de Preparación CRA</h2>
       <ol class="guide-steps"><li>Verifica que NO existe exención para microempresas en el CRA: cualquier software comercializado en la UE está sujeto a la norma.</li>
 <li>Desde el 11 de septiembre de 2026 es obligatorio reportar vulnerabilidades explotadas activamente a ENISA/INCIBE-CERT en menos de 24 horas.</li>
 <li>Antes del 11 de diciembre de 2027 debes disponer de SBOM legible por máquina (CycloneDX/SPDX), Expediente Técnico (Anexo VII) y Declaración UE de Conformidad (Anexo V).</li>
-<li>Automatiza el escaneo de dependencias con nuestro escáner privado gratuito y descarga el Kit Pro multilingüe para cerrar el expediente en una tarde.</li></ol>
+<li>Automatiza el escaneo de dependencias con el escáner privado gratuito en el navegador, exporta el traspaso JSON y prepara los borradores del expediente técnico en el Kit Pro offline (39 €).</li></ol>
       <div class="cta-row">
-        <a class="btn btn-primary" href="../index.html#scanner">Run Free Client-Side SBOM Scan Now</a>
-        <a class="btn btn-outline" href="https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ">Download CRA Pro Kit (€39 One-Time)</a>
+        <a class="btn btn-primary" href="../index.html?lang=es#scanner">Abrir Escáner SBOM Gratuito (Local)</a>
+        <a class="btn btn-outline" href="../index.html?lang=es#pro-kit">Comparar Gratis vs. Kit Pro (39 €)</a>
+        <a class="btn btn-outline" href="https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ" target="_blank" rel="noopener noreferrer">Adquirir Kit Pro vía Polar.sh (39 €)</a>
       </div>
     </div>
     <div class="card">
-      <h2>Latest Actively Exploited CVEs (CRA Art. 14 24h ENISA Watchlist)</h2>
-      <p class="muted">Automatically refreshed daily from CISA KEV (1861 tracked vulnerabilities).</p>
+      <h2>Últimos CVE Explotados Activamente (Vigilancia Art. 14 ENISA 24h)</h2>
+      <p class="muted">Actualizado desde CISA KEV (1826 vulnerabilidades en seguimiento, catálogo 2026.12.11).</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>CVE ID</th><th>Vendor &amp; Product</th><th>Date Added</th></tr></thead>
-          <tbody><tr><td><code>CVE-2026-152070</code></td><td>Acronis — Acronis Backup</td><td>2026-12-18</td></tr>
-<tr><td><code>CVE-2026-152079</code></td><td>Acronis — Acronis Backup</td><td>2026-12-18</td></tr>
-<tr><td><code>CVE-2026-146888</code></td><td>Mitel — MiCollab</td><td>2026-12-18</td></tr>
-<tr><td><code>CVE-2026-146879</code></td><td>Mitel — MiCollab</td><td>2026-12-18</td></tr>
-<tr><td><code>CVE-2026-146868</code></td><td>Mitel — MiCollab and MiVoice</td><td>2026-12-18</td></tr></tbody>
+          <thead><tr><th>ID CVE</th><th>Fabricante y Producto</th><th>Fecha de alta</th></tr></thead>
+          <tbody><tr><td><code>CVE-2026-140097</code></td><td>Vite — Vite</td><td>2026-12-11</td></tr>
+<tr><td><code>CVE-2026-136858</code></td><td>JetBrains — TeamCity</td><td>2026-12-10</td></tr>
+<tr><td><code>CVE-2026-147577</code></td><td>Fortinet — FortiAnalyzer and FortiManager</td><td>2026-12-10</td></tr>
+<tr><td><code>CVE-2026-0342</code></td><td>Palo Alto Networks — PAN-OS</td><td>2026-12-10</td></tr>
+<tr><td><code>CVE-2026-105519</code></td><td>Microsoft — Windows</td><td>2026-12-10</td></tr></tbody>
         </table>
       </div>
+    </div>
+    <div class="card">
+      <h2>Guías CRA Relacionadas</h2>
+      <ul class="guide-steps"><li><a href="article-14-enisa-24h-reporting.html">EU CRA Article 14: 24-Hour ENISA Vulnerability Reporting Playbook (Active Since Sept 2026)</a></li>
+<li><a href="openvex-eu-cra-vulnerability-evidence.html">OpenVEX &amp; EU Cyber Resilience Act: Proving Non-Exploitable CVEs in Your Technical File</a></li>
+<li><a href="eu-cra-deadlines-penalties-2026-2027.html">EU Cyber Resilience Act (CRA) Deadlines &amp; Penalties: 2026–2027 Compliance Calendar</a></li></ul>
     </div>
   </main>
   <footer class="footer">
     <div class="container">
-      <p>CRAComply · Automated EU Cyber Resilience Act Toolkit · <a href="../index.html">Back to Scanner</a> · <a href="../feed.xml">RSS Feed</a></p>
+      <p>CRAComply · EU 2024/2847 · <a href="../index.html?lang=es">Volver al Escáner</a> · <a href="../feed.xml">Feed RSS</a> · <a href="../sitemap.xml">Sitemap</a></p>
+      <p class="muted small">Herramienta técnica auxiliar — no constituye asesoramiento legal ni certifica conformidad ni envía notificaciones Art. 14 automáticamente.</p>
     </div>
   </footer>
 </body>

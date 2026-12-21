@@ -2,8 +2,12 @@ name: Weekly Automated Operations & Health Report
 
 on:
   schedule:
-    - cron: '0 7 * * 1' # Every Monday 07:00 UTC
+    - cron: '0 7 * * 1' # Every Monday 07:00 UTC (runs with PC off once activated)
   workflow_dispatch:
+
+concurrency:
+  group: cracomply-weekly-report
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -20,15 +24,28 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Generate weekly status report
-        run: python scripts/generate_weekly_report.py
+      - name: Run standalone public verification tests (network-isolated)
+        run: python -B tests/net_isolation.py tests.test_public_distribution
 
-      - name: Commit weekly report
+      - name: Generate weekly operational health report
+        id: gen_report
+        continue-on-error: true
+        run: python -B scripts/generate_weekly_report.py
+
+      - name: Commit weekly report if changed
         run: |
           git config user.name "cracomply-bot"
           git config user.email "bot@cracomply.local"
           git add reports/weekly-status.md
           if ! git diff --cached --quiet; then
-            git commit -m "docs(auto): weekly health report [$(date -u +%Y-%m-%d)]"
+            git commit -m "docs(auto): weekly health report [$(date -u +%Y-%m-%d)] [skip ci]"
             git push
+          else
+            echo "No report changes to commit."
           fi
+
+      - name: Surface health check failure to workflow status
+        if: steps.gen_report.outcome == 'failure'
+        run: |
+          echo "Weekly health report detected operational errors. Inspect reports/weekly-status.md."
+          exit 1

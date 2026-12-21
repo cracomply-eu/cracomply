@@ -2,8 +2,12 @@ name: Daily KEV Intelligence & Programmatic SEO Update
 
 on:
   schedule:
-    - cron: '0 6 * * *' # Daily at 06:00 UTC (runs even with PC off)
+    - cron: '0 6 * * *' # Daily at 06:00 UTC (runs with PC off once activated)
   workflow_dispatch:
+
+concurrency:
+  group: cracomply-daily-update
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -20,20 +24,75 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Refresh CISA KEV dataset, SEO guides, sitemap & RSS
-        run: python scripts/update_kev_and_seo.py
-
-      - name: Run automated verification test suite
-        run: python -m unittest discover -s tests -v
-
-      - name: Commit updated data and SEO pages if changed
+      - name: Refresh & strictly validate CISA KEV dataset, SEO guides, sitemap & RSS
+        id: kev_update
+        continue-on-error: true
         run: |
+          set +e
+          python -B scripts/update_kev_and_seo.py
+          RC=$?
+          echo "rc=$RC" >> "$GITHUB_OUTPUT"
+          exit $RC
+
+      - name: Run standalone public verification tests (network-isolated)
+        id: pub_tests
+        if: steps.kev_update.outputs.rc == '0'
+        continue-on-error: true
+        run: |
+          set +e
+          python -B tests/net_isolation.py tests.test_public_distribution
+          TRC=$?
+          echo "rc=$TRC" >> "$GITHUB_OUTPUT"
+          exit $TRC
+
+      - name: Persist public content (only if changed & tests passed) and operational sync status
+        if: steps.kev_update.outputs.rc == '0' && steps.pub_tests.outputs.rc == '0'
+        run: |
+          rm -f reports/ops/.kev-sync-pre-run.json
           git config user.name "cracomply-bot"
           git config user.email "bot@cracomply.local"
           git add public/data/kev-cra.json public/guides/ public/sitemap.xml public/robots.txt public/feed.xml
           if ! git diff --cached --quiet; then
-            git commit -m "chore(auto): daily KEV & SEO refresh [$(date -u +%Y-%m-%d)]"
+            git add reports/ops/kev-sync-status.json
+            git commit -m "chore(auto): daily KEV & SEO content refresh [$(date -u +%Y-%m-%d)] [skip ci]"
             git push
-          else
-            echo "No changes to commit."
+          elif [ -f reports/ops/kev-sync-status.json ]; then
+            # Public content unchanged: persist ONLY operational status outside public/ so recovery & latest check survive across clean runners
+            git add reports/ops/kev-sync-status.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(ops): persist KEV sync check/recovery status [$(date -u +%Y-%m-%d)] [skip ci]"
+              git push
+            fi
           fi
+
+      - name: Discard public changes & persist failure diagnostics when public tests fail
+        if: steps.kev_update.outputs.rc == '0' && steps.pub_tests.outputs.rc != '0'
+        run: |
+          git checkout -- public/
+          python -B scripts/update_kev_and_seo.py --record-test-failure "Public verification tests failed (rc=${{ steps.pub_tests.outputs.rc }})"
+          git config user.name "cracomply-bot"
+          git config user.email "bot@cracomply.local"
+          if [ -f reports/ops/kev-sync-status.json ]; then
+            git add reports/ops/kev-sync-status.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(ops): record public test failure diagnostics [$(date -u +%Y-%m-%d)] [skip ci]"
+              git push
+            fi
+          fi
+          exit 1
+
+      - name: Persist operational failure diagnostics outside public/ when KEV updater fails
+        if: steps.kev_update.outputs.rc != '0'
+        run: |
+          git checkout -- public/
+          git config user.name "cracomply-bot"
+          git config user.email "bot@cracomply.local"
+          if [ -f reports/ops/kev-sync-status.json ]; then
+            git add reports/ops/kev-sync-status.json
+            if ! git diff --cached --quiet; then
+              git commit -m "chore(ops): record KEV sync failure diagnostics [$(date -u +%Y-%m-%d)] [skip ci]"
+              git push
+            fi
+          fi
+          echo "KEV update failed with rc=${{ steps.kev_update.outputs.rc }}; last valid public/ preserved."
+          exit ${{ steps.kev_update.outputs.rc }}

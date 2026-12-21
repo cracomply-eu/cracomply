@@ -1,26 +1,34 @@
-# CRAComply — Free EU Cyber Resilience Act (CRA) SBOM & Article 14 Scanner
+﻿# CRAComply — Free EU Cyber Resilience Act (CRA) SBOM & Article 14 Scanner
 
-**CRAComply** is a zero-cost, privacy-first web application and zero-dependency Python CLI built to help software SMEs, agencies, and indie makers comply with the **EU Cyber Resilience Act (Regulation (EU) 2024/2847)**.
+**CRAComply** (current version defined in `VERSION`: `v5.24`) is a privacy-first web application built to help software SMEs, agencies, and indie makers prepare technical diagnostics for the **EU Cyber Resilience Act (Regulation (EU) 2024/2847)**.
 
-- **Active since Sept 11, 2026:** Mandatory 24-hour ENISA reporting for actively exploited vulnerabilities (Article 14).
-- **Full deadline Dec 11, 2027:** Mandatory machine-readable SBOM (CycloneDX/SPDX), Technical Documentation (Annex VII), and CE Marking — **with no micro-enterprise exemption**.
+- **Active since Sept 11, 2026:** Mandatory 24-hour early warning to ENISA for actively exploited vulnerabilities and severe incidents (Article 14).
+- **Full application Dec 11, 2027:** Mandatory machine-readable SBOM, Annex VII Technical Documentation, and CE Marking — **with no micro-enterprise exemption**.
+- **Disclaimer:** CRAComply is a technical preparation and documentation aid. It does not issue legal certifications, automate electronic signatures, or submit official ENISA notifications.
 
-## Features
-- **100% Client-Side Lockfile Scanner:** Supports `package-lock.json`, `package.json`, `requirements.txt`, `go.mod`, `Cargo.lock`, `composer.lock`, and `CycloneDX JSON`.
-- **Live OSV.dev + Daily CISA KEV Cross-Check:** Flags actively exploited vulnerabilities requiring 24h ENISA notification.
-- **CycloneDX 1.5 SBOM Generator:** Export audit-ready SBOMs in one click or via CI/CD.
-- **Multilingual UI & SEO Guides:** Available in English, Spanish, German, and French.
-- **Zero-Cost Cloud Automation:** GitHub Actions updates KEV intelligence, SEO guides, `sitemap.xml`, and `feed.xml` every 24h and auto-deploys to Cloudflare Pages.
+## Supported Input Formats vs. Exports (Verified Executable Matrix)
 
-## Quick Local Run
+| Capability | Formats | Notes |
+|---|---|---|
+| **Input manifests parsed (10 formats)** | `package-lock.json`, `package.json`, `requirements.txt`, `poetry.lock`, `go.mod` (including `replace` resolution), `Cargo.lock`, `composer.lock`, `pom.xml` (with property resolution), `Gemfile.lock`, plus **CycloneDX 1.6 JSON** and **SPDX 2.3 JSON** (read-only) | Unpinned version ranges (`^2.0.0`, `>=1.2`, `1.*`, unresolved Maven properties, local Go `replace`) are inventoried without guessing exact versions and mark coverage partial. `yarn.lock` and `pyproject.toml` are **not** currently supported. |
+| **Free Web exports** | **CycloneDX 1.6 SBOM JSON** + **Free → Pro Diagnostic Handoff JSON** (`cracomply-free-handoff-v1`) | OpenVEX v0.2, Executive PDF, and Annex VII/V are available as **interactive previews / 1-page sample** in the free tier; full editable exports are in the Pro Kit. |
+| **Pro Kit exports (€39 one-time)** | **Word (`.docx`)**, **4-Sheet Excel (`.xlsx`)**, **Pro Compliance CSV**, **OpenVEX v0.2 JSON**, **Markdown** (Annex VII, 8-point Annex V, Art. 14 Playbook, `SECURITY.md`), **Print/PDF A4**, and **Shareable Project ZIP** | Offline HTML Workstation (`file://`, 0 network calls), 6 languages (`EN/ES/DE/FR/IT/NL`) for workstation/DOCX/XLSX/Annex VII templates; common reference templates and CLI are in English. |
+
+## Free Web App vs. Commercial Pro Kit
+- **Free Web App (`public/`):** Browser-based scanner supporting the 10 executable manifest/SBOM formats above, CycloneDX 1.6 SBOM export, CISA KEV Art. 14 watchlist, CRA classifier, Annex I checklist diagnostic, local CRA assistant in **6 languages (EN, ES, DE, FR, IT, NL)**, **Strictly Local privacy mode** (0 outbound network requests), and lossless JSON handoff (`cracomply-free-handoff-v1`) to Pro.
+- **Commercial Pro Kit (€39 one-time per company, distributed separately via Polar.sh):** Self-contained offline HTML workstation (multi-project, Annex VII, Annex V 8-point declaration, Art. 14 playbook, `SECURITY.md`, DOCX, 4-sheet XLSX, CSV, OpenVEX v0.2, manifest Diff, full history, persistent recovery) plus optional local-first Python CLI & GitHub Action CI (`--offline` default, configurable `--exclude-pattern` / `.cracomply-exclude`). Commercial ZIPs and private Pro build sources are **excluded** from the clean public distribution.
+
+## Offline Mode & Privacy Limitations
+- In **Strictly Local** mode, no manifest data leaves your browser. SBOM generation, SHA-256 hashing, and license/inventory analysis work locally, while live OSV.dev vulnerability lookups are explicitly marked as **not evaluated** (no misleading security score is displayed).
+- In **Connected** mode, package names, ecosystems, and pinned versions from your manifests are queried against `api.osv.dev` (public/private package names cannot be distinguished automatically from manifest fields alone; use Strictly Local mode or CLI `--exclude-pattern` / `.cracomply-exclude` for internal scopes).
+- The public web app includes `manifest.webmanifest`, but does not currently register a Service Worker for offline page reload without network.
+
+## Public Automations (Status)
+- **Prepared locally, pending remote activation:** `.github/workflows/daily-update.yml` (strictly validated CISA KEV refresh + SEO/sitemap/RSS staging with atomic rollback) and `.github/workflows/weekly-report.yml` (operational health report reading `VERSION`, without requiring `dist/`).
+- **External services not yet activated:** live Cloudflare Web Analytics, Google Search Console indexing, Polar live checkout/delivery verification, and external failure alerting hooks.
+
+## Quick Local Run (Public Web)
 ```bash
-python scripts/update_kev_and_seo.py
-python scripts/build_pro_kit.py
-python -m unittest discover -s tests -v
-python -m http.server 8080 --directory public
-```
-
-## CLI Usage
-```bash
-python scripts/cra_audit_cli.py --path . --out ./cra-evidence --fail-on-kev
+python -B tests/net_isolation.py tests.test_public_distribution
+python -m http.server 8080 --bind 127.0.0.1 --directory public
 ```
