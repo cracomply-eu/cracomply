@@ -547,9 +547,13 @@
     var tab = $("#tab-checklist"); if (!tab) return;
     var box = h("div", "fx-chk-viz");
     tab.insertBefore(box, tab.firstChild);
+    var lastSig = "", chkTimer = 0;
     function drawChk() {
       var boxes = $$('input[type="checkbox"]', tab);
       var total = boxes.length || 10, done = boxes.filter(function (b) { return b.checked; }).length;
+      var sig = done + "/" + total + ":" + lang();
+      if (sig === lastSig) return;
+      lastSig = sig;
       var pct = Math.round((done / total) * 100);
       var r = 20, c = 2 * Math.PI * r, dash = (c * (1 - pct / 100)).toFixed(1);
       var col = pct >= 80 ? "var(--c-ok)" : (pct >= 40 ? "var(--c-med)" : "var(--accent)");
@@ -561,8 +565,12 @@
       $(".fx-chk-t", box).textContent = L("chkTitle");
       $(".fx-chk-s", box).textContent = L("chkSub", { d: done, t: total });
     }
-    tab.addEventListener("change", drawChk);
-    new MutationObserver(drawChk).observe(tab, { childList: true, subtree: true });
+    function scheduleChk() { clearTimeout(chkTimer); chkTimer = setTimeout(drawChk, 30); }
+    tab.addEventListener("change", scheduleChk);
+    var gridTarget = $(".checklist-grid", tab);
+    if (gridTarget && window.MutationObserver) {
+      new MutationObserver(scheduleChk).observe(gridTarget, { childList: true });
+    }
     rerender.push(drawChk);
     setTimeout(drawChk, 120);
   });
@@ -848,11 +856,15 @@
     ov.appendChild(execStrip);
     ov.appendChild(archCard);
 
-    var kevCountText = "1,800+";
+    var kevCountText = "1,800+", lastOvSig = "", ovTimer = 0;
     function drawOverviewEnterprise() {
-      execStrip.textContent = "";
       var statEl = $("#kevTotalStat");
-      if (statEl && /^\d+$/.test(statEl.textContent.trim())) kevCountText = statEl.textContent.trim();
+      var fin = statEl && (statEl.getAttribute("data-final") || statEl.textContent.trim());
+      if (fin && /^\d+$/.test(fin)) kevCountText = fin;
+      var sig = kevCountText + ":" + lang();
+      if (sig === lastOvSig) return;
+      lastOvSig = sig;
+      execStrip.textContent = "";
       var metrics = [
         { val: kevCountText, k: "execKev", go: function () { goView("view-workspace"); var t = $('.tab-btn[data-tab="tab-kev"]'); if (t) t.click(); } },
         { val: "10", k: "execFmt", go: function () { goView("view-scanner"); } },
@@ -891,7 +903,9 @@
       archCard.appendChild(flow);
     }
     var statObs = $("#kevTotalStat");
-    if (statObs && window.MutationObserver) new MutationObserver(drawOverviewEnterprise).observe(statObs, { childList: true, characterData: true, subtree: true });
+    if (statObs && window.MutationObserver) {
+      new MutationObserver(function () { clearTimeout(ovTimer); ovTimer = setTimeout(drawOverviewEnterprise, 120); }).observe(statObs, { attributes: true, attributeFilter: ["data-final"] });
+    }
     rerender.push(drawOverviewEnterprise);
     setTimeout(drawOverviewEnterprise, 150);
   });
