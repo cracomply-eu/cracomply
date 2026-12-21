@@ -881,6 +881,12 @@ tbody tr:hover { background: var(--hover); }
   .sb-foot .nav-btn { width: auto; flex: none; font-size: 0.76rem; padding: 0.4rem 0.7rem; border-color: var(--line); }
   .fx-sess-msg { display: none !important; }
 }
+@media (max-width: 980px) {
+  .topbar-inner { gap: 0.6rem; padding: 0 0.9rem; }
+  .brand-tag { display: none; }
+  .fx-cmd-trig { flex: 1 1 130px; margin: 0 0 0 0.4rem; overflow: hidden; }
+  .fx-cmd-trig .fx-kbd { display: none; }
+}
 @media (max-width: 860px) {
   .dashboard-row { grid-template-columns: 1fr; justify-items: center; }
   .kpi-grid { width: 100%; }
@@ -1066,3 +1072,6 @@ tbody tr:hover { background: var(--hover); }
 /* cursor spotlight off: it reads as a gimmick */
 .surface-card, .ov-card, .deadline-card, .fx-exec-card, .fx-deliv-card, .fx-viz-card, .fx-calc-card, .fx-arch-card, .fx-deliverables, .fx-plan, .table-card, .fx-rm-step, .metric-pill, .dashboard-row, .verdict, .history-box, .cmp-card, .rep-ctx-card, .ev-row, .chk-card, .guide-link, .wiz-summary { background-image: none; }
 .pricing-card.featured { background-image: none; }
+@media (min-width: 641px) {
+  .app-main { padding-bottom: 6rem; }
+}
