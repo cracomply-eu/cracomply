@@ -781,3 +781,27 @@ input, textarea { color: var(--text); }
   .fx-roadmap, .fx-deliv-grid { grid-template-columns: minmax(0, 1fr); }
   .fx-cmd-trig .fx-kbd { display: none; }
 }
+
+/* ---------- Article 14 & Article 64 Enterprise Calculators ---------- */
+.fx-calc-card { border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); padding: 1.1rem 1.2rem; margin-bottom: 1.25rem; }
+.fx-f64-card { margin-top: 1.35rem; margin-bottom: 0; }
+.fx-calc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.85rem; }
+.fx-calc-head h3 { margin: 0 0 0.15rem; font-size: 0.94rem; }
+.fx-calc-head p { margin: 0; }
+.fx-calc-ctrl { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.9rem; }
+.fx-calc-lbl { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+.fx-calc-in { max-width: 240px; }
+.fx-calc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; }
+.fx-calc-box { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 0.75rem 0.85rem; border-left: 3px solid var(--accent); }
+.fx-calc-box.lv-crit { border-left-color: var(--c-crit); }
+.fx-calc-box.lv-high { border-left-color: var(--c-high); }
+.fx-calc-box.lv-ok { border-left-color: var(--c-ok); }
+.fx-calc-box span { display: block; font-size: 0.73rem; color: var(--muted); margin-bottom: 0.2rem; }
+.fx-calc-box strong { display: block; font-size: 0.92rem; color: var(--text); }
+.fx-calc-note { margin: 0.7rem 0 0; font-size: 0.73rem; }
+.fx-exec-copy { margin-left: auto; flex: none; }
+
+@media (max-width: 760px) {
+  .fx-calc-grid { grid-template-columns: minmax(0, 1fr); }
+  .fx-exec-copy { margin-left: 0; width: 100%; }
+}

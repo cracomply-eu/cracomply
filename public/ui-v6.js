@@ -32,7 +32,10 @@
       deliv3t: "OpenVEX v0.2 & CycloneDX 1.6", deliv3s: "Evidence-backed vulnerability statements & machine-readable SBOMs",
       deliv4t: "Offline App + CI/CD CLI", deliv4s: "file:// multi-project workstation + local-first Python CLI & GitHub Action",
       delivBtn: "Explore Interactive Pro Demo",
-      execKev: "Tracked CISA KEV", execFmt: "Manifest Formats", execLang: "EU Languages", execGuides: "CRA Guides" },
+      execKev: "Tracked CISA KEV", execFmt: "Manifest Formats", execLang: "EU Languages", execGuides: "CRA Guides",
+      a14Title: "Article 14 ENISA Deadline Calculator", a14Sub: "Compute exact 24h, 72h & 14-day statutory notification windows from discovery time", a14Lbl: "Vulnerability discovery time", a14S1: "24h Early Warning", a14S2: "72h Full Notification", a14S3: "14d Final Report", a14Copy: "Copy timeline", a14Copied: "Incident timeline copied!", a14Note: "Reference calculator (Art. 14 Reg. (EU) 2024/2847). Official ENISA/CSIRT filing remains the manufacturer's responsibility.",
+      f64Title: "Article 64 Statutory Fine Cap Reference", f64Sub: "Maximum statutory administrative fines under Regulation (EU) 2024/2847", f64Lbl: "Annual worldwide turnover (€)", f64T1: "Essential Req. & Art. 13–14 (2.5% / €15M)", f64T2: "Other CRA Obligations (2% / €10M)", f64T3: "Incorrect Info to Authorities (1% / €5M)", f64Note: "Statutory maximums; EU authorities apply proportionality for SMEs/micro-enterprises. Not legal advice.",
+      copyExecBtn: "Copy executive summary", copyExecOk: "Executive summary copied!" },
     es: { kevTitle: "Vulnerabilidades explotadas recientes", kevTracked: "en seguimiento", fmtLine: "Compatible con archivos de bloqueo de npm, PyPI, Go, Rust, PHP, Java y Ruby · CycloneDX · SPDX", viewAll: "Ver todo", howTitle: "Cómo funciona", today: "hoy", dAgo: "hace {n} d", ransom: "Ransomware", kevOffline: "Feed KEV no disponible sin conexión.",
       planTitle: "Plan de corrección", planSub: "Ordenado por riesgo · objetivo: la versión corregida más alta", byPkg: "Por paquete", allAdv: "Todos los avisos", upgradeTo: "Actualizar a", adv1: "1 aviso", advN: "{n} avisos", fixedIn: "Corregido en {v}", noFix: "Sin corrección publicada",
       vGood: "Saludable", vAttn: "Requiere atención", vCrit: "En riesgo", vUneval: "No evaluado", vPartial: "Cobertura parcial", vSum: "<b>{v}</b> avisos en <b>{p}</b> de {d} paquetes · <b>{ch}</b> críticos/altos · <b>{k}</b> explotados activamente", vNone: "Sin vulnerabilidades conocidas en {d} paquetes.", vOfflineSum: "Inventario analizado ({d} paquetes). Consulta OSV.dev y KEV omitida en modo solo local.", vFailSum: "Inventario analizado ({d} paquetes). Consulta de vulnerabilidades fallida — puntuación no disponible.", vPartSum: "Inventario analizado ({d} paquetes). Cobertura OSV/KEV parcial ({v} avisos vistos) — puntuación no disponible.",
@@ -53,7 +56,10 @@
       deliv3t: "OpenVEX v0.2 y CycloneDX 1.6", deliv3s: "Declaraciones de vulnerabilidad con evidencia y SBOM legible por máquina",
       deliv4t: "App Offline + CLI CI/CD", deliv4s: "Estación multiproyecto file:// + CLI Python local-first y GitHub Action",
       delivBtn: "Explorar Demo Interactiva Pro",
-      execKev: "KEV CISA en seguimiento", execFmt: "Formatos soportados", execLang: "Idiomas UE", execGuides: "Guías CRA" },
+      execKev: "KEV CISA en seguimiento", execFmt: "Formatos soportados", execLang: "Idiomas UE", execGuides: "Guías CRA",
+      a14Title: "Calculadora de plazos Artículo 14 ENISA", a14Sub: "Calcula los plazos exactos de 24 h, 72 h y 14 días desde la detección", a14Lbl: "Fecha/hora de detección", a14S1: "Alerta temprana 24 h", a14S2: "Notificación 72 h", a14S3: "Informe final 14 días", a14Copy: "Copiar cronología", a14Copied: "¡Cronología copiada!", a14Note: "Calculadora orientativa (Art. 14 Reg. UE 2024/2847). La notificación oficial a ENISA/CSIRT corresponde al fabricante.",
+      f64Title: "Referencia de topes sancionadores Art. 64", f64Sub: "Límites máximos legales del Reglamento (UE) 2024/2847 según facturación", f64Lbl: "Facturación global anual (€)", f64T1: "Requisitos esenciales y Art. 13–14 (2,5 % / 15 M€)", f64T2: "Otras obligaciones CRA (2 % / 10 M€)", f64T3: "Información inexacta a autoridades (1 % / 5 M€)", f64Note: "Topes máximos legales; las autoridades aplican proporcionalidad en pymes y microempresas. No es asesoramiento legal.",
+      copyExecBtn: "Copiar resumen ejecutivo", copyExecOk: "¡Resumen ejecutivo copiado!" },
     de: { kevTitle: "Neu ausgenutzte Schwachstellen", kevTracked: "erfasst", fmtLine: "Unterstützt Lockfiles für npm, PyPI, Go, Rust, PHP, Java und Ruby · CycloneDX · SPDX", viewAll: "Alle anzeigen", howTitle: "So funktioniert's", today: "heute", dAgo: "vor {n} T.", ransom: "Ransomware", kevOffline: "KEV-Feed offline nicht verfügbar.",
       planTitle: "Behebungsplan", planSub: "Nach Risiko sortiert · Ziel: höchste behobene Version", byPkg: "Nach Paket", allAdv: "Alle Meldungen", upgradeTo: "Aktualisieren auf", adv1: "1 Meldung", advN: "{n} Meldungen", fixedIn: "Behoben in {v}", noFix: "Kein Fix veröffentlicht",
       vGood: "Unbedenklich", vAttn: "Handlungsbedarf", vCrit: "Gefährdet", vUneval: "Nicht geprüft", vPartial: "Teilweise Abdeckung", vSum: "<b>{v}</b> Meldungen in <b>{p}</b> von {d} Paketen · <b>{ch}</b> kritisch/hoch · <b>{k}</b> aktiv ausgenutzt", vNone: "Keine bekannten Schwachstellen in {d} Paketen.", vOfflineSum: "Inventar erfasst ({d} Pakete). OSV.dev- & KEV-Abfrage im Nur-Lokal-Modus ausgelassen.", vFailSum: "Inventar erfasst ({d} Pakete). Schwachstellenabfrage fehlgeschlagen — Wert nicht verfügbar.", vPartSum: "Inventar erfasst ({d} Pakete). Teilweise OSV/KEV-Abdeckung ({v} Meldungen) — Wert nicht verfügbar.",
@@ -74,7 +80,10 @@
       deliv3t: "OpenVEX v0.2 & CycloneDX 1.6", deliv3s: "Nachweisbasierte Bewertungen & maschinenlesbare SBOMs",
       deliv4t: "Offline-App + CI/CD-CLI", deliv4s: "file:// Multi-Projekt-Workbench + lokale Python-CLI & GitHub Action",
       delivBtn: "Interaktive Pro-Demo öffnen",
-      execKev: "Erfasste CISA KEV", execFmt: "Manifest-Formate", execLang: "EU-Sprachen", execGuides: "CRA-Leitfäden" },
+      execKev: "Erfasste CISA KEV", execFmt: "Manifest-Formate", execLang: "EU-Sprachen", execGuides: "CRA-Leitfäden",
+      a14Title: "Artikel 14 ENISA-Fristenrechner", a14Sub: "Exakte 24h-, 72h- & 14-Tage-Meldefristen ab Entdeckung berechnen", a14Lbl: "Entdeckungszeitpunkt", a14S1: "24h Frühwarnung", a14S2: "72h Meldung", a14S3: "14-Tage-Abschlussbericht", a14Copy: "Zeitplan kopieren", a14Copied: "Zeitplan kopiert!", a14Note: "Orientierungshilfe (Art. 14 VO (EU) 2024/2847). Offizielle ENISA/CSIRT-Meldung obliegt dem Hersteller.",
+      f64Title: "Artikel 64 Bußgeld-Obergrenzen", f64Sub: "Gesetzliche Höchstgrenzen gemäß Verordnung (EU) 2024/2847", f64Lbl: "Weltweiter Jahresumsatz (€)", f64T1: "Wesentliche Anford. & Art. 13–14 (2,5 % / 15 Mio. €)", f64T2: "Sonstige CRA-Pflichten (2 % / 10 Mio. €)", f64T3: "Unrichtige Angaben (1 % / 5 Mio. €)", f64Note: "Gesetzliche Höchstgrenzen; Verhältnismäßigkeit für KMU wird berücksichtigt. Keine Rechtsberatung.",
+      copyExecBtn: "Kurzbericht kopieren", copyExecOk: "Kurzbericht kopiert!" },
     fr: { kevTitle: "Vulnérabilités récemment exploitées", kevTracked: "suivies", fmtLine: "Prend en charge les lockfiles npm, PyPI, Go, Rust, PHP, Java et Ruby · CycloneDX · SPDX", viewAll: "Tout voir", howTitle: "Comment ça marche", today: "aujourd'hui", dAgo: "il y a {n} j", ransom: "Ransomware", kevOffline: "Flux KEV indisponible hors ligne.",
       planTitle: "Plan de correction", planSub: "Classé par risque · cible : la version corrigée la plus récente", byPkg: "Par paquet", allAdv: "Tous les avis", upgradeTo: "Passer à", adv1: "1 avis", advN: "{n} avis", fixedIn: "Corrigé en {v}", noFix: "Aucun correctif publié",
       vGood: "Sain", vAttn: "À surveiller", vCrit: "À risque", vUneval: "Non évalué", vPartial: "Couverture partielle", vSum: "<b>{v}</b> avis dans <b>{p}</b> paquets sur {d} · <b>{ch}</b> critiques/élevés · <b>{k}</b> activement exploités", vNone: "Aucune vulnérabilité connue dans {d} paquets.", vOfflineSum: "Inventaire analysé ({d} paquets). Requête OSV.dev et KEV omise en mode strictement local.", vFailSum: "Inventaire analysé ({d} paquets). Échec de la recherche de vulnérabilités — score indisponible.", vPartSum: "Inventaire analysé ({d} paquets). Couverture OSV/KEV partielle ({v} avis vus) — score indisponible.",
@@ -95,7 +104,10 @@
       deliv3t: "OpenVEX v0.2 & CycloneDX 1.6", deliv3s: "Attestations de vulnérabilité étayées & SBOM standard",
       deliv4t: "App Offline + CLI CI/CD", deliv4s: "Poste multi-projets file:// + CLI Python locale & GitHub Action",
       delivBtn: "Explorer la Démo Interactive Pro",
-      execKev: "CISA KEV suivis", execFmt: "Formats supportés", execLang: "Langues UE", execGuides: "Guides CRA" },
+      execKev: "CISA KEV suivis", execFmt: "Formats supportés", execLang: "Langues UE", execGuides: "Guides CRA",
+      a14Title: "Calculateur de délais Article 14 ENISA", a14Sub: "Calculez les échéances exactes 24 h, 72 h et 14 jours dès la détection", a14Lbl: "Date/heure de détection", a14S1: "Alerte précoce 24 h", a14S2: "Notification 72 h", a14S3: "Rapport final 14 jours", a14Copy: "Copier le calendrier", a14Copied: "Calendrier copié !", a14Note: "Outil indicatif (Art. 14 Règl. UE 2024/2847). La déclaration officielle ENISA/CSIRT incombe au fabricant.",
+      f64Title: "Plafonds de sanctions Article 64", f64Sub: "Plafonds légaux du Règlement (UE) 2024/2847 selon le chiffre d'affaires", f64Lbl: "Chiffre d'affaires mondial annuel (€)", f64T1: "Exigences essentielles & Art. 13–14 (2,5 % / 15 M€)", f64T2: "Autres obligations CRA (2 % / 10 M€)", f64T3: "Infos inexactes aux autorités (1 % / 5 M€)", f64Note: "Plafonds légaux ; proportionnalité appliquée aux PME/microentreprises. Ceci n'est pas un avis juridique.",
+      copyExecBtn: "Copier résumé exécutif", copyExecOk: "Résumé exécutif copié !" },
     it: { kevTitle: "Vulnerabilità sfruttate di recente", kevTracked: "monitorate", fmtLine: "Supporta lockfile npm, PyPI, Go, Rust, PHP, Java e Ruby · CycloneDX · SPDX", viewAll: "Vedi tutto", howTitle: "Come funziona", today: "oggi", dAgo: "{n} g fa", ransom: "Ransomware", kevOffline: "Feed KEV non disponibile offline.",
       planTitle: "Piano di correzione", planSub: "Ordinato per rischio · obiettivo: la versione corretta più alta", byPkg: "Per pacchetto", allAdv: "Tutti gli avvisi", upgradeTo: "Aggiorna a", adv1: "1 avviso", advN: "{n} avvisi", fixedIn: "Corretto in {v}", noFix: "Nessuna correzione pubblicata",
       vGood: "Sano", vAttn: "Richiede attenzione", vCrit: "A rischio", vUneval: "Non valutato", vPartial: "Copertura parziale", vSum: "<b>{v}</b> avvisi in <b>{p}</b> di {d} pacchetti · <b>{ch}</b> critici/alti · <b>{k}</b> sfruttati attivamente", vNone: "Nessuna vulnerabilità nota in {d} pacchetti.", vOfflineSum: "Inventario analizzato ({d} pacchetti). Ricerca OSV.dev e KEV omessa in modalità solo locale.", vFailSum: "Inventario analizzato ({d} pacchetti). Ricerca vulnerabilità fallita — punteggio non disponibile.", vPartSum: "Inventario analizzato ({d} pacchetti). Copertura OSV/KEV parziale ({v} avvisi) — punteggio non disponibile.",
@@ -116,7 +128,10 @@
       deliv3t: "OpenVEX v0.2 & CycloneDX 1.6", deliv3s: "Dichiarazioni di vulnerabilità con evidenze e SBOM standard",
       deliv4t: "App Offline + CLI CI/CD", deliv4s: "Workstation multi-progetto file:// + CLI Python locale e GitHub Action",
       delivBtn: "Esplora Demo Interattiva Pro",
-      execKev: "CISA KEV monitorati", execFmt: "Formati supportati", execLang: "Lingue UE", execGuides: "Guide CRA" },
+      execKev: "CISA KEV monitorati", execFmt: "Formati supportati", execLang: "Lingue UE", execGuides: "Guide CRA",
+      a14Title: "Calcolatore scadenze Articolo 14 ENISA", a14Sub: "Calcola le scadenze esatte di 24 h, 72 h e 14 giorni dalla scoperta", a14Lbl: "Data/ora di scoperta", a14S1: "Preavviso 24 h", a14S2: "Notifica 72 h", a14S3: "Report finale 14 giorni", a14Copy: "Copia cronologia", a14Copied: "Cronologia copiata!", a14Note: "Calcolatore orientativo (Art. 14 Reg. UE 2024/2847). La notifica ufficiale ENISA/CSIRT spetta al produttore.",
+      f64Title: "Massimali sanzioni Articolo 64", f64Sub: "Limiti massimi legali del Regolamento (UE) 2024/2847 per fatturato", f64Lbl: "Fatturato globale annuo (€)", f64T1: "Requisiti essenziali & Art. 13–14 (2,5% / 15 M€)", f64T2: "Altri obblighi CRA (2% / 10 M€)", f64T3: "Info inesatte alle autorità (1% / 5 M€)", f64Note: "Massimali di legge; proporzionalità applicata alle PMI/microimprese. Non è consulenza legale.",
+      copyExecBtn: "Copia riepilogo esecutivo", copyExecOk: "Riepilogo esecutivo copiato!" },
     nl: { kevTitle: "Recent misbruikte kwetsbaarheden", kevTracked: "gevolgd", fmtLine: "Ondersteunt lockfiles voor npm, PyPI, Go, Rust, PHP, Java en Ruby · CycloneDX · SPDX", viewAll: "Alles bekijken", howTitle: "Hoe het werkt", today: "vandaag", dAgo: "{n}d geleden", ransom: "Ransomware", kevOffline: "KEV-feed offline niet beschikbaar.",
       planTitle: "Herstelplan", planSub: "Gesorteerd op risico · doel: de hoogste opgeloste versie", byPkg: "Per pakket", allAdv: "Alle meldingen", upgradeTo: "Upgrade naar", adv1: "1 melding", advN: "{n} meldingen", fixedIn: "Opgelost in {v}", noFix: "Geen fix gepubliceerd",
       vGood: "Gezond", vAttn: "Aandacht nodig", vCrit: "Risico", vUneval: "Niet geëvalueerd", vPartial: "Gedeeltelijke dekking", vSum: "<b>{v}</b> meldingen in <b>{p}</b> van {d} pakketten · <b>{ch}</b> kritiek/hoog · <b>{k}</b> actief misbruikt", vNone: "Geen bekende kwetsbaarheden in {d} pakketten.", vOfflineSum: "Inventaris verwerkt ({d} pakketten). OSV.dev- & KEV-controle overgeslagen in alleen-lokaalmodus.", vFailSum: "Inventaris verwerkt ({d} pakketten). Kwetsbaarheidscontrole mislukt — score niet beschikbaar.", vPartSum: "Inventaris verwerkt ({d} pakketten). Gedeeltelijke OSV/KEV-dekking ({v} meldingen) — score niet beschikbaar.",
@@ -137,7 +152,10 @@
       deliv3t: "OpenVEX v0.2 & CycloneDX 1.6", deliv3s: "Onderbouwde kwetsbaarheidsverklaringen & standaard SBOM",
       deliv4t: "Offline App + CI/CD CLI", deliv4s: "file:// multi-projectwerkplek + lokale Python-CLI & GitHub Action",
       delivBtn: "Interactieve Pro-demo openen",
-      execKev: "Gevolgde CISA KEV", execFmt: "Manifestformaten", execLang: "EU-talen", execGuides: "CRA-gidsen" }
+      execKev: "Gevolgde CISA KEV", execFmt: "Manifestformaten", execLang: "EU-talen", execGuides: "CRA-gidsen",
+      a14Title: "Artikel 14 ENISA-termijncalculator", a14Sub: "Bereken exacte 24u-, 72u- en 14-daagse meldingsvensters vanaf ontdekking", a14Lbl: "Ontdekkingstijdstip", a14S1: "24u Vroegtijdige waarschuwing", a14S2: "72u Melding", a14S3: "14d Eindrapport", a14Copy: "Kopieer tijdlijn", a14Copied: "Tijdlijn gekopieerd!", a14Note: "Referentiecalculator (Art. 14 Verordening (EU) 2024/2847). Officiële ENISA/CSIRT-melding blijft verantwoordelijkheid van de fabrikant.",
+      f64Title: "Artikel 64 Boeteplafonds", f64Sub: "Wettelijke maximumboetes volgens Verordening (EU) 2024/2847", f64Lbl: "Wereldwijde jaaromzet (€)", f64T1: "Essentiële eisen & Art. 13–14 (2,5% / €15M)", f64T2: "Overige CRA-verplichtingen (2% / €10M)", f64T3: "Onjuiste info aan autoriteiten (1% / €5M)", f64Note: "Wettelijke maxima; proportionaliteit voor MKB/micro-ondernemingen van toepassing. Geen juridisch advies.",
+      copyExecBtn: "Kopieer samenvatting", copyExecOk: "Samenvatting gekopieerd!" }
   };
   function lang() { var s = $("#langSelect"); var l = (s && s.value) || document.documentElement.lang || "en"; return T[l] ? l : "en"; }
   function L(k, v) {
@@ -913,6 +931,147 @@
     }
     rerender.push(drawGallery);
     drawGallery();
+  });
+
+  /* ---------- 18. Interactive Article 14 ENISA Deadline Calculator (#tab-kev) ---------- */
+  safe(function () {
+    var tab = $("#tab-kev"); if (!tab) return;
+    var card = h("div", "fx-calc-card");
+    tab.insertBefore(card, tab.firstChild);
+    var curVal = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    function fmt(ms) {
+      var d = new Date(ms);
+      return d.toISOString().replace("T", " ").slice(0, 16) + " UTC";
+    }
+    function drawA14() {
+      card.textContent = "";
+      var head = h("div", "fx-calc-head");
+      var tx = h("div"); tx.appendChild(h("h3", "", L("a14Title"))); tx.appendChild(h("p", "muted small", L("a14Sub")));
+      var copyBtn = h("button", "btn btn-secondary btn-sm", L("a14Copy")); copyBtn.type = "button";
+      head.appendChild(tx); head.appendChild(copyBtn);
+      card.appendChild(head);
+
+      var ctrl = h("div", "fx-calc-ctrl");
+      var lab = h("label", "fx-calc-lbl", L("a14Lbl"));
+      var inp = h("input", "input fx-calc-in"); inp.type = "datetime-local"; inp.value = curVal;
+      ctrl.appendChild(lab); ctrl.appendChild(inp);
+      card.appendChild(ctrl);
+
+      var grid = h("div", "fx-calc-grid");
+      card.appendChild(grid);
+      card.appendChild(h("p", "muted small fx-calc-note", L("a14Note")));
+
+      function updateTimes() {
+        curVal = inp.value || curVal;
+        var base = Date.parse(curVal);
+        if (isNaN(base)) base = Date.now();
+        grid.textContent = "";
+        var items = [
+          [L("a14S1"), fmt(base + 24 * 3600000), "crit"],
+          [L("a14S2"), fmt(base + 72 * 3600000), "high"],
+          [L("a14S3"), fmt(base + 14 * 24 * 3600000), "ok"]
+        ];
+        items.forEach(function (it) {
+          var box = h("div", "fx-calc-box lv-" + it[2]);
+          box.appendChild(h("span", "", it[0]));
+          box.appendChild(h("strong", "mono", it[1]));
+          grid.appendChild(box);
+        });
+      }
+      inp.addEventListener("input", updateTimes);
+      copyBtn.addEventListener("click", function () {
+        var base = Date.parse(curVal) || Date.now();
+        var txt = "EU CRA Article 14 Notification Timeline (Reg. (EU) 2024/2847)\n" +
+          "- Discovery: " + fmt(base) + "\n" +
+          "- 24h Early Warning: " + fmt(base + 24 * 3600000) + "\n" +
+          "- 72h Vulnerability Notification: " + fmt(base + 72 * 3600000) + "\n" +
+          "- 14-day Final Report: " + fmt(base + 14 * 24 * 3600000);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () { fxToast(L("a14Copied"), false); }).catch(function () {});
+        }
+      });
+      updateTimes();
+    }
+    rerender.push(drawA14);
+    drawA14();
+  });
+
+  /* ---------- 19. Interactive Article 64 CRA Statutory Fine Cap Reference (#tab-classifier) ---------- */
+  safe(function () {
+    var tab = $("#tab-classifier"); if (!tab) return;
+    var card = h("div", "fx-calc-card fx-f64-card");
+    tab.appendChild(card);
+    var curRev = "10000000";
+    function eur(n) {
+      try { return new Intl.NumberFormat(lang(), { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(n); }
+      catch (e) { return "€" + Math.round(n).toLocaleString(); }
+    }
+    function drawF64() {
+      card.textContent = "";
+      var head = h("div", "fx-calc-head");
+      var tx = h("div"); tx.appendChild(h("h3", "", L("f64Title"))); tx.appendChild(h("p", "muted small", L("f64Sub")));
+      head.appendChild(tx); card.appendChild(head);
+
+      var ctrl = h("div", "fx-calc-ctrl");
+      ctrl.appendChild(h("label", "fx-calc-lbl", L("f64Lbl")));
+      var inp = h("input", "input fx-calc-in"); inp.type = "number"; inp.min = "0"; inp.step = "500000"; inp.value = curRev;
+      ctrl.appendChild(inp); card.appendChild(ctrl);
+
+      var grid = h("div", "fx-calc-grid"); card.appendChild(grid);
+      card.appendChild(h("p", "muted small fx-calc-note", L("f64Note")));
+
+      function updateCaps() {
+        curRev = inp.value;
+        var rev = Math.max(0, parseFloat(curRev) || 0);
+        grid.textContent = "";
+        [
+          [L("f64T1"), Math.max(15000000, rev * 0.025), "crit"],
+          [L("f64T2"), Math.max(10000000, rev * 0.02), "high"],
+          [L("f64T3"), Math.max(5000000, rev * 0.01), "ok"]
+        ].forEach(function (it) {
+          var box = h("div", "fx-calc-box lv-" + it[2]);
+          box.appendChild(h("span", "", it[0]));
+          box.appendChild(h("strong", "mono", eur(it[1])));
+          grid.appendChild(box);
+        });
+      }
+      inp.addEventListener("input", updateCaps);
+      updateCaps();
+    }
+    rerender.push(drawF64);
+    drawF64();
+  });
+
+  /* ---------- 20. 1-Click Copy Executive Summary in Scanner Results ---------- */
+  safe(function () {
+    var verdict = $("#scanResults .verdict"); if (!verdict) return;
+    var btn = h("button", "btn btn-secondary btn-sm fx-exec-copy"); btn.type = "button";
+    verdict.appendChild(btn);
+    function syncBtn() { btn.textContent = L("copyExecBtn"); }
+    btn.addEventListener("click", function () {
+      var scan = window.CRACOMPLY_LAST_SCAN ? window.CRACOMPLY_LAST_SCAN() : null;
+      if (!scan) return;
+      var ev = scan.evaluation || {}, st = ev.overallStatus || "complete";
+      var totalDeps = (scan.inventory && scan.inventory.totalCount) || (scan.deps && scan.deps.length) || 0;
+      var evalDeps = (ev.evaluatedCount != null) ? ev.evaluatedCount : (st === "complete" ? totalDeps : 0);
+      var finds = Array.isArray(scan.findings) ? scan.findings : [];
+      var kevs = finds.filter(function (f) { return f.isKev === true; }).length;
+      var uneval = st === "omitted_offline" || st === "failed" || st === "not_evaluated";
+      var out = [
+        "CRAComply — EU CRA Technical Diagnostic Summary",
+        "Date (UTC): " + new Date().toISOString().slice(0, 19) + "Z",
+        "File: " + (scan.fileName || "manifest"),
+        "SHA-256: " + (scan.sha256 || "N/A"),
+        "Evaluation Status: " + st + " (" + evalDeps + "/" + totalDeps + " pinned evaluated)",
+        "Advisories: " + (uneval ? "N/A (not evaluated)" : finds.length),
+        "CISA KEV (Art. 14): " + (uneval ? "N/A (not evaluated)" : kevs)
+      ].join("\n");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(out).then(function () { fxToast(L("copyExecOk"), false); }).catch(function () {});
+      }
+    });
+    rerender.push(syncBtn);
+    syncBtn();
   });
 
   /* ---------- language switch: rebuild what this file owns ---------- */
