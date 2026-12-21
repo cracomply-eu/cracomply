@@ -19,3 +19,12 @@
 
 /i18n-assistant.js
   Cache-Control: public, max-age=86400
+
+/ui-v6.css
+  Cache-Control: public, max-age=86400
+
+/ui-v6.js
+  Cache-Control: public, max-age=86400
+
+/i18n-extra.js
+  Cache-Control: public, max-age=86400

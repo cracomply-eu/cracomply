@@ -1193,7 +1193,7 @@ def render_guides_and_feeds(kev_data: dict[str, Any], now_dt: datetime.datetime 
   </main>
   <footer class="footer">
     <div class="container">
-      <p>CRAComply · EU 2024/2847 · <a href="{app_base}">{html.escape(ui['foot_back'])}</a> · <a href="../feed.xml">{html.escape(ui['foot_rss'])}</a> · <a href="../sitemap.xml">Sitemap</a></p>
+      <p>CRAComply · EU 2024/2847 · <a href="{app_base}#scanner">{html.escape(ui['foot_back'])}</a> · <a href="../feed.xml">{html.escape(ui['foot_rss'])}</a> · <a href="../sitemap.xml">Sitemap</a></p>
       <p class="muted small">{html.escape(ui['foot_disc'])}</p>
     </div>
   </footer>
