@@ -1,5 +1,7 @@
 ﻿# CRAComply — Free EU Cyber Resilience Act (CRA) SBOM & Article 14 Scanner
 
+**Live App:** [cracomply.pages.dev](https://cracomply.pages.dev/) · **Security:** [SECURITY.md](SECURITY.md) · **Changelog:** [CHANGELOG.md](CHANGELOG.md) · **License:** [MIT](LICENSE)
+
 **CRAComply** (current version defined in `VERSION`: `v5.24`) is a privacy-first web application built to help software SMEs, agencies, and indie makers prepare technical diagnostics for the **EU Cyber Resilience Act (Regulation (EU) 2024/2847)**.
 
 - **Active since Sept 11, 2026:** Mandatory 24-hour early warning to ENISA for actively exploited vulnerabilities and severe incidents (Article 14).
