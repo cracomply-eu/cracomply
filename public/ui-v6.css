@@ -1257,6 +1257,7 @@ details.sbom-check.hidden { display: none; }
 .verdict .gauge-label span { font-size: 0.75rem; }
 .gauge-ghost { fill: none; stroke: var(--ok); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 314; stroke-dashoffset: 314; opacity: 0.55; transition: stroke-dashoffset 600ms var(--ease-out); }
 .verdict .fx-exec-copy { position: absolute; top: 1.5rem; right: 1.6rem; width: auto; margin: 0; }
+@media (min-width: 721px) and (max-width: 1279px) { .verdict .fx-exec-copy { position: static; grid-column: 2; justify-self: start; } }
 #urgMap { display: flex; flex-direction: column; }
 #urgMap .urg { flex: 1; display: flex; flex-direction: column; }
 #urgMap .urg-lane { flex: 1; } #urgMap .urg-track { align-self: stretch; }
