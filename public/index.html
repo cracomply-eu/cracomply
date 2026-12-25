@@ -23,7 +23,7 @@
   <meta name="twitter:title" content="CRAComply — SBOM and vulnerability scanner for the EU Cyber Resilience Act">
   <meta name="twitter:description" content="Scan your dependency files in the browser, see known and exploited vulnerabilities (OSV.dev, CISA KEV) and export a CycloneDX 1.6 SBOM. Free, no account.">
   <link rel="stylesheet" href="styles.css?v=44b1948b">
-  <link rel="stylesheet" href="ui-v6.css?v=9eb3175d">
+  <link rel="stylesheet" href="ui-v6.css?v=a055467e">
   <link rel="alternate" type="application/rss+xml" title="CRAComply Art. 14 KEV Feed" href="feed.xml">
   <script type="application/ld+json">
   {
@@ -567,6 +567,11 @@
           <h2 data-i18n="pro_title">Free scanner, or the €39 Pro Kit</h2>
           <p class="muted small" data-i18n="pro_sub">The scanner shows what you have to fix. The kit helps you write it up. One payment per company, no subscription.</p>
         </div>
+        <div class="surface-card kit-bought" id="kitBought" role="status">
+          <h3 data-fx="boughtTitle">Your purchase is complete</h3>
+          <p data-fx="boughtText">Download the Pro Kit from your purchases in Polar: enter the email address you used in the checkout and Polar sends a code to it. Then extract the ZIP and open CRAComply-Pro-Kit.html.</p>
+          <a class="btn btn-white btn-sm" href="https://polar.sh/cracomply/portal" target="_blank" rel="noopener noreferrer" data-fx="boughtBtn">Go to my download</a>
+        </div>
         <div class="surface-card kit-owned" id="kitOwned">
           <p data-fx="kitOwned">The Pro Kit offer is hidden in this browser.</p>
           <button type="button" class="btn btn-secondary btn-sm" id="kitBackBtn" data-fx="kitBack">Show the offer again</button>
@@ -803,11 +808,11 @@
   </div>
 
   <script src="i18n-assistant.js?v=a239f507"></script>
-  <script src="assistant-kb.js?v=5cf7bd98"></script>
+  <script src="assistant-kb.js?v=f4096bc2"></script>
   <script src="v5-workspace.js?v=ccfe9598"></script>
   <script src="app.js?v=7e55b55d"></script>
   <script src="charts.js?v=0a6aec3d"></script>
-  <script src="ui-v6.js?v=0759b330"></script>
+  <script src="ui-v6.js?v=af1b3d29"></script>
   <script src="i18n-extra.js?v=5fc81eaa"></script>
 </body>
 </html>

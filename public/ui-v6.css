@@ -263,9 +263,12 @@ input[type="file"]::file-selector-button:hover { background: var(--hover-2); bor
 #proKitBtn { color: var(--text); border-color: color-mix(in srgb, var(--accent) 45%, transparent); white-space: nowrap; }
 .have-kit { margin-top: 0.9rem; text-align: center; }
 .have-kit p { margin: 0.35rem 0 0; }
-.kit-owned { display: none; margin-bottom: 1.4rem; }
-.kit-owned p { margin: 0 0 0.9rem; max-width: 70ch; }
+.kit-owned, .kit-bought { display: none; margin-bottom: 1.4rem; }
+.kit-owned p, .kit-bought p { margin: 0 0 0.9rem; max-width: 70ch; }
 .has-kit .kit-owned { display: block; }
+.kit-bought h3 { margin: 0 0 0.5rem; }
+.just-bought .kit-bought { display: block; }
+.just-bought .kit-owned { display: none; }
 .has-kit #proKitBtn, .has-kit .pro-block, .has-kit #checkoutBtn, .has-kit .have-kit, .has-kit [data-lock] { display: none !important; }
 .sb-foot { margin-top: auto; padding-top: 0.9rem; border-top: 1px solid var(--line); display: grid; gap: 0.1rem; }
 .sb-foot .sb-group { padding: 0 0.75rem 0.4rem; }

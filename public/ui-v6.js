@@ -33,6 +33,8 @@
       proOnly: "Only in the Pro Kit",
       haveKit: "I already have the Pro Kit",
       haveKitNote: "This hides the offer. The website has no accounts and cannot check a purchase: it only remembers your answer in this browser.",
+      boughtTitle: "Your purchase is complete", boughtBtn: "Go to my download",
+      boughtText: "Download the Pro Kit from your purchases in Polar: enter the email address you used in the checkout and Polar sends a code to it. Then extract the ZIP and open CRAComply-Pro-Kit.html.",
       kitOwned: "You said you have the Pro Kit, so its offer is hidden in this browser. To use it, open CRAComply-Pro-Kit.html in the folder you downloaded.",
       kitBack: "Show the offer again", localData: "Local data",
       all: "All", search: "Filter package or CVE…", none: "No findings match this filter.", settled: "Settled",
@@ -74,6 +76,8 @@
       proOnly: "Solo en el Kit Pro",
       haveKit: "Ya tengo el Kit Pro",
       haveKitNote: "Así se oculta la oferta. La web no tiene cuentas y no puede comprobar una compra: solo recuerda tu respuesta en este navegador.",
+      boughtTitle: "Compra completada", boughtBtn: "Ir a mi descarga",
+      boughtText: "Descarga el Kit Pro desde tus compras en Polar: escribe el correo que usaste al pagar y Polar te enviará un código. Después extrae el ZIP y abre CRAComply-Pro-Kit.html.",
       kitOwned: "Has indicado que ya tienes el Kit Pro, así que su oferta está oculta en este navegador. Para usarlo, abre CRAComply-Pro-Kit.html en la carpeta que descargaste.",
       kitBack: "Volver a mostrar la oferta", localData: "Datos locales",
       all: "Todo", search: "Filtrar paquete o CVE…", none: "Ningún hallazgo coincide con el filtro.", settled: "Decididos",
@@ -115,6 +119,8 @@
       proOnly: "Nur im Pro-Kit",
       haveKit: "Ich habe das Pro-Kit schon",
       haveKitNote: "Damit wird das Angebot ausgeblendet. Die Website hat keine Konten und kann einen Kauf nicht prüfen: Sie merkt sich Ihre Antwort nur in diesem Browser.",
+      boughtTitle: "Kauf abgeschlossen", boughtBtn: "Zu meinem Download",
+      boughtText: "Laden Sie das Pro-Kit über Ihre Käufe bei Polar herunter: Geben Sie die E-Mail-Adresse aus dem Bezahlvorgang ein, Polar schickt Ihnen dann einen Code. Entpacken Sie danach die ZIP-Datei und öffnen Sie CRAComply-Pro-Kit.html.",
       kitOwned: "Sie haben angegeben, dass Sie das Pro-Kit haben. Das Angebot ist deshalb in diesem Browser ausgeblendet. Öffnen Sie CRAComply-Pro-Kit.html im heruntergeladenen Ordner, um es zu benutzen.",
       kitBack: "Angebot wieder anzeigen", localData: "Lokale Daten",
       all: "Alle", search: "Paket oder CVE filtern…", none: "Keine Treffer für diesen Filter.", settled: "Entschieden",
@@ -156,6 +162,8 @@
       proOnly: "Uniquement dans le Kit Pro",
       haveKit: "J’ai déjà le Kit Pro",
       haveKitNote: "L’offre sera masquée. Le site n’a pas de comptes et ne peut pas vérifier un achat : il retient seulement votre réponse dans ce navigateur.",
+      boughtTitle: "Achat terminé", boughtBtn: "Accéder à mon téléchargement",
+      boughtText: "Téléchargez le Kit Pro depuis vos achats sur Polar : saisissez l’adresse e-mail utilisée lors du paiement et Polar vous enverra un code. Extrayez ensuite le ZIP et ouvrez CRAComply-Pro-Kit.html.",
       kitOwned: "Vous avez indiqué avoir le Kit Pro : l’offre est donc masquée dans ce navigateur. Pour l’utiliser, ouvrez CRAComply-Pro-Kit.html dans le dossier téléchargé.",
       kitBack: "Afficher de nouveau l’offre", localData: "Données locales",
       all: "Tout", search: "Filtrer paquet ou CVE…", none: "Aucun résultat pour ce filtre.", settled: "Tranchées",
@@ -197,6 +205,8 @@
       proOnly: "Solo nel Kit Pro",
       haveKit: "Ho già il Kit Pro",
       haveKitNote: "L’offerta viene nascosta. Il sito non ha account e non può verificare un acquisto: ricorda la tua risposta solo in questo browser.",
+      boughtTitle: "Acquisto completato", boughtBtn: "Vai al mio download",
+      boughtText: "Scarica il Kit Pro dai tuoi acquisti su Polar: inserisci l’e-mail usata per il pagamento e Polar ti invierà un codice. Poi estrai lo ZIP e apri CRAComply-Pro-Kit.html.",
       kitOwned: "Hai indicato di avere già il Kit Pro, quindi l’offerta è nascosta in questo browser. Per usarlo, apri CRAComply-Pro-Kit.html nella cartella che hai scaricato.",
       kitBack: "Mostra di nuovo l’offerta", localData: "Dati locali",
       all: "Tutti", search: "Filtra pacchetto o CVE…", none: "Nessun risultato per questo filtro.", settled: "Decisi",
@@ -238,6 +248,8 @@
       proOnly: "Alleen in de Pro Kit",
       haveKit: "Ik heb de Pro Kit al",
       haveKitNote: "Het aanbod wordt dan verborgen. De website heeft geen accounts en kan een aankoop niet controleren: ze onthoudt uw antwoord alleen in deze browser.",
+      boughtTitle: "Aankoop voltooid", boughtBtn: "Naar mijn download",
+      boughtText: "Download de Pro Kit via uw aankopen bij Polar: vul het e-mailadres in dat u bij het betalen gebruikte, dan stuurt Polar een code. Pak daarna de ZIP uit en open CRAComply-Pro-Kit.html.",
       kitOwned: "U hebt aangegeven dat u de Pro Kit hebt, dus het aanbod is in deze browser verborgen. Open CRAComply-Pro-Kit.html in de gedownloade map om hem te gebruiken.",
       kitBack: "Aanbod weer tonen", localData: "Lokale gegevens",
       all: "Alles", search: "Filter pakket of CVE…", none: "Geen resultaten voor dit filter.", settled: "Met besluit",
@@ -303,6 +315,11 @@
   }
   function entryName(b) { // a menu entry's own name, without the "only in the Pro Kit" note for screen readers
     return Array.from(b.childNodes).filter(function (n) { return !(n.getAttribute && n.getAttribute("data-fx")); }).map(function (n) { return n.textContent; }).join("").trim();
+  }
+  function purchaseReturn(search) { // Polar adds a session key to the address when it sends a buyer back; it must not stay there
+    var bought = /[?&]customer_session_token=[^&]/.test(search || "");
+    var rest = (search || "").replace(/^\?/, "").split("&").filter(function (part) { return part && part.indexOf("customer_session_token=") !== 0; });
+    return { bought: bought, search: rest.length ? "?" + rest.join("&") : "" };
   }
   function ownsKit(saved, search) {
     return saved === "1" || /[?&]kit=1(?:&|$)/.test(search || "");
@@ -408,7 +425,10 @@
       show(on);
       var next = $(on ? "#kitBackBtn" : "#haveKitBtn"); if (next) next.focus();
     }
-    var on = ownsKit(read(), window.location.search);
+    var back = purchaseReturn(window.location.search);
+    if (back.search !== window.location.search) window.history.replaceState(window.history.state, "", window.location.pathname + back.search + window.location.hash);
+    root.classList.toggle("just-bought", back.bought);
+    var on = back.bought || ownsKit(read(), back.search);
     if (on) { try { localStorage.setItem(KEY, "1"); } catch (_) { /* same */ } }
     show(on);
     $("#haveKitBtn").addEventListener("click", function () { answer(true); });
