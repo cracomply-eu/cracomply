@@ -1,0 +1,100 @@
+{
+ "acts": [
+  {
+   "celex": "02024R2847-20241120",
+   "relation": "consolidates",
+   "date": "2024-11-20",
+   "title": "Regulation (EU) 2024/2847 of the European Parliament and of the Council of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) 2019/1020 and Directive (EU) 2020/1828 (Cyber Resilience Act) (Text with EEA relevance)"
+  },
+  {
+   "celex": "32024R2847R(01)",
+   "relation": "corrects",
+   "date": "2024-12-05",
+   "title": "Corrigendum to Regulation (EU) 2024/2847 of the European Parliament and of the Council of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) 2019/1020 and Directive (EU) 2020/1828 (Cyber Resilience Act) (OJ L, 2024/2847, 23.10.2024)"
+  },
+  {
+   "celex": "32025R0327",
+   "relation": "amends",
+   "date": "2025-02-11",
+   "title": "Regulation (EU) 2025/327 of the European Parliament and of the Council of 11 February 2025 on the European Health Data Space and amending Directive 2011/24/EU and Regulation (EU) 2024/2847 (Text with EEA relevance)"
+  },
+  {
+   "celex": "32024R2847R(02)",
+   "relation": "corrects",
+   "date": "2025-07-02",
+   "title": "Corrigendum to Regulation (EU) 2024/2847 of the European Parliament and of the Council of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) 2019/1020 and Directive (EU) 2020/1828 (Cyber Resilience Act) (OJ L, 2024/2847, 20.11.2024)"
+  },
+  {
+   "celex": "32025R1535",
+   "relation": "based",
+   "date": "2025-07-29",
+   "title": "Commission Delegated Regulation (EU) 2025/1535 of 29 July 2025 supplementing Regulation (EU) 2024/2847 of the European Parliament and of the Council with regard to an exclusion from the application of that Regulation for certain products with digital elements falling within the scope of Regulation (EU) No 168/2013 of the European Parliament and of the Council"
+  },
+  {
+   "celex": "32024R2847R(03)",
+   "relation": "corrects",
+   "date": "2025-10-03",
+   "title": ""
+  },
+  {
+   "celex": "32024R2847R(04)",
+   "relation": "corrects",
+   "date": "2025-10-17",
+   "title": "Corrigendum to Regulation (EU) 2024/2847 of the European Parliament and of the Council of 23 October 2024 on horizontal cybersecurity requirements for products with digital elements and amending Regulations (EU) No 168/2013 and (EU) 2019/1020 and Directive (EU) 2020/1828 (Cyber Resilience Act) (OJ L, 2024/2847, 20.11.2024)"
+  },
+  {
+   "celex": "32025R2392",
+   "relation": "based",
+   "date": "2025-11-28",
+   "title": "Commission Implementing Regulation (EU) 2025/2392 of 28 November 2025 on the technical description of the categories of important and critical products with digital elements pursuant to Regulation (EU) 2024/2847 of the European Parliament and of the Council"
+  },
+  {
+   "celex": "32026R0881",
+   "relation": "based",
+   "date": "2025-12-11",
+   "title": "Commission Delegated Regulation (EU) 2026/881 of 11 December 2025 supplementing Regulation (EU) 2024/2847 of the European Parliament and of the Council by specifying the terms and conditions for applying the cybersecurity-related grounds in relation to delaying the dissemination of notifications"
+  },
+  {
+   "celex": "52026IP0022",
+   "relation": "based",
+   "date": "2026-01-22",
+   "title": "P10_TA(2026)0022 – European technological sovereignty and digital infrastructure – European Parliament resolution of 22 January 2026 on European technological sovereignty and digital infrastructure (2025/2007(INI))"
+  },
+  {
+   "celex": "32024R2847R(05)",
+   "relation": "corrects",
+   "date": "2026-02-23",
+   "title": ""
+  },
+  {
+   "celex": "32024R2847R(06)",
+   "relation": "corrects",
+   "date": "2026-03-25",
+   "title": ""
+  },
+  {
+   "celex": "32024R2847R(07)",
+   "relation": "corrects",
+   "date": "2026-08-06",
+   "title": ""
+  },
+  {
+   "celex": "32024R2847R(08)",
+   "relation": "corrects",
+   "date": "2026-10-09",
+   "title": ""
+  },
+  {
+   "celex": "52026XC06013",
+   "relation": "based",
+   "date": "2026-11-17",
+   "title": "Communication from the Commission – Commission guidance on the application of Regulation (EU) 2024/2847 (Cyber Resilience Act)"
+  },
+  {
+   "celex": "02020L1828-20280920",
+   "relation": "consolidates",
+   "date": "2028-09-20",
+   "title": "Directive (EU) 2020/1828 of the European Parliament and of the Council of 25 November 2020 on representative actions for the protection of the collective interests of consumers and repealing Directive 2009/22/EC (Text with EEA relevance)"
+  }
+ ]
+}

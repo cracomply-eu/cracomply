@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacidad | CRAComply</title>
+  <meta name="description" content="Qué se queda en tu navegador, qué servicios reciben una petición cuando analizas y cómo se miden las visitas.">
+  <link rel="canonical" href="https://cracomply.pages.dev/privacy-es">
+  <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/privacy">
+  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/privacy-es">
+  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/privacy-de">
+  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/privacy-fr">
+  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/privacy-it">
+  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/privacy-nl">
+  <link rel="alternate" hreflang="x-default" href="https://cracomply.pages.dev/privacy">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CRAComply">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:url" content="https://cracomply.pages.dev/privacy-es">
+  <meta property="og:title" content="Privacidad">
+  <meta property="og:description" content="Qué se queda en tu navegador, qué servicios reciben una petición cuando analizas y cómo se miden las visitas.">
+  <meta property="og:image" content="https://cracomply.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("cracomply_v5_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="/pages.css">
+</head>
+<body>
+  <a class="skip" href="#content">Ir al contenido</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/?lang=es"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.5 8.6v6.1c0 5.6-3.9 9.6-9.5 11.5-5.6-1.9-9.5-5.9-9.5-11.5V6.3L14 2.6l5.1 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M9.6 13.6l3.5 3.5L24 5.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CRA</b>Comply</span></a>
+      <nav>
+        <a href="/?lang=es#scanner">Escáner</a>
+        <a href="/guides/#es">Guías</a>
+        <a href="/?lang=es#pro-kit">Precios</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap doc">
+    <aside><nav class="toc" aria-label="En esta página"><p>En esta página</p><ol><li><a href="#browser">Qué se queda en tu navegador</a></li><li><a href="#services">Qué se envía al analizar</a></li><li><a href="#hosting">Alojamiento y medición de visitas</a></li><li><a href="#purchase">Si compras el Kit Pro</a></li><li><a href="#messages">Si nos escribes</a></li><li><a href="#retention">Cuánto tiempo se conservan los datos</a></li><li><a href="#rights">Tus derechos</a></li></ol></nav></aside>
+    <article>
+      <h1>Privacidad</h1>
+      <p class="meta">Revisada el <time datetime="2026-12-24">24 de diciembre de 2026</time></p>
+<p>CRAComply no tiene cuentas, publicidad ni cookies propias. Tus archivos se leen en tu navegador y no se suben a ningún servidor de CRAComply. Si pulsas «Mirar en mi código», también se leen ahí los archivos de código de la carpeta que elijas, y no se envían ni se guardan. El responsable del tratamiento es el titular que figura en el <a href="/legal-es">aviso legal</a>.</p>
+<h2 id="browser">Qué se queda en tu navegador</h2>
+<p>La herramienta usa el almacenamiento local del navegador para guardar los productos, el historial de análisis (con la lista de paquetes de los últimos), las respuestas del asistente, el idioma, el tema de color y el modo sin conexión. Los datos permanecen en tu dispositivo hasta que los borres en la herramienta o elimines los datos del sitio en el navegador. Cualquiera que use el mismo perfil del navegador puede verlos.</p>
+<h2 id="services">Qué se envía al analizar</h2>
+<p>El análisis necesita bases de datos públicas. Tu navegador las consulta directamente, así que cada una recibe también tu dirección IP y los datos técnicos habituales de una petición web.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Servicio</th><th>Qué recibe</th><th>Para qué</th></tr></thead><tbody><tr><td><code>api.osv.dev</code> (Google)</td><td>Nombres y versiones de tus dependencias, salvo las que apuntes como paquetes privados</td><td>Buscar vulnerabilidades conocidas</td></tr><tr><td><code>api.first.org</code> (FIRST)</td><td>Identificadores de vulnerabilidades (CVE)</td><td>Mostrar la probabilidad de explotación</td></tr><tr><td><code>api.deps.dev</code> (Google)</td><td>Nombres de paquetes, salvo los privados</td><td>Ver si siguen mantenidos, solo si pulsas el botón</td></tr><tr><td><code>api.github.com</code> y <code>raw.githubusercontent.com</code> (GitHub)</td><td>La dirección del repositorio que escribes</td><td>Solo si analizas un repositorio público</td></tr></tbody></table></div>
+<p>No se envían el contenido de los archivos, los datos de la empresa ni los borradores. Si los nombres de tus dependencias son confidenciales, activa el modo sin conexión: la herramienta deja de hacer estas peticiones y muestra solo lo que puede comprobar con su copia local del catálogo de CISA.</p>
+<h2 id="hosting">Alojamiento y medición de visitas</h2>
+<p>El sitio está alojado en Cloudflare Pages. Cloudflare trata tu dirección IP y los datos de la petición para entregar las páginas y proteger el sitio. Cloudflare Web Analytics cuenta las visitas y los tiempos de carga mediante <code>cloudflareinsights.com</code>. No instala cookies ni te sigue por otros sitios.</p>
+<p>La base jurídica es el interés legítimo en mantener un sitio seguro y saber si se usa (artículo 6, apartado 1, letra f, del RGPD). Algunos de estos proveedores están en Estados Unidos. Sus condiciones recogen las garantías de la transferencia.</p>
+<h2 id="purchase">Si compras el Kit Pro</h2>
+<p>La venta se hace en Polar.sh, que recoge los datos necesarios para el pago, los impuestos y la factura según su propia política de privacidad. CRAComply recibe los datos del pedido, como nombre, correo y país, y los usa para entregar la compra, responder dudas y cumplir las obligaciones fiscales. Nunca recibe el número de la tarjeta.</p>
+<p>En el proceso de pago el vendedor es Polar Software, Inc., que actúa como revendedor. Las bases jurídicas para usar aquí los datos del pedido son la ejecución del contrato y las obligaciones legales (artículo 6, apartado 1, letras b y c, del RGPD).</p>
+<h2 id="messages">Si nos escribes</h2>
+<p>Si envías un correo, tu dirección y lo que cuentes se usan solo para responderte. La base jurídica es el interés legítimo en atender tu mensaje o, si trata de una compra, el contrato (artículo 6, apartado 1, letras f y b, del RGPD). No envíes contraseñas, claves de acceso ni detalles de vulnerabilidades por correo. Tus datos no se venden, no se usan para publicidad ni para tomar decisiones automatizadas sobre ti.</p>
+<h2 id="retention">Cuánto tiempo se conservan los datos</h2>
+<ul><li><strong>En tu navegador:</strong> hasta que los borres.</li><li><strong>Mensajes:</strong> el tiempo necesario para atender tu consulta y las reclamaciones que puedan surgir de ella.</li><li><strong>Datos del pedido:</strong> el tiempo que exijan las normas fiscales y de consumo.</li><li><strong>Peticiones técnicas y visitas:</strong> cada proveedor aplica sus propios plazos. CRAComply no guarda copia de tu dirección IP.</li></ul>
+<h2 id="rights">Tus derechos</h2>
+<p>Puedes pedir el acceso, la rectificación, la supresión, la limitación o la portabilidad de tus datos, y oponerte a su uso. Escribe a la dirección del <a href="/legal-es#contact">aviso legal</a>. También puedes reclamar ante la autoridad de protección de datos. En España es la Agencia Española de Protección de Datos.</p>
+    </article>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <p>Orientación práctica, no asesoramiento jurídico. Prevalece el texto del Reglamento.</p>
+      <nav>
+        <a href="/legal-es">Aviso legal</a>
+        <a href="/privacy-es">Privacidad</a>
+        <a href="https://github.com/cracomply-eu/cracomply" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

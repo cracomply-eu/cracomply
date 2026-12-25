@@ -1,0 +1,25 @@
+# CRAComply
+
+> Free browser tool for Regulation (EU) 2024/2847 (Cyber Resilience Act): reads dependency files and SBOMs, looks up known vulnerabilities in OSV.dev and the CISA KEV catalogue, and exports a CycloneDX 1.6 SBOM. It does not certify compliance and does not send notifications to authorities.
+
+The scanner, the SBOM export, the product classifier, the Annex I checklist and the Article 14 deadline calculator are free. OpenVEX, CSV, the PDF report and Annexes V and VII are shown as samples; the full versions are in the Pro Kit (39 EUR, one payment per company), an offline generator with Word and Excel files in six languages.
+
+## Tool
+
+- [Scanner](https://cracomply.pages.dev/): npm, Python, Go, Rust, PHP, Java, .NET, Ruby, Dart, Elixir and Swift dependency files, plus CycloneDX and SPDX
+
+## Guides
+
+- [CRA Article 14: how to report within 24 hours, 72 hours and 14 days](https://cracomply.pages.dev/guides/article-14-enisa-24h-reporting): What starts the clock, what each notification has to contain, where it is sent and what to tell your users.
+- [CRA Annex VII checklist: technical documentation for software](https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist): The eight parts of the technical file, what to write in each one for a software product, and the gaps to look for before you sign.
+- [CRA Annex V: how to write the EU declaration of conformity](https://cracomply.pages.dev/guides/cra-annex-v-eu-declaration-of-conformity): The eight items of the declaration, which assessment route has to come first and the mistakes that leave it without value.
+- [CRA dates and fines: what applies now and what applies in December 2027](https://cracomply.pages.dev/guides/eu-cra-deadlines-penalties-2026-2027): The three application dates, the three levels of fines, what happens to products already on sale and the exceptions for small companies.
+- [How to generate an SBOM for the CRA, by language](https://cracomply.pages.dev/guides/sbom-generation-by-ecosystem): Commands for JavaScript, Python, Java, .NET, Go, Rust, PHP, Ruby and containers, plus what the Regulation asks for and how to choose the format.
+- [OpenVEX: how to record that a vulnerability does not affect your product](https://cracomply.pages.dev/guides/openvex-eu-cra-vulnerability-evidence): The four statuses, the five accepted justifications, a complete example and how VEX fits with the obligations of the CRA.
+- [Are plugins, apps and SaaS covered by the CRA?](https://cracomply.pages.dev/guides/wordpress-shopify-plugin-cra-compliance): How the Regulation applies to WordPress plugins, shop apps, mobile apps, open-source projects and cloud services, with the questions that decide each case.
+- [Guides in Spanish, German, French, Italian and Dutch](https://cracomply.pages.dev/guides/)
+
+## Policies
+
+- [Legal notice and terms](https://cracomply.pages.dev/legal)
+- [Privacy](https://cracomply.pages.dev/privacy)

@@ -1,51 +1,31 @@
-name: Weekly Automated Operations & Health Report
+name: Weekly site check
 
 on:
   schedule:
-    - cron: '0 7 * * 1' # Every Monday 07:00 UTC (runs with PC off once activated)
+    - cron: '0 7 * * 1' # every Monday at 07:00 UTC
   workflow_dispatch:
 
-concurrency:
-  group: cracomply-weekly-report
-  cancel-in-progress: false
-
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  weekly-report:
+  check:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
 
-      - name: Run standalone public verification tests (network-isolated)
+      - name: Test the pages without network access
         run: python -B tests/net_isolation.py tests.test_public_distribution
 
-      - name: Generate weekly operational health report
-        id: gen_report
-        continue-on-error: true
+      # The report appears on the page of this run. The step fails if it finds a problem.
+      - name: Check data age, sitemap, feed and links
         run: python -B scripts/generate_weekly_report.py
-
-      - name: Commit weekly report if changed
-        run: |
-          git config user.name "cracomply-bot"
-          git config user.email "bot@cracomply.local"
-          git add reports/weekly-status.md
-          if ! git diff --cached --quiet; then
-            git commit -m "docs(auto): weekly health report [$(date -u +%Y-%m-%d)] [skip ci]"
-            git push
-          else
-            echo "No report changes to commit."
-          fi
-
-      - name: Surface health check failure to workflow status
-        if: steps.gen_report.outcome == 'failure'
-        run: |
-          echo "Weekly health report detected operational errors. Inspect reports/weekly-status.md."
-          exit 1

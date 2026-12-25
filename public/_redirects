@@ -1,0 +1,31 @@
+# Retired guides now live inside the SBOM guide
+/guides/npm-cra-sbom-compliance /guides/sbom-generation-by-ecosystem#npm 301
+/guides/npm-cra-sbom-compliance.html /guides/sbom-generation-by-ecosystem#npm 301
+/guides/nextjs-react-typescript-cra-sbom /guides/sbom-generation-by-ecosystem#npm 301
+/guides/nextjs-react-typescript-cra-sbom.html /guides/sbom-generation-by-ecosystem#npm 301
+/guides/python-pypi-cra-sbom-compliance /guides/sbom-generation-by-ecosystem#python 301
+/guides/python-pypi-cra-sbom-compliance.html /guides/sbom-generation-by-ecosystem#python 301
+/guides/django-fastapi-python-cra-compliance /guides/sbom-generation-by-ecosystem#python 301
+/guides/django-fastapi-python-cra-compliance.html /guides/sbom-generation-by-ecosystem#python 301
+/guides/go-rust-php-cra-compliance /guides/sbom-generation-by-ecosystem#go-rust 301
+/guides/go-rust-php-cra-compliance.html /guides/sbom-generation-by-ecosystem#go-rust 301
+/guides/java-maven-pom-xml-cra-sbom /guides/sbom-generation-by-ecosystem#java 301
+/guides/java-maven-pom-xml-cra-sbom.html /guides/sbom-generation-by-ecosystem#java 301
+/guides/spring-boot-java-cra-sbom-guide /guides/sbom-generation-by-ecosystem#java 301
+/guides/spring-boot-java-cra-sbom-guide.html /guides/sbom-generation-by-ecosystem#java 301
+/guides/laravel-symfony-php-cra-compliance /guides/sbom-generation-by-ecosystem#php 301
+/guides/laravel-symfony-php-cra-compliance.html /guides/sbom-generation-by-ecosystem#php 301
+/guides/ruby-rails-gemfile-lock-cra-sbom /guides/sbom-generation-by-ecosystem#ruby 301
+/guides/ruby-rails-gemfile-lock-cra-sbom.html /guides/sbom-generation-by-ecosystem#ruby 301
+/guides/cyclonedx-vs-spdx-eu-cra-sbom /guides/sbom-generation-by-ecosystem#format 301
+/guides/cyclonedx-vs-spdx-eu-cra-sbom.html /guides/sbom-generation-by-ecosystem#format 301
+# Usual addresses people and crawlers try
+/terms /legal#terms 301
+/contact /legal#contact 301
+/about /legal 301
+/imprint /legal 301
+/impressum /legal-de 301
+/aviso-legal /legal-es 301
+/mentions-legales /legal-fr 301
+/privacidad /privacy-es 301
+/datenschutz /privacy-de 301

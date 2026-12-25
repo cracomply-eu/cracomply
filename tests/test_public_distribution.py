@@ -33,19 +33,17 @@ class TestPublicDistribution(unittest.TestCase):
 
         # Guides present, clean UTF-8, valid links, and zero orphan guides from index.html
         idx_html = (PUBLIC / "index.html").read_text(encoding="utf-8")
-        guides = sorted((PUBLIC / "guides").glob("*.html"))
-        self.assertEqual(len(guides), 31)
+        guides = sorted(g for g in (PUBLIC / "guides").glob("*.html") if g.name != "index.html")
+        self.assertEqual(len(guides), 47)
         for g in guides:
-            self.assertIn(f'href="guides/{g.name}"', idx_html, f"Orphan guide not linked from index.html: {g.name}")
+            self.assertIn(f'href="guides/{g.stem}"', idx_html, f"Orphan guide not linked from index.html: {g.name}")
             txt = g.read_text(encoding="utf-8")
             self.assertFalse(MOJIBAKE_RE.search(txt), f"Mojibake in {g.name}")
-            m_lang = re.search(r'<html lang="([a-z]{2})">', txt)
+            m_lang = re.search(r'<html lang="([a-z]{2})"', txt)
             lc = m_lang.group(1) if m_lang else "en"
-            base = f"../index.html?lang={lc}" if lc != "en" else "../index.html"
-            self.assertIn(f"{base}#scanner", txt)
-            self.assertIn(f"{base}#classifier", txt)
-            self.assertIn(f"{base}#kev-tracker", txt)
-            self.assertIn(f"{base}#pro-kit", txt)
+            base = f"/?lang={lc}" if lc != "en" else "/"
+            self.assertIn(f'href="{base}#scanner"', txt)
+            self.assertIn(f'href="{base}#pro-kit"', txt)
 
         # Hash router in v5-workspace.js covers all 4 guide anchors
         ws = (PUBLIC / "v5-workspace.js").read_text(encoding="utf-8")

@@ -1,0 +1,64 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CRAComply//cra-deadlines-ics 1.1.0//IT
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Regolamento sulla ciberresilienza: date
+BEGIN:VEVENT
+UID:cra-2024-12-10-entry-into-force@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20241210
+DTEND;VALUE=DATE:20241211
+SUMMARY:CRA in vigore
+DESCRIPTION:Il regolamento (UE) 2024/2847 è entrato in vigore 20 giorni do
+ po la pubblicazione. Art. 71(1).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cra-2026-06-11-conformity-assessment-bodies@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260611
+DTEND;VALUE=DATE:20260612
+SUMMARY:CRA: si applicano le norme sugli organismi di valutazione
+DESCRIPTION:Da oggi si applica il capo IV (articoli da 35 a 51)\, sulla not
+ ifica degli organismi di valutazione della conformità. Art. 71(2).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cra-2026-09-11-article-14-reporting@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260912
+SUMMARY:CRA: i fabbricanti devono notificare vulnerabilità e incidenti
+DESCRIPTION:Da oggi si applica l’articolo 14: i fabbricanti notificano le
+  vulnerabilità attivamente sfruttate e gli incidenti gravi tramite la pia
+ ttaforma unica di segnalazione. Primo preallarme entro 24 ore. Art. 71(2).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cra-2027-12-11-full-application@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+SUMMARY:Il CRA si applica per intero
+DESCRIPTION:Da oggi tutti gli altri obblighi si applicano ai prodotti immes
+ si sul mercato: requisiti essenziali (allegato I)\, documentazione tecnica
+  (allegato VII)\, dichiarazione di conformità UE (allegato V) e marcatura
+  CE. Art. 71(2).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Il CRA si applica per intero
+TRIGGER:-P180D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Il CRA si applica per intero
+TRIGGER:-P30D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

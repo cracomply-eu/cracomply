@@ -1,83 +1,88 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EU CRA Annex VII Technical Documentation Checklist &amp; Template Guide (2026–2027) | CRAComply</title>
-  <meta name="description" content="What must be inside your EU Cyber Resilience Act Annex VII Technical File: product architecture, risk assessment, SBOM, support period, and 10-year retention.">
-  <link rel="canonical" href="https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist.html">
-  <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist.html">
-  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/anexo-vii-documentacion-tecnica-cra-guia.html">
-  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/anhang-vii-technische-dokumentation-cra.html">
-  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/annexe-vii-documentation-technique-cra.html">
-  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/allegato-vii-documentazione-tecnica-cra.html">
-  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/bijlage-vii-technische-documentatie-cra.html">
+  <title>CRA Annex VII checklist: technical documentation for software | CRAComply</title>
+  <meta name="description" content="The eight parts of the technical file, what to write in each one for a software product, and the gaps to look for before you sign.">
+  <link rel="canonical" href="https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist">
+  <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist">
+  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/anexo-vii-documentacion-tecnica-cra-guia">
+  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/anhang-vii-technische-dokumentation-cra">
+  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/annexe-vii-documentation-technique-cra">
+  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/allegato-vii-documentazione-tecnica-cra">
+  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/bijlage-vii-technische-documentatie-cra">
+  <link rel="alternate" hreflang="x-default" href="https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CRA Annex VII checklist: technical documentation for software", "description": "The eight parts of the technical file, what to write in each one for a software product, and the gaps to look for before you sign.", "dateModified": "2026-12-23", "inLanguage": "en", "image": "https://cracomply.pages.dev/og.png", "url": "https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist", "author": {"@type": "Organization", "name": "CRAComply", "url": "https://cracomply.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist"}}</script>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CRAComply">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:url" content="https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist.html">
-  <meta property="og:title" content="EU CRA Annex VII Technical Documentation Checklist &amp; Template Guide (2026–2027)">
-  <meta property="og:description" content="What must be inside your EU Cyber Resilience Act Annex VII Technical File: product architecture, risk assessment, SBOM, support period, and 10-year retention.">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="EU CRA Annex VII Technical Documentation Checklist &amp; Template Guide (2026–2027)">
-  <meta name="twitter:description" content="What must be inside your EU Cyber Resilience Act Annex VII Technical File: product architecture, risk assessment, SBOM, support period, and 10-year retention.">
-  <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "EU CRA Annex VII Technical Documentation Checklist & Template Guide (2026–2027)", "description": "What must be inside your EU Cyber Resilience Act Annex VII Technical File: product architecture, risk assessment, SBOM, support period, and 10-year retention.", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@type": "Organization", "name": "CRAComply"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist.html"}, "url": "https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist.html"}</script>
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist">
+  <meta property="og:title" content="CRA Annex VII checklist: technical documentation for software">
+  <meta property="og:description" content="The eight parts of the technical file, what to write in each one for a software product, and the gaps to look for before you sign.">
+  <meta property="og:image" content="https://cracomply.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("cracomply_v5_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="/pages.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="../index.html">CRAComply<span>EU 2024/2847</span></a>
-      <nav class="nav">
-        <a href="../index.html#scanner">Free SBOM Scanner</a>
-        <a href="../index.html#classifier">CRA Classifier</a>
-        <a href="../index.html#kev-tracker">Art. 14 KEV Tracker</a>
-        <a class="btn btn-sm btn-primary" href="../index.html#pro-kit">Pro Kit — €39</a>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.5 8.6v6.1c0 5.6-3.9 9.6-9.5 11.5-5.6-1.9-9.5-5.9-9.5-11.5V6.3L14 2.6l5.1 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M9.6 13.6l3.5 3.5L24 5.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CRA</b>Comply</span></a>
+      <nav>
+        <a href="/#scanner">Scanner</a>
+        <a href="/guides/#en">Guides</a>
+        <a href="/#pro-kit">Pricing</a>
       </nav>
     </div>
   </header>
-  <main class="container guide-article">
-    <p class="eyebrow">Ecosystem: All Digital Products · Lockfile: <code>CycloneDX 1.6 / Lockfiles</code> · Catalog: 2026-12-23</p>
-    <h1>EU CRA Annex VII Technical Documentation Checklist &amp; Template Guide (2026–2027)</h1>
-    <p class="lead">What must be inside your EU Cyber Resilience Act Annex VII Technical File: product architecture, risk assessment, SBOM, support period, and 10-year retention.</p>
-    <div class="card">
-      <h2>Actionable CRA Compliance Steps</h2>
-      <ol class="guide-steps"><li>Document the product&#x27;s intended purpose, software versions affecting compliance, and architecture data flows (Annex VII point 1).</li>
-<li>Maintain a documented Cybersecurity Risk Assessment mapping threats to Annex I essential requirements (Annex VII point 3).</li>
-<li>Record your declared security support period (minimum 5 years under Art. 13(8), unless expected product lifetime is shorter) and 10-year update retention.</li>
-<li>Archive your machine-readable CycloneDX 1.6 SBOM and vulnerability handling evidence alongside the technical file for market surveillance authorities.</li></ol>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="../index.html#scanner">Run Free Client-Side SBOM Scan</a>
-        <a class="btn btn-outline" href="../index.html#pro-kit">Compare Free vs. Pro Kit (€39)</a>
-        <a class="btn btn-outline" href="https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ" target="_blank" rel="noopener noreferrer">Pro Kit Checkout via Polar.sh (€39)</a>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Latest Actively Exploited CVEs (CRA Art. 14 24h ENISA Watchlist)</h2>
-      <p class="muted">Refreshed from CISA KEV (1867 tracked vulnerabilities, catalog 2026.12.23).</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>CVE ID</th><th>Vendor &amp; Product</th><th>Date Added</th></tr></thead>
-          <tbody><tr><td><code>CVE-2026-156442</code></td><td>Quantum — CatDV</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-156441</code></td><td>Quantum — CatDV</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-144980</code></td><td>Six Apart — Movable Type</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-125615</code></td><td>Six Apart — Movable Type</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-145459</code></td><td>Apple — iOS and iPadOS</td><td>2026-12-22</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Related EU CRA Guides</h2>
-      <ul class="guide-steps"><li><a href="npm-cra-sbom-compliance.html">EU CRA Compliance &amp; CycloneDX SBOM Guide for Node.js / npm Projects (2026–2027)</a></li>
-<li><a href="python-pypi-cra-sbom-compliance.html">EU Cyber Resilience Act (CRA) SBOM &amp; Vulnerability Guide for Python / PyPI Teams</a></li>
-<li><a href="go-rust-php-cra-compliance.html">EU CRA Compliance for Go (go.mod), Rust (Cargo.lock) &amp; PHP (composer.lock)</a></li>
-<li><a href="article-14-enisa-24h-reporting.html">EU CRA Article 14: 24-Hour ENISA Vulnerability Reporting Playbook (Active Since Sept 2026)</a></li></ul>
-    </div>
+  <main id="content" class="wrap doc">
+    <aside><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#parts">The eight parts</a></li><li><a href="#risk">Start with the risk assessment</a></li><li><a href="#architecture">Describe the real architecture</a></li><li><a href="#vulnerabilities">SBOM and vulnerability handling</a></li><li><a href="#support">Support period</a></li><li><a href="#gaps">Common gaps</a></li><li><a href="#small">Small companies</a></li><li><a href="#sources">Sources</a></li></ol></nav></aside>
+    <article>
+      <h1>CRA Annex VII checklist: technical documentation for software</h1>
+      <p class="lead">The eight parts of the technical file, what to write in each one for a software product, and the gaps to look for before you sign.</p>
+      <p class="meta">Revised <time datetime="2026-12-23">23 December 2026</time> <a href="/guides/anexo-vii-documentacion-tecnica-cra-guia" hreflang="es" lang="es">Español</a> <a href="/guides/anhang-vii-technische-dokumentation-cra" hreflang="de" lang="de">Deutsch</a> <a href="/guides/annexe-vii-documentation-technique-cra" hreflang="fr" lang="fr">Français</a> <a href="/guides/allegato-vii-documentazione-tecnica-cra" hreflang="it" lang="it">Italiano</a> <a href="/guides/bijlage-vii-technische-documentatie-cra" hreflang="nl" lang="nl">Nederlands</a></p>
+<p>The technical documentation is the file that shows how your product meets the essential requirements in Annex I. You do not publish it or send it to anyone by default. You keep it and hand it over when a market surveillance authority asks.</p>
+<p>It has to exist before you place the product on the market. The obligation applies from 11 December 2027, and the file must be kept for at least ten years, or for the support period if that is longer (Article 13(13)).</p>
+<p>You can start from our <a href="/downloads/annex-vii-outline.md">free Annex VII outline</a>, a plain text file with the eight parts and the questions each one has to answer.</p>
+<h2 id="parts">The eight parts</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>Part</th><th>What it asks for</th><th>What a software team usually provides</th></tr></thead><tbody><tr><td>1</td><td>General description</td><td>Purpose, versions that affect compliance, user information from Annex II</td></tr><tr><td>2</td><td>Design, development and vulnerability handling</td><td>Architecture, data flows, SBOM, disclosure policy, how updates are distributed</td></tr><tr><td>3</td><td>Cybersecurity risk assessment</td><td>Threats, how each Annex I requirement applies, and why any of them does not</td></tr><tr><td>4</td><td>Support period</td><td>The facts used to decide how long you will provide security updates</td></tr><tr><td>5</td><td>Standards applied</td><td>Harmonised standards, common specifications or schemes, or your own solutions</td></tr><tr><td>6</td><td>Test reports</td><td>Results that show the product and the processes meet Annex I</td></tr><tr><td>7</td><td>EU declaration of conformity</td><td>A copy of the signed declaration</td></tr><tr><td>8</td><td>SBOM on request</td><td>The SBOM, if an authority gives a reasoned request</td></tr></tbody></table></div>
+<h2 id="risk">Start with the risk assessment</h2>
+<p>Part 3 decides the content of the others. Article 13 asks you to carry out the assessment, use it during design, and update it during the support period. A useful assessment names the product's assets, who could attack them and from where, and what you did about it.</p>
+<p>Go through the thirteen points of Annex I, Part I(2) one by one: secure default configuration, access control, encryption, minimal data, logging, secure deletion and the rest. If a point does not apply, write down the reason. An empty cell looks like something nobody checked.</p>
+<h2 id="architecture">Describe the real architecture</h2>
+<p>A diagram and two pages of text are often enough for a small product. Include the parts that run on your servers if the product loses a function without them, because remote data processing is part of the product (Article 3(2)). Name the external services it depends on.</p>
+<h2 id="vulnerabilities">SBOM and vulnerability handling</h2>
+<p>Annex I, Part II requires an SBOM in a commonly used, machine-readable format that covers at least the top-level dependencies. Generate it in the build, keep one for each released version, and record where they are stored. See <a href="/guides/sbom-generation-by-ecosystem">how to generate it for each language</a>.</p>
+<p>Also include the coordinated disclosure policy, proof that the contact address works, and an explanation of how users receive and verify updates.</p>
+<h2 id="support">Support period</h2>
+<p>The support period has to reflect how long the product is expected to be used and be at least five years, unless the product is expected to be used for less time. Write down what you considered: user expectations, similar products, the lifetime of the components. The end date also has to be shown to the buyer.</p>
+<h2 id="gaps">Common gaps</h2>
+<ul><li>The file describes version 1.0 and the product is at 3.2.</li><li>The SBOM was exported once by hand and matches no release.</li><li>Test reports say "passed" without date, version or scope.</li><li>The risk assessment covers the company's network and not the product.</li><li>Nobody can say who approved the document.</li></ul>
+<h2 id="small">Small companies</h2>
+<p>Micro and small enterprises may provide the documentation in a simplified format, using a form that the Commission is to define (Article 33(5)). The simplification affects the format. The product still has to meet the same requirements.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">Regulation (EU) 2024/2847, Articles 13, 31 and 33, Annexes I, II and VII</a></li></ul>
+    </article>
+    <section class="next">
+      <h2>Check your own product</h2>
+      <p>The scanner reads your lockfile or SBOM in the browser and lists known and exploited vulnerabilities. It is free and needs no account.</p>
+      <p class="actions"><a class="btn main" href="/#scanner">Open the scanner</a><a class="btn" href="/#pro-kit">See what the Pro Kit adds</a></p>
+      <h2>Related guides</h2>
+      <ul><li><a href="/guides/article-14-enisa-24h-reporting">CRA Article 14: how to report within 24 hours, 72 hours and 14 days</a></li><li><a href="/guides/cra-annex-v-eu-declaration-of-conformity">CRA Annex V: how to write the EU declaration of conformity</a></li><li><a href="/guides/eu-cra-deadlines-penalties-2026-2027">CRA dates and fines: what applies now and what applies in December 2027</a></li><li><a href="/guides/sbom-generation-by-ecosystem">How to generate an SBOM for the CRA, by language</a></li><li><a href="/guides/#en">All guides</a></li></ul>
+    </section>
   </main>
-  <footer class="footer">
-    <div class="container">
-      <p>CRAComply · EU 2024/2847 · <a href="../index.html#scanner">Back to Scanner</a> · <a href="../feed.xml">RSS Feed</a> · <a href="../sitemap.xml">Sitemap</a></p>
-      <p class="muted small">Technical preparation toolkit — not formal legal counsel; does not certify compliance or submit Art. 14 notifications automatically.</p>
+  <footer class="foot">
+    <div class="wrap">
+      <p>Practical guidance, not legal advice. The text of the Regulation prevails.</p>
+      <nav>
+        <a href="/legal">Legal notice</a>
+        <a href="/privacy">Privacy</a>
+        <a href="https://github.com/cracomply-eu/cracomply" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
     </div>
   </footer>
 </body>

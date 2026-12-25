@@ -2,6 +2,34 @@
 
 All notable changes to the public CRAComply web application are documented in this file.
 
+## [5.25] — 2026-12-23
+
+### Added
+- More files are read: `yarn.lock`, `pnpm-lock.yaml`, `bun.lock`, `uv.lock`, `pdm.lock`, `Pipfile.lock`, Gradle, .NET, Dart, Elixir and Swift lock files, CycloneDX XML and SPDX tag-value.
+- An upgrade plan that checks each suggested version against OSV.dev before showing it.
+- Legal notice and privacy policy in six languages, a 404 page and `security.txt`. The legal notice shows the owner's details on request.
+- The SBOM keeps the licence and the SHA-512 hash found in npm lock files, and lists as direct only the dependencies the file declares as such.
+- A calendar file (.ics) with the dates of the regulation, in six languages.
+- A list of private package names that are never sent to OSV.dev. The scan counts them as not checked.
+- A free PDF sample in six languages. It and the demo now show what the Pro Kit really produces for a fictional product.
+
+### Changed
+- The guides were rewritten against the text published in the Official Journal. There are now 22: ten short pages about single ecosystems became one, and their old addresses redirect to it.
+- The Article 14 pages describe the obligation as in force since 11 September 2026.
+- Long upgrade plans are shown 20 packages at a time.
+- Keyboard and screen-reader use: a skip link, dialogs that keep and return the focus, and a spoken scan result.
+- The page no longer allows inline scripts other than one identified by its hash.
+- The PDF sample button opens the fictional sample document.
+- An imported backup can be undone, and a damaged one is rejected with a reason.
+- The repositories moved to the `cracomply-eu` account on GitHub. Old repository links redirect.
+
+### Fixed
+- Several version comparisons that matched or missed vulnerabilities, including pre-releases, Maven and Debian versions.
+- Daily data updates are now deployed. They were committed with a marker that made Cloudflare Pages skip them.
+- Text that stayed in English, or in the previous language, after switching.
+- Low contrast in the light theme, including the selected filter, which could not be read.
+- When a GitHub lookup fails, the message says which earlier scan the results on screen belong to, and it stays after changing language.
+
 ## [5.24] — 2026-12-21
 
 ### Added

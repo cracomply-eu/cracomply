@@ -1,83 +1,89 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EU CRA Bijlage VII: Gids voor Technische Documentatie van Software (2026–2027) | CRAComply</title>
-  <meta name="description" content="Verplichte onderdelen van het Bijlage VII technisch dossier onder de EU Cyber Resilience Act: risicobeoordeling, CycloneDX 1.6 SBOM, ondersteuningsperiode en 10 jaar bewaarplicht.">
-  <link rel="canonical" href="https://cracomply.pages.dev/guides/bijlage-vii-technische-documentatie-cra.html">
-  <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist.html">
-  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/anexo-vii-documentacion-tecnica-cra-guia.html">
-  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/anhang-vii-technische-dokumentation-cra.html">
-  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/annexe-vii-documentation-technique-cra.html">
-  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/allegato-vii-documentazione-tecnica-cra.html">
-  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/bijlage-vii-technische-documentatie-cra.html">
+  <title>Bijlage VII van de CRA: technische documentatie voor software opstellen | CRAComply</title>
+  <meta name="description" content="De acht onderdelen van het dossier, wat een softwareteam erin zet en welke gaten je vóór de ondertekening wilt vinden.">
+  <link rel="canonical" href="https://cracomply.pages.dev/guides/bijlage-vii-technische-documentatie-cra">
+  <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist">
+  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/anexo-vii-documentacion-tecnica-cra-guia">
+  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/anhang-vii-technische-dokumentation-cra">
+  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/annexe-vii-documentation-technique-cra">
+  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/allegato-vii-documentazione-tecnica-cra">
+  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/bijlage-vii-technische-documentatie-cra">
+  <link rel="alternate" hreflang="x-default" href="https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Bijlage VII van de CRA: technische documentatie voor software opstellen", "description": "De acht onderdelen van het dossier, wat een softwareteam erin zet en welke gaten je vóór de ondertekening wilt vinden.", "dateModified": "2026-12-24", "inLanguage": "nl", "image": "https://cracomply.pages.dev/og.png", "url": "https://cracomply.pages.dev/guides/bijlage-vii-technische-documentatie-cra", "author": {"@type": "Organization", "name": "CRAComply", "url": "https://cracomply.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/bijlage-vii-technische-documentatie-cra"}}</script>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CRAComply">
   <meta property="og:locale" content="nl_NL">
-  <meta property="og:url" content="https://cracomply.pages.dev/guides/bijlage-vii-technische-documentatie-cra.html">
-  <meta property="og:title" content="EU CRA Bijlage VII: Gids voor Technische Documentatie van Software (2026–2027)">
-  <meta property="og:description" content="Verplichte onderdelen van het Bijlage VII technisch dossier onder de EU Cyber Resilience Act: risicobeoordeling, CycloneDX 1.6 SBOM, ondersteuningsperiode en 10 jaar bewaarplicht.">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="EU CRA Bijlage VII: Gids voor Technische Documentatie van Software (2026–2027)">
-  <meta name="twitter:description" content="Verplichte onderdelen van het Bijlage VII technisch dossier onder de EU Cyber Resilience Act: risicobeoordeling, CycloneDX 1.6 SBOM, ondersteuningsperiode en 10 jaar bewaarplicht.">
-  <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "EU CRA Bijlage VII: Gids voor Technische Documentatie van Software (2026–2027)", "description": "Verplichte onderdelen van het Bijlage VII technisch dossier onder de EU Cyber Resilience Act: risicobeoordeling, CycloneDX 1.6 SBOM, ondersteuningsperiode en 10 jaar bewaarplicht.", "dateModified": "2026-12-23", "inLanguage": "nl", "author": {"@type": "Organization", "name": "CRAComply"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/bijlage-vii-technische-documentatie-cra.html"}, "url": "https://cracomply.pages.dev/guides/bijlage-vii-technische-documentatie-cra.html"}</script>
+  <meta property="og:url" content="https://cracomply.pages.dev/guides/bijlage-vii-technische-documentatie-cra">
+  <meta property="og:title" content="Bijlage VII van de CRA: technische documentatie voor software opstellen">
+  <meta property="og:description" content="De acht onderdelen van het dossier, wat een softwareteam erin zet en welke gaten je vóór de ondertekening wilt vinden.">
+  <meta property="og:image" content="https://cracomply.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("cracomply_v5_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="/pages.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="../index.html?lang=nl">CRAComply<span>EU 2024/2847</span></a>
-      <nav class="nav">
-        <a href="../index.html?lang=nl#scanner">Gratis SBOM-scanner</a>
-        <a href="../index.html?lang=nl#classifier">CRA-classificator</a>
-        <a href="../index.html?lang=nl#kev-tracker">Art. 14 KEV-tracker</a>
-        <a class="btn btn-sm btn-primary" href="../index.html?lang=nl#pro-kit">Pro Kit — €39</a>
+  <a class="skip" href="#content">Naar de inhoud</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/?lang=nl"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.5 8.6v6.1c0 5.6-3.9 9.6-9.5 11.5-5.6-1.9-9.5-5.9-9.5-11.5V6.3L14 2.6l5.1 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M9.6 13.6l3.5 3.5L24 5.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CRA</b>Comply</span></a>
+      <nav>
+        <a href="/?lang=nl#scanner">Scanner</a>
+        <a href="/guides/#nl">Gidsen</a>
+        <a href="/?lang=nl#pro-kit">Prijzen</a>
       </nav>
     </div>
   </header>
-  <main class="container guide-article">
-    <p class="eyebrow">Ecosysteem: Alle ecosystemen · Lockfile: <code>CycloneDX 1.6 / Lockfiles</code> · Catalogus: 2026-12-23</p>
-    <h1>EU CRA Bijlage VII: Gids voor Technische Documentatie van Software (2026–2027)</h1>
-    <p class="lead">Verplichte onderdelen van het Bijlage VII technisch dossier onder de EU Cyber Resilience Act: risicobeoordeling, CycloneDX 1.6 SBOM, ondersteuningsperiode en 10 jaar bewaarplicht.</p>
-    <div class="card">
-      <h2>Praktische CRA-voorbereidingsstappen</h2>
-      <ol class="guide-steps"><li>Beschrijf het beoogde doel, softwareversies die de conformiteit beïnvloeden en de architectuur (Bijlage VII punt 1).</li>
-<li>Leg een cyberbeveiligingsrisicobeoordeling vast gekoppeld aan de essentiële eisen van Bijlage I (Bijlage VII punt 3).</li>
-<li>Documenteer de verklaarde ondersteuningsperiode (minimaal 5 jaar volgens Art. 13(8), tenzij de verwachte levensduur korter is) en bewaar het dossier 10 jaar.</li>
-<li>Archiveer uw machineleesbare CycloneDX 1.6 SBOM lokaal samen met uw kwetsbaarheidsbeheer.</li></ol>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="../index.html?lang=nl#scanner">Start Gratis Browser-SBOM-scan</a>
-        <a class="btn btn-outline" href="../index.html?lang=nl#pro-kit">Vergelijk Gratis vs. Pro Kit (€39)</a>
-        <a class="btn btn-outline" href="https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ" target="_blank" rel="noopener noreferrer">Pro Kit via Polar.sh (€39)</a>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Recent Actief Uitgebuite CVE&#x27;s (CRA Art. 14 24u ENISA-watchlist)</h2>
-      <p class="muted">Bijgewerkt vanuit CISA KEV (1867 gevolgde kwetsbaarheden, catalogus 2026.12.23).</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>CVE-ID</th><th>Leverancier &amp; Product</th><th>Datum toegevoegd</th></tr></thead>
-          <tbody><tr><td><code>CVE-2026-156442</code></td><td>Quantum — CatDV</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-156441</code></td><td>Quantum — CatDV</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-144980</code></td><td>Six Apart — Movable Type</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-125615</code></td><td>Six Apart — Movable Type</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-145459</code></td><td>Apple — iOS and iPadOS</td><td>2026-12-22</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Gerelateerde EU CRA-gidsen</h2>
-      <ul class="guide-steps"><li><a href="article-14-enisa-24h-reporting.html">EU CRA Article 14: 24-Hour ENISA Vulnerability Reporting Playbook (Active Since Sept 2026)</a></li>
-<li><a href="cra-gids-mkb-software-nederland.html">EU Cyber Resilience Act (CRA) Gids voor MKB Softwarebedrijven (2026–2027)</a></li>
-<li><a href="openvex-eu-cra-vulnerability-evidence.html">OpenVEX &amp; EU Cyber Resilience Act: Proving Non-Exploitable CVEs in Your Technical File</a></li>
-<li><a href="eu-cra-deadlines-penalties-2026-2027.html">EU Cyber Resilience Act (CRA) Deadlines &amp; Penalties: 2026–2027 Compliance Calendar</a></li></ul>
-    </div>
+  <main id="content" class="wrap doc">
+    <aside><nav class="toc" aria-label="Op deze pagina"><p>Op deze pagina</p><ol><li><a href="#onderdelen">De acht onderdelen</a></li><li><a href="#risico">Begin met de risicobeoordeling</a></li><li><a href="#architectuur">Beschrijf de echte architectuur</a></li><li><a href="#sbom">SBOM en kwetsbaarheden</a></li><li><a href="#ondersteuning">Ondersteuningsperiode</a></li><li><a href="#gaten">Veelvoorkomende gaten</a></li><li><a href="#klein">Kleine ondernemingen</a></li><li><a href="#bronnen">Bronnen</a></li></ol></nav></aside>
+    <article>
+      <h1>Bijlage VII van de CRA: technische documentatie voor software opstellen</h1>
+      <p class="lead">De acht onderdelen van het dossier, wat een softwareteam erin zet en welke gaten je vóór de ondertekening wilt vinden.</p>
+      <p class="meta">Herzien op <time datetime="2026-12-24">24 december 2026</time> <a href="/guides/cra-annex-vii-technical-documentation-checklist" hreflang="en" lang="en">English</a> <a href="/guides/anexo-vii-documentacion-tecnica-cra-guia" hreflang="es" lang="es">Español</a> <a href="/guides/anhang-vii-technische-dokumentation-cra" hreflang="de" lang="de">Deutsch</a> <a href="/guides/annexe-vii-documentation-technique-cra" hreflang="fr" lang="fr">Français</a> <a href="/guides/allegato-vii-documentazione-tecnica-cra" hreflang="it" lang="it">Italiano</a></p>
+<p>Met de technische documentatie laat je zien dat je product voldoet aan de eisen van bijlage I van de Cyber Resilience Act. Je publiceert haar niet en stuurt haar niet uit jezelf op. Je bewaart haar en legt haar voor als een markttoezichtautoriteit erom vraagt.</p>
+<p>Ze moet klaar zijn voordat je het product in de handel brengt. De verplichting geldt vanaf 11 december 2027. Je bewaart het dossier minstens tien jaar, of gedurende de ondersteuningsperiode als die langer is (artikel 13, lid 13).</p>
+<p>Je kunt beginnen met onze <a href="/downloads/annex-vii-outline.md">gratis opzet voor bijlage VII</a>, een Engelstalig tekstbestand met de acht onderdelen en de vragen die erbij horen.</p>
+<h2 id="onderdelen">De acht onderdelen</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>Deel</th><th>Wat wordt gevraagd</th><th>Wat een softwareteam meestal aanlevert</th></tr></thead><tbody><tr><td>1</td><td>Algemene beschrijving</td><td>Beoogd doel, versies die van belang zijn voor de conformiteit, informatie uit bijlage II</td></tr><tr><td>2</td><td>Ontwerp, ontwikkeling en omgang met kwetsbaarheden</td><td>Architectuur, SBOM, bekendmakingsbeleid, veilige verspreiding van updates</td></tr><tr><td>3</td><td>Beoordeling van cyberbeveiligingsrisico's</td><td>Dreigingen en de toepassing van elke eis uit bijlage I</td></tr><tr><td>4</td><td>Ondersteuningsperiode</td><td>De gegevens waarop de duur is gebaseerd</td></tr><tr><td>5</td><td>Toegepaste normen</td><td>Geharmoniseerde normen, gemeenschappelijke specificaties of eigen oplossingen</td></tr><tr><td>6</td><td>Testverslagen</td><td>De resultaten die de conformiteit aantonen</td></tr><tr><td>7</td><td>EU-conformiteitsverklaring</td><td>Een kopie van de verklaring</td></tr><tr><td>8</td><td>SBOM op verzoek</td><td>De SBOM, na een gemotiveerd verzoek van een autoriteit</td></tr></tbody></table></div>
+<h2 id="risico">Begin met de risicobeoordeling</h2>
+<p>Deel 3 bepaalt wat er in de andere delen komt. Een bruikbare beoordeling noemt wat het product beschermt, wie het kan aanvallen, langs welke weg en wat je daartegen hebt gedaan.</p>
+<p>Loop de dertien punten van bijlage I, deel I, punt 2 één voor één na: veilige standaardinstellingen, toegangsbeheer, versleuteling, minimale gegevensverwerking, logging, veilig wissen en de overige. Geldt een punt niet, schrijf dan op waarom. Een leeg vakje lijkt op een vakje dat niemand heeft bekeken.</p>
+<h2 id="architectuur">Beschrijf de echte architectuur</h2>
+<p>Voor een klein product zijn een schema en twee pagina's vaak genoeg. Neem ook op wat op je servers draait als het product zonder die servers een functie verliest. Die gegevensverwerking op afstand hoort bij het product (artikel 3, punt 2).</p>
+<h2 id="sbom">SBOM en kwetsbaarheden</h2>
+<p>De verordening vraagt om een softwarestuklijst in een gangbaar, machineleesbaar formaat die minstens de afhankelijkheden op het hoogste niveau bevat. Maak haar tijdens de build, bewaar er één per versie en noteer waar die staat. Bekijk <a href="/guides/sbom-maken-per-programmeertaal-cra">de opdrachten per programmeertaal</a>.</p>
+<p>Voeg het beleid voor gecoördineerde bekendmaking toe, een bewijs dat het contactpunt werkt en een uitleg over hoe gebruikers updates krijgen en controleren.</p>
+<h2 id="ondersteuning">Ondersteuningsperiode</h2>
+<p>Die moet passen bij de verwachte gebruiksduur. Het minimum is vijf jaar, tenzij het product naar verwachting korter wordt gebruikt. Schrijf op wat je hebt meegewogen: verwachtingen van gebruikers, vergelijkbare producten, levensduur van onderdelen.</p>
+<h2 id="gaten">Veelvoorkomende gaten</h2>
+<ul><li>Het dossier beschrijft versie 1.0 terwijl je versie 3.2 verkoopt.</li><li>De SBOM is één keer met de hand geëxporteerd en hoort bij geen enkele versie.</li><li>Testverslagen melden 'geslaagd' zonder datum, versie of reikwijdte.</li><li>De risicobeoordeling gaat over het bedrijfsnetwerk en niet over het product.</li><li>Niemand weet wie het document heeft goedgekeurd.</li></ul>
+<h2 id="klein">Kleine ondernemingen</h2>
+<p>Micro- en kleine ondernemingen mogen een vereenvoudigd formaat gebruiken dat de Commissie nog moet vaststellen (artikel 33, lid 5). Alleen de vorm wordt eenvoudiger. De eisen aan het product blijven gelijk.</p>
+<p>De volgende stap is de <a href="/guides/bijlage-v-eu-conformiteitsverklaring-cra">EU-conformiteitsverklaring</a>.</p>
+<h2 id="bronnen">Bronnen</h2>
+<ul><li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">Verordening (EU) 2024/2847, artikelen 13, 31 en 33, bijlagen I, II en VII</a></li></ul>
+    </article>
+    <section class="next">
+      <h2>Controleer je eigen product</h2>
+      <p>De scanner leest je lockfile of SBOM in de browser en toont bekende en misbruikte kwetsbaarheden. Gratis en zonder account.</p>
+      <p class="actions"><a class="btn main" href="/?lang=nl#scanner">Open de scanner</a><a class="btn" href="/?lang=nl#pro-kit">Bekijk wat de Pro Kit toevoegt</a></p>
+      <h2>Verwante gidsen</h2>
+      <ul><li><a href="/guides/cra-gids-mkb-software-nederland">Cyber Resilience Act: gids voor kleine softwarebedrijven in Nederland</a></li><li><a href="/guides/bijlage-v-eu-conformiteitsverklaring-cra">Bijlage V van de CRA: de EU-conformiteitsverklaring opstellen</a></li><li><a href="/guides/artikel-14-melden-enisa-24-uur-cra">Artikel 14 van de CRA: melden binnen 24 uur, 72 uur en 14 dagen</a></li><li><a href="/guides/sbom-maken-per-programmeertaal-cra">Een SBOM maken voor de CRA, per programmeertaal</a></li><li><a href="/guides/#nl">Alle gidsen</a></li></ul>
+    </section>
   </main>
-  <footer class="footer">
-    <div class="container">
-      <p>CRAComply · EU 2024/2847 · <a href="../index.html?lang=nl#scanner">Terug naar Scanner</a> · <a href="../feed.xml">RSS-feed</a> · <a href="../sitemap.xml">Sitemap</a></p>
-      <p class="muted small">Technisch hulpmiddel — geen juridisch advies, geen conformiteitscertificering en geen automatische Art. 14-meldingen.</p>
+  <footer class="foot">
+    <div class="wrap">
+      <p>Praktische uitleg, geen juridisch advies. De tekst van de verordening is bepalend.</p>
+      <nav>
+        <a href="/legal-nl">Juridische informatie</a>
+        <a href="/privacy-nl">Privacy</a>
+        <a href="https://github.com/cracomply-eu/cracomply" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
     </div>
   </footer>
 </body>

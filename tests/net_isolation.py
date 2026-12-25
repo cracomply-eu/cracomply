@@ -114,7 +114,7 @@ def verify_isolation_self_check():
     )
     assert child_py.returncode == 0, f"Child Python self-check failed: {child_py.stderr}"
     import json
-    child_data = json.loads(child_py.stdout.strip().splitlines()[-1])
+    child_data = json.loads(child_py.stdout.strip().split("\n")[-1])
     assert child_data["pyChildHook"] and child_data["pyChildBlocked"], f"Child Python not isolated: {child_data}"
 
     # 4. Node subprocess fetch + https + dns check
@@ -134,7 +134,7 @@ def verify_isolation_self_check():
     )
     res = subprocess.run(["node", "-e", node_code], capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=15)
     assert res.returncode == 0, f"Node self-check failed: {res.stderr}"
-    data = json.loads(res.stdout.strip().splitlines()[-1])
+    data = json.loads(res.stdout.strip().split("\n")[-1])
     assert data["preload"], f"Node preload not active: {data}"
     assert data["fetchBlocked"], f"Node fetch not blocked: {data}"
     assert data["httpsBlocked"], f"Node https.get not blocked: {data}"

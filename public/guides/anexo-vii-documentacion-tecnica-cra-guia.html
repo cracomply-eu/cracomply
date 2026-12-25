@@ -1,83 +1,89 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Anexo VII del CRA: Guía y Plantilla de Documentación Técnica de Software (UE 2024/2847) | CRAComply</title>
-  <meta name="description" content="Contenido obligatorio del Expediente Técnico del Anexo VII del Cyber Resilience Act: arquitectura, evaluación de riesgos, SBOM CycloneDX, soporte y retención de 10 años.">
-  <link rel="canonical" href="https://cracomply.pages.dev/guides/anexo-vii-documentacion-tecnica-cra-guia.html">
-  <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist.html">
-  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/anexo-vii-documentacion-tecnica-cra-guia.html">
-  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/anhang-vii-technische-dokumentation-cra.html">
-  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/annexe-vii-documentation-technique-cra.html">
-  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/allegato-vii-documentazione-tecnica-cra.html">
-  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/bijlage-vii-technische-documentatie-cra.html">
+  <title>Anexo VII del CRA: cómo preparar la documentación técnica del software | CRAComply</title>
+  <meta name="description" content="Las ocho partes del expediente, qué poner en cada una si haces software y los fallos que conviene buscar antes de firmar.">
+  <link rel="canonical" href="https://cracomply.pages.dev/guides/anexo-vii-documentacion-tecnica-cra-guia">
+  <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist">
+  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/anexo-vii-documentacion-tecnica-cra-guia">
+  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/anhang-vii-technische-dokumentation-cra">
+  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/annexe-vii-documentation-technique-cra">
+  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/allegato-vii-documentazione-tecnica-cra">
+  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/bijlage-vii-technische-documentatie-cra">
+  <link rel="alternate" hreflang="x-default" href="https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anexo VII del CRA: cómo preparar la documentación técnica del software", "description": "Las ocho partes del expediente, qué poner en cada una si haces software y los fallos que conviene buscar antes de firmar.", "dateModified": "2026-12-24", "inLanguage": "es", "image": "https://cracomply.pages.dev/og.png", "url": "https://cracomply.pages.dev/guides/anexo-vii-documentacion-tecnica-cra-guia", "author": {"@type": "Organization", "name": "CRAComply", "url": "https://cracomply.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/anexo-vii-documentacion-tecnica-cra-guia"}}</script>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CRAComply">
   <meta property="og:locale" content="es_ES">
-  <meta property="og:url" content="https://cracomply.pages.dev/guides/anexo-vii-documentacion-tecnica-cra-guia.html">
-  <meta property="og:title" content="Anexo VII del CRA: Guía y Plantilla de Documentación Técnica de Software (UE 2024/2847)">
-  <meta property="og:description" content="Contenido obligatorio del Expediente Técnico del Anexo VII del Cyber Resilience Act: arquitectura, evaluación de riesgos, SBOM CycloneDX, soporte y retención de 10 años.">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Anexo VII del CRA: Guía y Plantilla de Documentación Técnica de Software (UE 2024/2847)">
-  <meta name="twitter:description" content="Contenido obligatorio del Expediente Técnico del Anexo VII del Cyber Resilience Act: arquitectura, evaluación de riesgos, SBOM CycloneDX, soporte y retención de 10 años.">
-  <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Anexo VII del CRA: Guía y Plantilla de Documentación Técnica de Software (UE 2024/2847)", "description": "Contenido obligatorio del Expediente Técnico del Anexo VII del Cyber Resilience Act: arquitectura, evaluación de riesgos, SBOM CycloneDX, soporte y retención de 10 años.", "dateModified": "2026-12-23", "inLanguage": "es", "author": {"@type": "Organization", "name": "CRAComply"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/anexo-vii-documentacion-tecnica-cra-guia.html"}, "url": "https://cracomply.pages.dev/guides/anexo-vii-documentacion-tecnica-cra-guia.html"}</script>
+  <meta property="og:url" content="https://cracomply.pages.dev/guides/anexo-vii-documentacion-tecnica-cra-guia">
+  <meta property="og:title" content="Anexo VII del CRA: cómo preparar la documentación técnica del software">
+  <meta property="og:description" content="Las ocho partes del expediente, qué poner en cada una si haces software y los fallos que conviene buscar antes de firmar.">
+  <meta property="og:image" content="https://cracomply.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("cracomply_v5_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="/pages.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="../index.html?lang=es">CRAComply<span>EU 2024/2847</span></a>
-      <nav class="nav">
-        <a href="../index.html?lang=es#scanner">Escáner SBOM Gratis</a>
-        <a href="../index.html?lang=es#classifier">Clasificador CRA</a>
-        <a href="../index.html?lang=es#kev-tracker">Monitor KEV Art. 14</a>
-        <a class="btn btn-sm btn-primary" href="../index.html?lang=es#pro-kit">Kit Pro — 39 €</a>
+  <a class="skip" href="#content">Ir al contenido</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/?lang=es"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.5 8.6v6.1c0 5.6-3.9 9.6-9.5 11.5-5.6-1.9-9.5-5.9-9.5-11.5V6.3L14 2.6l5.1 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M9.6 13.6l3.5 3.5L24 5.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CRA</b>Comply</span></a>
+      <nav>
+        <a href="/?lang=es#scanner">Escáner</a>
+        <a href="/guides/#es">Guías</a>
+        <a href="/?lang=es#pro-kit">Precios</a>
       </nav>
     </div>
   </header>
-  <main class="container guide-article">
-    <p class="eyebrow">Ecosistema: Todos los ecosistemas · Manifiesto: <code>CycloneDX 1.6 / Manifiestos</code> · Catálogo: 2026-12-23</p>
-    <h1>Anexo VII del CRA: Guía y Plantilla de Documentación Técnica de Software (UE 2024/2847)</h1>
-    <p class="lead">Contenido obligatorio del Expediente Técnico del Anexo VII del Cyber Resilience Act: arquitectura, evaluación de riesgos, SBOM CycloneDX, soporte y retención de 10 años.</p>
-    <div class="card">
-      <h2>Pasos Prácticos de Preparación CRA</h2>
-      <ol class="guide-steps"><li>Describe la finalidad prevista del producto, las versiones de software que afectan a la conformidad y el diseño técnico (Anexo VII punto 1).</li>
-<li>Incluye la evaluación de riesgos de ciberseguridad vinculada a los requisitos esenciales del Anexo I (Anexo VII punto 3).</li>
-<li>Documenta el periodo de soporte de seguridad declarado (mínimo 5 años según Art. 13(8), salvo vida útil esperada inferior) y conserva la documentación 10 años.</li>
-<li>Adjunta el inventario SBOM legible por máquina (CycloneDX 1.6) generado en local y el registro de decisiones de cumplimiento.</li></ol>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="../index.html?lang=es#scanner">Abrir Escáner SBOM Gratuito (Local)</a>
-        <a class="btn btn-outline" href="../index.html?lang=es#pro-kit">Comparar Gratis vs. Kit Pro (39 €)</a>
-        <a class="btn btn-outline" href="https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ" target="_blank" rel="noopener noreferrer">Adquirir Kit Pro vía Polar.sh (39 €)</a>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Últimos CVE Explotados Activamente (Vigilancia Art. 14 ENISA 24h)</h2>
-      <p class="muted">Actualizado desde CISA KEV (1867 vulnerabilidades en seguimiento, catálogo 2026.12.23).</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>ID CVE</th><th>Fabricante y Producto</th><th>Fecha de alta</th></tr></thead>
-          <tbody><tr><td><code>CVE-2026-156442</code></td><td>Quantum — CatDV</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-156441</code></td><td>Quantum — CatDV</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-144980</code></td><td>Six Apart — Movable Type</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-125615</code></td><td>Six Apart — Movable Type</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-145459</code></td><td>Apple — iOS and iPadOS</td><td>2026-12-22</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Guías CRA Relacionadas</h2>
-      <ul class="guide-steps"><li><a href="article-14-enisa-24h-reporting.html">EU CRA Article 14: 24-Hour ENISA Vulnerability Reporting Playbook (Active Since Sept 2026)</a></li>
-<li><a href="guia-cra-espana-pymes-software.html">Guía EU Cyber Resilience Act (CRA) para Pymes de Software en España (2026–2027)</a></li>
-<li><a href="openvex-eu-cra-vulnerability-evidence.html">OpenVEX &amp; EU Cyber Resilience Act: Proving Non-Exploitable CVEs in Your Technical File</a></li>
-<li><a href="eu-cra-deadlines-penalties-2026-2027.html">EU Cyber Resilience Act (CRA) Deadlines &amp; Penalties: 2026–2027 Compliance Calendar</a></li></ul>
-    </div>
+  <main id="content" class="wrap doc">
+    <aside><nav class="toc" aria-label="En esta página"><p>En esta página</p><ol><li><a href="#partes">Las ocho partes</a></li><li><a href="#riesgos">Empieza por la evaluación de riesgos</a></li><li><a href="#arquitectura">Describe la arquitectura real</a></li><li><a href="#sbom">SBOM y vulnerabilidades</a></li><li><a href="#soporte">Período de soporte</a></li><li><a href="#fallos">Fallos habituales</a></li><li><a href="#pequenas">Si tu empresa es pequeña</a></li><li><a href="#fuentes">Fuentes</a></li></ol></nav></aside>
+    <article>
+      <h1>Anexo VII del CRA: cómo preparar la documentación técnica del software</h1>
+      <p class="lead">Las ocho partes del expediente, qué poner en cada una si haces software y los fallos que conviene buscar antes de firmar.</p>
+      <p class="meta">Revisada el <time datetime="2026-12-24">24 de diciembre de 2026</time> <a href="/guides/cra-annex-vii-technical-documentation-checklist" hreflang="en" lang="en">English</a> <a href="/guides/anhang-vii-technische-dokumentation-cra" hreflang="de" lang="de">Deutsch</a> <a href="/guides/annexe-vii-documentation-technique-cra" hreflang="fr" lang="fr">Français</a> <a href="/guides/allegato-vii-documentazione-tecnica-cra" hreflang="it" lang="it">Italiano</a> <a href="/guides/bijlage-vii-technische-documentatie-cra" hreflang="nl" lang="nl">Nederlands</a></p>
+<p>La documentación técnica es el expediente que demuestra que tu producto cumple los requisitos del anexo I del Reglamento de Ciberresiliencia. No se publica ni se envía a nadie por defecto. Se guarda y se entrega si lo pide una autoridad de vigilancia del mercado.</p>
+<p>Tiene que existir antes de introducir el producto en el mercado. La obligación se aplica desde el 11 de diciembre de 2027. Hay que conservarla al menos diez años, o durante el período de soporte si este es más largo (artículo 13, apartado 13).</p>
+<p>Puedes partir de nuestro <a href="/downloads/annex-vii-outline.md">esquema gratuito del anexo VII</a>, un archivo de texto en inglés con las ocho partes y las preguntas de cada una.</p>
+<h2 id="partes">Las ocho partes</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>Parte</th><th>Qué pide</th><th>Qué suele aportar un equipo de software</th></tr></thead><tbody><tr><td>1</td><td>Descripción general</td><td>Finalidad, versiones que afectan al cumplimiento e información para el usuario del anexo II</td></tr><tr><td>2</td><td>Diseño, desarrollo y gestión de vulnerabilidades</td><td>Arquitectura, SBOM, política de divulgación y distribución segura de actualizaciones</td></tr><tr><td>3</td><td>Evaluación de riesgos de ciberseguridad</td><td>Amenazas y cómo se aplica cada requisito del anexo I</td></tr><tr><td>4</td><td>Período de soporte</td><td>Los datos con los que decidiste su duración</td></tr><tr><td>5</td><td>Normas aplicadas</td><td>Normas armonizadas, especificaciones comunes o tus propias soluciones</td></tr><tr><td>6</td><td>Informes de pruebas</td><td>Resultados que demuestran la conformidad</td></tr><tr><td>7</td><td>Declaración UE de conformidad</td><td>Una copia de la declaración</td></tr><tr><td>8</td><td>SBOM previa solicitud</td><td>El SBOM, si una autoridad lo pide de forma motivada</td></tr></tbody></table></div>
+<h2 id="riesgos">Empieza por la evaluación de riesgos</h2>
+<p>La parte 3 determina el contenido de las demás. Una evaluación útil dice qué protege el producto, quién podría atacarlo, por dónde y qué has hecho para evitarlo.</p>
+<p>Repasa uno a uno los trece puntos del anexo I, parte I, apartado 2: configuración segura por defecto, control de acceso, cifrado, minimización de datos, registro de actividad, borrado seguro y los demás. Si alguno no se aplica, escribe por qué. Una casilla vacía parece algo que nadie ha revisado.</p>
+<h2 id="arquitectura">Describe la arquitectura real</h2>
+<p>En un producto pequeño suele bastar con un diagrama y dos páginas. Incluye también lo que se ejecuta en tus servidores si el producto pierde alguna función sin ello, porque ese tratamiento de datos a distancia forma parte del producto (artículo 3, punto 2).</p>
+<h2 id="sbom">SBOM y vulnerabilidades</h2>
+<p>El Reglamento pide una nomenclatura de materiales del software (SBOM) en un formato de uso común y legible por máquina. Debe cubrir al menos las dependencias de primer nivel. Genérala al compilar, guarda una por versión y anota dónde está. Consulta <a href="/guides/generar-sbom-por-lenguaje-cra">los comandos para cada lenguaje</a>.</p>
+<p>Añade la política de divulgación coordinada, una prueba de que el contacto de seguridad funciona y una explicación de cómo reciben y comprueban los usuarios las actualizaciones.</p>
+<h2 id="soporte">Período de soporte</h2>
+<p>Debe reflejar el tiempo durante el que se espera usar el producto. El mínimo es de cinco años, salvo que ese uso previsto sea más corto. Escribe qué tuviste en cuenta: lo que esperan los usuarios, productos parecidos o la vida útil de los componentes.</p>
+<h2 id="fallos">Fallos habituales</h2>
+<ul><li>El expediente describe la versión 1.0 y ya vendes la 3.2.</li><li>El SBOM se exportó una vez a mano y no corresponde a ninguna versión.</li><li>Los informes de pruebas dicen «correcto» sin fecha, versión ni alcance.</li><li>La evaluación de riesgos habla de la red de la empresa y no del producto.</li><li>Nadie sabe quién aprobó el documento.</li></ul>
+<h2 id="pequenas">Si tu empresa es pequeña</h2>
+<p>Las microempresas y pequeñas empresas podrán presentar la documentación en un formato simplificado que debe definir la Comisión (artículo 33, apartado 5). Se simplifica el formato, no los requisitos que tiene que cumplir el producto.</p>
+<p>Cuando el expediente esté completo, puedes redactar la <a href="/guides/anexo-v-declaracion-conformidad-ue-cra">declaración UE de conformidad</a>.</p>
+<h2 id="fuentes">Fuentes</h2>
+<ul><li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">Reglamento (UE) 2024/2847, artículos 13, 31 y 33, y anexos I, II y VII</a></li></ul>
+    </article>
+    <section class="next">
+      <h2>Comprueba tu producto</h2>
+      <p>El escáner lee tu lockfile o tu SBOM en el navegador y muestra las vulnerabilidades conocidas y explotadas. Es gratis y no pide cuenta.</p>
+      <p class="actions"><a class="btn main" href="/?lang=es#scanner">Abrir el escáner</a><a class="btn" href="/?lang=es#pro-kit">Ver qué añade el Kit Pro</a></p>
+      <h2>Guías relacionadas</h2>
+      <ul><li><a href="/guides/guia-cra-espana-pymes-software">Reglamento de Ciberresiliencia (CRA): guía para pymes de software en España</a></li><li><a href="/guides/anexo-v-declaracion-conformidad-ue-cra">Anexo V del CRA: cómo redactar la declaración UE de conformidad</a></li><li><a href="/guides/articulo-14-notificar-enisa-24-horas-cra">Artículo 14 del CRA: cómo notificar en 24 horas, 72 horas y 14 días</a></li><li><a href="/guides/generar-sbom-por-lenguaje-cra">Cómo generar un SBOM para el CRA según tu lenguaje</a></li><li><a href="/guides/#es">Todas las guías</a></li></ul>
+    </section>
   </main>
-  <footer class="footer">
-    <div class="container">
-      <p>CRAComply · EU 2024/2847 · <a href="../index.html?lang=es#scanner">Volver al Escáner</a> · <a href="../feed.xml">Feed RSS</a> · <a href="../sitemap.xml">Sitemap</a></p>
-      <p class="muted small">Herramienta técnica auxiliar — no constituye asesoramiento legal ni certifica conformidad ni envía notificaciones Art. 14 automáticamente.</p>
+  <footer class="foot">
+    <div class="wrap">
+      <p>Orientación práctica, no asesoramiento jurídico. Prevalece el texto del Reglamento.</p>
+      <nav>
+        <a href="/legal-es">Aviso legal</a>
+        <a href="/privacy-es">Privacidad</a>
+        <a href="https://github.com/cracomply-eu/cracomply" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
     </div>
   </footer>
 </body>

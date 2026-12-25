@@ -1,0 +1,5 @@
+Contact: https://github.com/cracomply-eu/cracomply/security/advisories/new
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: en, es
+Canonical: https://cracomply.pages.dev/.well-known/security.txt
+Policy: https://github.com/cracomply-eu/cracomply/blob/main/SECURITY.md

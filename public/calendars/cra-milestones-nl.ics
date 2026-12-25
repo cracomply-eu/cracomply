@@ -1,0 +1,64 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CRAComply//cra-deadlines-ics 1.1.0//NL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Verordening cyberweerbaarheid: data
+BEGIN:VEVENT
+UID:cra-2024-12-10-entry-into-force@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20241210
+DTEND;VALUE=DATE:20241211
+SUMMARY:CRA in werking
+DESCRIPTION:Verordening (EU) 2024/2847 is in werking getreden\, 20 dagen na
+  de bekendmaking. Art. 71(1).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cra-2026-06-11-conformity-assessment-bodies@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260611
+DTEND;VALUE=DATE:20260612
+SUMMARY:CRA: regels voor beoordelingsinstanties gelden
+DESCRIPTION:Vanaf vandaag geldt hoofdstuk IV (artikelen 35 tot en met 51)\,
+  over het aanmelden van conformiteitsbeoordelingsinstanties. Art. 71(2).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cra-2026-09-11-article-14-reporting@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260912
+SUMMARY:CRA: fabrikanten moeten kwetsbaarheden en incidenten melden
+DESCRIPTION:Vanaf vandaag geldt artikel 14: fabrikanten melden actief uitge
+ buite kwetsbaarheden en ernstige incidenten via het centrale meldingsplatf
+ orm. Eerste waarschuwing binnen 24 uur. Art. 71(2).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cra-2027-12-11-full-application@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+SUMMARY:CRA geldt volledig
+DESCRIPTION:Vanaf vandaag gelten alle andere verplichtingen voor producten 
+ die in de handel worden gebracht: essentiële eisen (bijlage I)\, technisc
+ he documentatie (bijlage VII)\, EU-conformiteitsverklaring (bijlage V) en 
+ CE-markering. Art. 71(2).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CRA geldt volledig
+TRIGGER:-P180D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CRA geldt volledig
+TRIGGER:-P30D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,66 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CRAComply//cra-deadlines-ics 1.1.0//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Reglamento de Ciberresiliencia: fechas
+BEGIN:VEVENT
+UID:cra-2024-12-10-entry-into-force@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20241210
+DTEND;VALUE=DATE:20241211
+SUMMARY:CRA en vigor
+DESCRIPTION:Entró en vigor el Reglamento (UE) 2024/2847\, 20 días despué
+ s de su publicación. Art. 71(1).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cra-2026-06-11-conformity-assessment-bodies@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260611
+DTEND;VALUE=DATE:20260612
+SUMMARY:CRA: se aplican las normas de los organismos de evaluación
+DESCRIPTION:Desde hoy se aplica el capítulo IV (artículos 35 a 51)\, sobr
+ e la notificación de los organismos de evaluación de la conformidad. Art
+ . 71(2).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cra-2026-09-11-article-14-reporting@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260912
+SUMMARY:CRA: los fabricantes deben notificar vulnerabilidades e incidentes
+DESCRIPTION:Desde hoy se aplica el artículo 14: los fabricantes notifican 
+ las vulnerabilidades explotadas activamente y los incidentes graves en la 
+ plataforma única de notificación. Primera alerta en 24 horas. Art. 71(2)
+ .
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cra-2027-12-11-full-application@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+SUMMARY:El CRA se aplica por completo
+DESCRIPTION:Desde hoy se aplican las demás obligaciones a los productos qu
+ e se introduzcan en el mercado: requisitos esenciales (anexo I)\, document
+ ación técnica (anexo VII)\, declaración UE de conformidad (anexo V) y m
+ arcado CE. Art. 71(2).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:El CRA se aplica por completo
+TRIGGER:-P180D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:El CRA se aplica por completo
+TRIGGER:-P30D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

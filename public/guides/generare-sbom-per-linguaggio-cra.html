@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Come generare una SBOM per il CRA nel tuo linguaggio | CRAComply</title>
+  <meta name="description" content="Comandi per JavaScript, Python, Java, .NET, Go, Rust, PHP, Ruby e container, che cosa chiede il regolamento e come scegliere il formato.">
+  <link rel="canonical" href="https://cracomply.pages.dev/guides/generare-sbom-per-linguaggio-cra">
+  <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/guides/sbom-generation-by-ecosystem">
+  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/generar-sbom-por-lenguaje-cra">
+  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/sbom-erstellen-nach-programmiersprache-cra">
+  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/generer-sbom-par-langage-cra">
+  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/generare-sbom-per-linguaggio-cra">
+  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/sbom-maken-per-programmeertaal-cra">
+  <link rel="alternate" hreflang="x-default" href="https://cracomply.pages.dev/guides/sbom-generation-by-ecosystem">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Come generare una SBOM per il CRA nel tuo linguaggio", "description": "Comandi per JavaScript, Python, Java, .NET, Go, Rust, PHP, Ruby e container, che cosa chiede il regolamento e come scegliere il formato.", "dateModified": "2026-12-24", "inLanguage": "it", "image": "https://cracomply.pages.dev/og.png", "url": "https://cracomply.pages.dev/guides/generare-sbom-per-linguaggio-cra", "author": {"@type": "Organization", "name": "CRAComply", "url": "https://cracomply.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/generare-sbom-per-linguaggio-cra"}}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CRAComply">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:url" content="https://cracomply.pages.dev/guides/generare-sbom-per-linguaggio-cra">
+  <meta property="og:title" content="Come generare una SBOM per il CRA nel tuo linguaggio">
+  <meta property="og:description" content="Comandi per JavaScript, Python, Java, .NET, Go, Rust, PHP, Ruby e container, che cosa chiede il regolamento e come scegliere il formato.">
+  <meta property="og:image" content="https://cracomply.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("cracomply_v5_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="/pages.css">
+</head>
+<body>
+  <a class="skip" href="#content">Vai al contenuto</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/?lang=it"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.5 8.6v6.1c0 5.6-3.9 9.6-9.5 11.5-5.6-1.9-9.5-5.9-9.5-11.5V6.3L14 2.6l5.1 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M9.6 13.6l3.5 3.5L24 5.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CRA</b>Comply</span></a>
+      <nav>
+        <a href="/?lang=it#scanner">Scanner</a>
+        <a href="/guides/#it">Guide</a>
+        <a href="/?lang=it#pro-kit">Prezzi</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap doc">
+    <aside><nav class="toc" aria-label="In questa pagina"><p>In questa pagina</p><ol><li><a href="#format">CycloneDX o SPDX</a></li><li><a href="#before">Prima di iniziare</a></li><li><a href="#npm">JavaScript e TypeScript</a></li><li><a href="#python">Python</a></li><li><a href="#java">Java e Kotlin</a></li><li><a href="#dotnet">.NET</a></li><li><a href="#go-rust">Go e Rust</a></li><li><a href="#php">PHP</a></li><li><a href="#ruby">Ruby</a></li><li><a href="#containers">Container e prodotti misti</a></li><li><a href="#supplier">Cosa chiedere a un fornitore nel contratto</a></li><li><a href="#check">Controlla il risultato</a></li><li><a href="#sources">Fonti</a></li></ol></nav></aside>
+    <article>
+      <h1>Come generare una SBOM per il CRA nel tuo linguaggio</h1>
+      <p class="lead">Comandi per JavaScript, Python, Java, .NET, Go, Rust, PHP, Ruby e container, che cosa chiede il regolamento e come scegliere il formato.</p>
+      <p class="meta">Aggiornata il <time datetime="2026-12-24">24 dicembre 2026</time> <a href="/guides/sbom-generation-by-ecosystem" hreflang="en" lang="en">English</a> <a href="/guides/generar-sbom-por-lenguaje-cra" hreflang="es" lang="es">Español</a> <a href="/guides/sbom-erstellen-nach-programmiersprache-cra" hreflang="de" lang="de">Deutsch</a> <a href="/guides/generer-sbom-par-langage-cra" hreflang="fr" lang="fr">Français</a> <a href="/guides/sbom-maken-per-programmeertaal-cra" hreflang="nl" lang="nl">Nederlands</a></p>
+<p>L'allegato I, parte II, del regolamento sulla ciberresilienza chiede ai fabbricanti una distinta base del software (SBOM) in un formato di uso comune e leggibile da una macchina. Deve comprendere almeno le dipendenze di primo livello del prodotto.</p>
+<p>Non devi pubblicarla. Fa parte della documentazione tecnica e le autorità possono richiederla. In pratica sei tu a usarla di più: ti dice se un componente sotto attacco si trova dentro qualcosa che consegni.</p>
+<h2 id="format">CycloneDX o SPDX</h2>
+<p>Il regolamento non indica un formato. Entrambi sono molto diffusi ed entrambi vanno bene.</p>
+<div class="table" tabindex="0"><table><thead><tr><th></th><th>CycloneDX</th><th>SPDX</th></tr></thead><tbody><tr><td>Origine</td><td>OWASP, uso nella sicurezza</td><td>Linux Foundation, uso per le licenze</td></tr><tr><td>Norma</td><td>ECMA-424</td><td>ISO/IEC 5962:2021 (versione 2.2.1)</td></tr><tr><td>Adatto se</td><td>Segui le vulnerabilità e usi VEX</td><td>I clienti chiedono dati sulle licenze o lo usano già</td></tr></tbody></table></div>
+<p>Scegline uno e usalo per tutti i prodotti. I comandi di questa guida generano CycloneDX, perché quel progetto mantiene la maggior parte di questi strumenti.</p>
+<h2 id="before">Prima di iniziare</h2>
+<ul><li>Genera la SBOM dal <strong>file di lock o dalla build</strong>, non dagli intervalli di versioni del manifesto. Un intervallo come <code>^4.17.0</code> non dice che cosa hai consegnato.</li><li>Escludi le dipendenze di sviluppo se non sono nel prodotto.</li><li>Creala nell'integrazione continua, una per ogni versione, e conservala insieme a essa.</li></ul>
+<h2 id="npm">JavaScript e TypeScript</h2>
+<p>Vale per Node.js, React, Next.js e progetti simili. npm include già il comando:</p>
+<pre><code>npm sbom --sbom-format cyclonedx --omit dev &gt; bom.json</code></pre>
+<p>Con Yarn e pnpm, cdxgen legge i loro file di lock:</p>
+<pre><code>npx @cyclonedx/cdxgen -t js -o bom.json</code></pre>
+<p>Se impacchetti codice per il browser, ricorda che una libreria copiata a mano nel repository non comparirà. Aggiungila tu.</p>
+<h2 id="python">Python</h2>
+<p>Per Django, FastAPI, Flask o qualsiasi altro pacchetto, usa lo strumento di CycloneDX sull'ambiente che consegni:</p>
+<pre><code>pip install cyclonedx-bom
+cyclonedx-py environment .venv -o bom.json</code></pre>
+<p>Può leggere anche <code>requirements.txt</code> con <code>cyclonedx-py requirements</code>, ma in quel caso ogni riga deve avere una versione esatta. Le librerie di sistema dentro i wheel non sono elencate.</p>
+<h2 id="java">Java e Kotlin</h2>
+<p>Con Maven, anche per Spring Boot:</p>
+<pre><code>mvn org.cyclonedx:cyclonedx-maven-plugin:makeAggregateBom</code></pre>
+<p>Il risultato è in <code>target/bom.json</code>. Per Gradle, aggiungi il plugin <code>org.cyclonedx.bom</code> ed esegui <code>gradle cyclonedxBom</code>. È meglio che leggere <code>pom.xml</code>, dove molte versioni arrivano da un parent o da un BOM e non si vedono.</p>
+<h2 id="dotnet">.NET</h2>
+<pre><code>dotnet tool install --global CycloneDX
+dotnet-CycloneDX MyApp.sln -o sbom -F Json</code></pre>
+<p>Attiva <code>packages.lock.json</code> perché i ripristini siano ripetibili.</p>
+<h2 id="go-rust">Go e Rust</h2>
+<pre><code>cyclonedx-gomod app -json -output bom.json ./cmd/myapp
+cargo cyclonedx --format json</code></pre>
+<p>In Go, <code>app</code> elenca ciò che viene compilato nel binario, ed è più preciso dell'intero <code>go.sum</code>.</p>
+<h2 id="php">PHP</h2>
+<p>Per Laravel, Symfony e altri progetti con Composer:</p>
+<pre><code>composer require --dev cyclonedx/cyclonedx-php-composer
+composer CycloneDX:make-sbom --omit=dev --output-format=JSON --output-file=bom.json</code></pre>
+<h2 id="ruby">Ruby</h2>
+<pre><code>gem install cyclonedx-ruby
+cyclonedx-ruby -p . -f json -o bom.json</code></pre>
+<p>Legge <code>Gemfile.lock</code>, quindi includi quel file nel repository delle tue applicazioni.</p>
+<h2 id="containers">Container e prodotti misti</h2>
+<p>Se consegni un'immagine, ne fanno parte anche i pacchetti del sistema operativo:</p>
+<pre><code>syft my-image:1.4.0 -o cyclonedx-json=bom.json</code></pre>
+<h2 id="supplier">Cosa chiedere a un fornitore nel contratto</h2>
+<p>Se integri un componente di un'altra azienda, devi verificare che non indebolisca il tuo prodotto (articolo 13, paragrafo 5). È più facile se il fornitore ha già accettato per iscritto che cosa ti invierà. Copia questi punti nelle tue condizioni di acquisto e compila le parentesi. I termini li concordate voi; il CRA non li fissa per il tuo contratto.</p>
+<ol><li>Il fornitore consegna una SBOM con ogni versione, in CycloneDX o SPDX e leggibile da un programma. Copre almeno le dipendenze dirette, con nome, versione esatta, <code>purl</code>, licenza e hash.</li><li>Il fornitore indica un contatto per le vulnerabilità: [e-mail o indirizzo web].</li><li>Il fornitore ci avvisa entro [numero] ore da quando sa che una vulnerabilità del componente è attivamente sfruttata o che un incidente grave lo riguarda.</li><li>Quando viene pubblicata una vulnerabilità nota in un componente della SBOM, il fornitore indica entro [numero] giorni lavorativi se il prodotto è interessato e perché, preferibilmente con un file VEX.</li><li>Il fornitore mette a disposizione aggiornamenti di sicurezza fino al [data], senza costi aggiuntivi, e spiega che cosa corregge ciascuno.</li><li>Il fornitore avvisa con [numero] mesi di anticipo prima di terminare il supporto, cambiare chi si occupa della manutenzione o ritirare una versione.</li><li>Il fornitore conserva la SBOM di ogni versione consegnata per [numero] anni e la invia su richiesta a noi o alle autorità.</li></ol>
+<p>Per il punto 3 concorda un termine breve: quando sai che una vulnerabilità del tuo prodotto è sfruttata, hai 24 ore per <a href="/guides/articolo-14-notifica-enisa-24-ore-cra">il tuo preallarme</a>. Per il punto 7, tieni conto che la tua documentazione tecnica si conserva per almeno dieci anni (articolo 13, paragrafo 13).</p>
+<p>Un progetto open source senza contratto non ti deve nulla di tutto questo. In quel caso verifica tu il componente e annota che cosa hai controllato. Questo testo è un punto di partenza, non una consulenza legale: fallo rivedere a chi segue i tuoi contratti.</p>
+<h2 id="check">Controlla il risultato</h2>
+<ol><li>Il nome e la versione del prodotto sono compilati.</li><li>Ogni componente ha una versione e un indirizzo di pacchetto (<code>purl</code>). Senza, la ricerca delle vulnerabilità non è affidabile.</li><li>Il numero di componenti è plausibile per il progetto.</li><li>La data e la versione corrispondono a ciò che consegni.</li></ol>
+<p>Poi aprila nello <a href="/#scanner">scanner</a>. Controlla anche il file stesso: quali dati mancano e quali componenti restano fuori dall'albero delle dipendenze. Ogni vulnerabilità nota richiederà una decisione: aggiornare, mitigare o <a href="/guides/openvex-giustificare-vulnerabilita-cra">spiegare perché il prodotto non è interessato</a>.</p>
+<h2 id="sources">Fonti</h2>
+<ul><li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">Regolamento (UE) 2024/2847, articolo 13 e allegati I e VII</a></li><li><a href="https://cyclonedx.org/tool-center/" target="_blank" rel="noopener">Strumenti di CycloneDX (in inglese)</a></li><li><a href="https://spdx.dev/use/specifications/" target="_blank" rel="noopener">Specifiche di SPDX (in inglese)</a></li></ul>
+    </article>
+    <section class="next">
+      <h2>Controlla il tuo prodotto</h2>
+      <p>Lo scanner legge il lockfile o la SBOM nel browser e mostra le vulnerabilità note e sfruttate. È gratuito e non richiede un account.</p>
+      <p class="actions"><a class="btn main" href="/?lang=it#scanner">Apri lo scanner</a><a class="btn" href="/?lang=it#pro-kit">Scopri cosa aggiunge il Kit Pro</a></p>
+      <h2>Guide correlate</h2>
+      <ul><li><a href="/guides/guida-cra-pmi-software-italia">Cyber Resilience Act: guida per le PMI del software in Italia</a></li><li><a href="/guides/allegato-vii-documentazione-tecnica-cra">Allegato VII del CRA: preparare la documentazione tecnica del software</a></li><li><a href="/guides/allegato-v-dichiarazione-conformita-ue-cra">Allegato V del CRA: come redigere la dichiarazione di conformità UE</a></li><li><a href="/guides/articolo-14-notifica-enisa-24-ore-cra">Articolo 14 del CRA: come notificare entro 24 ore, 72 ore e 14 giorni</a></li><li><a href="/guides/#it">Tutte le guide</a></li></ul>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <p>Indicazioni pratiche, non consulenza legale. Fa fede il testo del regolamento.</p>
+      <nav>
+        <a href="/legal-it">Note legali</a>
+        <a href="/privacy-it">Privacy</a>
+        <a href="https://github.com/cracomply-eu/cracomply" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

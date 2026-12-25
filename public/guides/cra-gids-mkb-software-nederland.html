@@ -1,82 +1,88 @@
 <!DOCTYPE html>
-<html lang="nl">
+<html lang="nl" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EU Cyber Resilience Act (CRA) Gids voor MKB Softwarebedrijven (2026–2027) | CRAComply</title>
-  <meta name="description" content="Praktische CRA-compliance voor software-MKB: CycloneDX 1.6 SBOM, 24-uurs ENISA-meldplicht en Bijlage VII Technische Documentatie.">
-  <link rel="canonical" href="https://cracomply.pages.dev/guides/cra-gids-mkb-software-nederland.html">
-  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/guia-cra-espana-pymes-software.html">
-  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/cra-leitfaden-kmu-deutschland.html">
-  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/guide-cra-pme-logiciel-france.html">
-  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/guida-cra-pmi-software-italia.html">
-  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/cra-gids-mkb-software-nederland.html">
+  <title>Cyber Resilience Act: gids voor kleine softwarebedrijven in Nederland | CRAComply</title>
+  <meta name="description" content="Welke producten eronder vallen, wat al geldt, wat er in december 2027 bijkomt en waar een klein team begint.">
+  <link rel="canonical" href="https://cracomply.pages.dev/guides/cra-gids-mkb-software-nederland">
+  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/guia-cra-espana-pymes-software">
+  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/cra-leitfaden-kmu-deutschland">
+  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/guide-cra-pme-logiciel-france">
+  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/guida-cra-pmi-software-italia">
+  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/cra-gids-mkb-software-nederland">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Cyber Resilience Act: gids voor kleine softwarebedrijven in Nederland", "description": "Welke producten eronder vallen, wat al geldt, wat er in december 2027 bijkomt en waar een klein team begint.", "dateModified": "2026-12-24", "inLanguage": "nl", "image": "https://cracomply.pages.dev/og.png", "url": "https://cracomply.pages.dev/guides/cra-gids-mkb-software-nederland", "author": {"@type": "Organization", "name": "CRAComply", "url": "https://cracomply.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/cra-gids-mkb-software-nederland"}}</script>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CRAComply">
   <meta property="og:locale" content="nl_NL">
-  <meta property="og:url" content="https://cracomply.pages.dev/guides/cra-gids-mkb-software-nederland.html">
-  <meta property="og:title" content="EU Cyber Resilience Act (CRA) Gids voor MKB Softwarebedrijven (2026–2027)">
-  <meta property="og:description" content="Praktische CRA-compliance voor software-MKB: CycloneDX 1.6 SBOM, 24-uurs ENISA-meldplicht en Bijlage VII Technische Documentatie.">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="EU Cyber Resilience Act (CRA) Gids voor MKB Softwarebedrijven (2026–2027)">
-  <meta name="twitter:description" content="Praktische CRA-compliance voor software-MKB: CycloneDX 1.6 SBOM, 24-uurs ENISA-meldplicht en Bijlage VII Technische Documentatie.">
-  <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "EU Cyber Resilience Act (CRA) Gids voor MKB Softwarebedrijven (2026–2027)", "description": "Praktische CRA-compliance voor software-MKB: CycloneDX 1.6 SBOM, 24-uurs ENISA-meldplicht en Bijlage VII Technische Documentatie.", "dateModified": "2026-12-23", "inLanguage": "nl", "author": {"@type": "Organization", "name": "CRAComply"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/cra-gids-mkb-software-nederland.html"}, "url": "https://cracomply.pages.dev/guides/cra-gids-mkb-software-nederland.html"}</script>
+  <meta property="og:url" content="https://cracomply.pages.dev/guides/cra-gids-mkb-software-nederland">
+  <meta property="og:title" content="Cyber Resilience Act: gids voor kleine softwarebedrijven in Nederland">
+  <meta property="og:description" content="Welke producten eronder vallen, wat al geldt, wat er in december 2027 bijkomt en waar een klein team begint.">
+  <meta property="og:image" content="https://cracomply.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("cracomply_v5_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="/pages.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="../index.html?lang=nl">CRAComply<span>EU 2024/2847</span></a>
-      <nav class="nav">
-        <a href="../index.html?lang=nl#scanner">Gratis SBOM-scanner</a>
-        <a href="../index.html?lang=nl#classifier">CRA-classificator</a>
-        <a href="../index.html?lang=nl#kev-tracker">Art. 14 KEV-tracker</a>
-        <a class="btn btn-sm btn-primary" href="../index.html?lang=nl#pro-kit">Pro Kit — €39</a>
+  <a class="skip" href="#content">Naar de inhoud</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/?lang=nl"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.5 8.6v6.1c0 5.6-3.9 9.6-9.5 11.5-5.6-1.9-9.5-5.9-9.5-11.5V6.3L14 2.6l5.1 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M9.6 13.6l3.5 3.5L24 5.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CRA</b>Comply</span></a>
+      <nav>
+        <a href="/?lang=nl#scanner">Scanner</a>
+        <a href="/guides/#nl">Gidsen</a>
+        <a href="/?lang=nl#pro-kit">Prijzen</a>
       </nav>
     </div>
   </header>
-  <main class="container guide-article">
-    <p class="eyebrow">Ecosysteem: Alle ecosystemen · Lockfile: <code>package-lock.json / requirements.txt / go.mod</code> · Catalogus: 2026-12-23</p>
-    <h1>EU Cyber Resilience Act (CRA) Gids voor MKB Softwarebedrijven (2026–2027)</h1>
-    <p class="lead">Praktische CRA-compliance voor software-MKB: CycloneDX 1.6 SBOM, 24-uurs ENISA-meldplicht en Bijlage VII Technische Documentatie.</p>
-    <div class="card">
-      <h2>Praktische CRA-voorbereidingsstappen</h2>
-      <ol class="guide-steps"><li>Geen vrijstelling voor micro-ondernemingen onder Verordening (EU) 2024/2847.</li>
-<li>Sinds 11 september 2026 geldt de 24-uurs meldplicht aan ENISA voor actief uitgebuite kwetsbaarheden (Artikel 14).</li>
-<li>Voor 11 december 2027 zijn een machineleesbare SBOM, risicobeoordeling en EU-conformiteitsverklaring verplicht.</li>
-<li>Scan uw lockfiles gratis en volledig privé in de browser met CRAComply.</li></ol>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="../index.html?lang=nl#scanner">Start Gratis Browser-SBOM-scan</a>
-        <a class="btn btn-outline" href="../index.html?lang=nl#pro-kit">Vergelijk Gratis vs. Pro Kit (€39)</a>
-        <a class="btn btn-outline" href="https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ" target="_blank" rel="noopener noreferrer">Pro Kit via Polar.sh (€39)</a>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Recent Actief Uitgebuite CVE&#x27;s (CRA Art. 14 24u ENISA-watchlist)</h2>
-      <p class="muted">Bijgewerkt vanuit CISA KEV (1867 gevolgde kwetsbaarheden, catalogus 2026.12.23).</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>CVE-ID</th><th>Leverancier &amp; Product</th><th>Datum toegevoegd</th></tr></thead>
-          <tbody><tr><td><code>CVE-2026-156442</code></td><td>Quantum — CatDV</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-156441</code></td><td>Quantum — CatDV</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-144980</code></td><td>Six Apart — Movable Type</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-125615</code></td><td>Six Apart — Movable Type</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-145459</code></td><td>Apple — iOS and iPadOS</td><td>2026-12-22</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Gerelateerde EU CRA-gidsen</h2>
-      <ul class="guide-steps"><li><a href="article-14-enisa-24h-reporting.html">EU CRA Article 14: 24-Hour ENISA Vulnerability Reporting Playbook (Active Since Sept 2026)</a></li>
-<li><a href="openvex-eu-cra-vulnerability-evidence.html">OpenVEX &amp; EU Cyber Resilience Act: Proving Non-Exploitable CVEs in Your Technical File</a></li>
-<li><a href="eu-cra-deadlines-penalties-2026-2027.html">EU Cyber Resilience Act (CRA) Deadlines &amp; Penalties: 2026–2027 Compliance Calendar</a></li>
-<li><a href="bijlage-vii-technische-documentatie-cra.html">EU CRA Bijlage VII: Gids voor Technische Documentatie van Software (2026–2027)</a></li></ul>
-    </div>
+  <main id="content" class="wrap doc">
+    <aside><nav class="toc" aria-label="Op deze pagina"><p>Op deze pagina</p><ol><li><a href="#toepassing">Valt je product eronder?</a></li><li><a href="#datums">De datums</a></li><li><a href="#melden">Wat nu al verplicht is: melden</a></li><li><a href="#beginnen">Vijf taken om te beginnen</a></li><li><a href="#boetes">Boetes en verlichting</a></li><li><a href="#nederland">Instanties in Nederland</a></li><li><a href="#bronnen">Bronnen</a></li></ol></nav></aside>
+    <article>
+      <h1>Cyber Resilience Act: gids voor kleine softwarebedrijven in Nederland</h1>
+      <p class="lead">Welke producten eronder vallen, wat al geldt, wat er in december 2027 bijkomt en waar een klein team begint.</p>
+      <p class="meta">Herzien op <time datetime="2026-12-24">24 december 2026</time> <a href="/guides/guia-cra-espana-pymes-software" hreflang="es" lang="es">Español</a> <a href="/guides/cra-leitfaden-kmu-deutschland" hreflang="de" lang="de">Deutsch</a> <a href="/guides/guide-cra-pme-logiciel-france" hreflang="fr" lang="fr">Français</a> <a href="/guides/guida-cra-pmi-software-italia" hreflang="it" lang="it">Italiano</a></p>
+<p>Verordening (EU) 2024/2847, bekend als de Cyber Resilience Act of CRA, stelt eisen aan de cyberbeveiliging van software en hardware die in de Europese Unie wordt verkocht. In het Nederlands heet zij ook de verordening cyberweerbaarheid. Een verordening geldt rechtstreeks in Nederland.</p>
+<p>Bied je een app, plug-in, desktopprogramma of verbonden apparaat aan onder je eigen naam of merk, dan ben je de fabrikant. Dat geldt ook als je met z'n tweeën bent.</p>
+<h2 id="toepassing">Valt je product eronder?</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>Situatie</th><th>Valt er meestal onder?</th></tr></thead><tbody><tr><td>Betaalde desktop- of mobiele app</td><td>Ja</td></tr><tr><td>Gratis plug-in met een betaalde versie</td><td>Ja</td></tr><tr><td>Verbonden apparaat met je eigen firmware</td><td>Ja</td></tr><tr><td>Webdienst die alleen in de browser draait</td><td>Meestal niet. NIS2 kan gelden</td></tr><tr><td>Server zonder welke je app een functie verliest</td><td>Ja, als deel van het product</td></tr><tr><td>Opensourceproject zonder commerciële activiteit</td><td>Nee</td></tr></tbody></table></div>
+<p>De meeste software staat niet op de lijsten met belangrijke of kritieke producten (bijlagen III en IV). Dan mag je de conformiteit zelf beoordelen. De <a href="/?lang=nl#classifier">classificatie</a> geeft een eerste indicatie.</p>
+<h2 id="datums">De datums</h2>
+<ul><li><strong>Sinds 11 september 2026</strong> moet je actief uitgebuite kwetsbaarheden en ernstige incidenten melden. Dat geldt ook voor producten die je eerder hebt verkocht.</li><li><strong>Vanaf 11 december 2027</strong> geldt de rest: essentiële eisen, technische documentatie, EU-conformiteitsverklaring en CE-markering.</li></ul>
+<p>Je kunt <a href="/calendars/cra-milestones-nl.ics">deze data aan je agenda toevoegen</a> (.ics-bestand).</p>
+<h2 id="melden">Wat nu al verplicht is: melden</h2>
+<p>Zodra je weet dat een kwetsbaarheid in je product actief wordt uitgebuit, gelden deze termijnen:</p>
+<ol><li>Vroegtijdige waarschuwing binnen 24 uur.</li><li>Melding binnen 72 uur, met algemene informatie en de genomen maatregelen.</li><li>Eindverslag uiterlijk 14 dagen nadat er een correctie of beperkende maatregel is.</li></ol>
+<p>Bij ernstige incidenten volgt het eindverslag binnen een maand na de melding van 72 uur.</p>
+<p>Je meldt één keer, via het centrale meldingsplatform van ENISA. De melding komt ook aan bij het coördinerende CSIRT van het land van je hoofdvestiging. Daarnaast moet je de getroffen gebruikers informeren. Alle stappen staan in de <a href="/guides/artikel-14-melden-enisa-24-uur-cra">gids over artikel 14</a>.</p>
+<h2 id="beginnen">Vijf taken om te beginnen</h2>
+<ol><li><strong>Publiceer een contactpunt voor beveiliging</strong> en een kort beleid voor gecoördineerde bekendmaking van kwetsbaarheden.</li><li><strong>Maak een softwarestuklijst (SBOM)</strong> voor elke versie en bewaar die bij de uitgebrachte versie.</li><li><strong>Spreek af wie meldt</strong> en wie dat overneemt tijdens vakanties. Regel de toegang tot het platform vooraf.</li><li><strong>Bepaal de ondersteuningsperiode.</strong> Die duurt minstens vijf jaar, tenzij het product naar verwachting korter wordt gebruikt. De einddatum moet bij aankoop zichtbaar zijn.</li><li><strong>Beoordeel de risico's</strong> en leg ze naast de eisen van bijlage I. Daaruit volgt de <a href="/guides/bijlage-vii-technische-documentatie-cra">technische documentatie</a>.</li></ol>
+<h2 id="boetes">Boetes en verlichting</h2>
+<p>Het maximum is 15 miljoen euro of 2,5 % van de wereldwijde jaaromzet, als dat hoger is. Het geldt voor overtreding van de essentiële eisen en van de artikelen 13 en 14. Voor andere overtredingen liggen de grenzen op 10 miljoen of 2 %, en op 5 miljoen of 1 %.</p>
+<p>Micro- en kleine ondernemingen kunnen geen boete krijgen voor een te late waarschuwing van 24 uur. De andere termijnen gelden ook voor hen. Voor de technische documentatie moet de Commissie nog een vereenvoudigd formaat vaststellen.</p>
+<h2 id="nederland">Instanties in Nederland</h2>
+<p>De Rijksinspectie Digitale Infrastructuur (RDI) is de beoogde toezichthouder en legt op haar site uit wat fabrikanten moeten doen. Meldingen komen in Nederland terecht bij het Nationaal Cyber Security Centrum (NCSC).</p>
+<p>De EU-conformiteitsverklaring moet beschikbaar zijn in de talen die elk land waar je verkoopt, vereist. Meer daarover staat in de <a href="/guides/bijlage-v-eu-conformiteitsverklaring-cra">gids over bijlage V</a>.</p>
+<h2 id="bronnen">Bronnen</h2>
+<ul><li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">Verordening (EU) 2024/2847, artikelen 2, 3, 13, 14, 33, 64 en 71</a></li><li><a href="https://www.enisa.europa.eu/news/the-cra-single-reporting-platform-is-launched" target="_blank" rel="noopener">ENISA: centraal meldingsplatform (Engels)</a></li><li><a href="https://www.rdi.nl/onderwerpen/draadloze-apparatuur/handel-en-apparatuur/cra" target="_blank" rel="noopener">RDI: Cyber Resilience Act</a></li></ul>
+    </article>
+    <section class="next">
+      <h2>Controleer je eigen product</h2>
+      <p>De scanner leest je lockfile of SBOM in de browser en toont bekende en misbruikte kwetsbaarheden. Gratis en zonder account.</p>
+      <p class="actions"><a class="btn main" href="/?lang=nl#scanner">Open de scanner</a><a class="btn" href="/?lang=nl#pro-kit">Bekijk wat de Pro Kit toevoegt</a></p>
+      <h2>Verwante gidsen</h2>
+      <ul><li><a href="/guides/bijlage-vii-technische-documentatie-cra">Bijlage VII van de CRA: technische documentatie voor software opstellen</a></li><li><a href="/guides/bijlage-v-eu-conformiteitsverklaring-cra">Bijlage V van de CRA: de EU-conformiteitsverklaring opstellen</a></li><li><a href="/guides/artikel-14-melden-enisa-24-uur-cra">Artikel 14 van de CRA: melden binnen 24 uur, 72 uur en 14 dagen</a></li><li><a href="/guides/sbom-maken-per-programmeertaal-cra">Een SBOM maken voor de CRA, per programmeertaal</a></li><li><a href="/guides/#nl">Alle gidsen</a></li></ul>
+    </section>
   </main>
-  <footer class="footer">
-    <div class="container">
-      <p>CRAComply · EU 2024/2847 · <a href="../index.html?lang=nl#scanner">Terug naar Scanner</a> · <a href="../feed.xml">RSS-feed</a> · <a href="../sitemap.xml">Sitemap</a></p>
-      <p class="muted small">Technisch hulpmiddel — geen juridisch advies, geen conformiteitscertificering en geen automatische Art. 14-meldingen.</p>
+  <footer class="foot">
+    <div class="wrap">
+      <p>Praktische uitleg, geen juridisch advies. De tekst van de verordening is bepalend.</p>
+      <nav>
+        <a href="/legal-nl">Juridische informatie</a>
+        <a href="/privacy-nl">Privacy</a>
+        <a href="https://github.com/cracomply-eu/cracomply" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
     </div>
   </footer>
 </body>

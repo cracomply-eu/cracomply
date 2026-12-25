@@ -1,0 +1,64 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CRAComply//cra-deadlines-ics 1.1.0//DE
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Cyberresilienz-Verordnung: Termine
+BEGIN:VEVENT
+UID:cra-2024-12-10-entry-into-force@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20241210
+DTEND;VALUE=DATE:20241211
+SUMMARY:CRA in Kraft
+DESCRIPTION:Die Verordnung (EU) 2024/2847 ist 20 Tage nach ihrer Veröffent
+ lichung in Kraft getreten. Art. 71(1).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cra-2026-06-11-conformity-assessment-bodies@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260611
+DTEND;VALUE=DATE:20260612
+SUMMARY:CRA: Regeln für Konformitätsbewertungsstellen gelten
+DESCRIPTION:Ab heute gilt Kapitel IV (Artikel 35 bis 51) über die Notifizi
+ erung von Konformitätsbewertungsstellen. Art. 71(2).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cra-2026-09-11-article-14-reporting@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260912
+SUMMARY:CRA: Hersteller müssen Schwachstellen und Vorfälle melden
+DESCRIPTION:Ab heute gilt Artikel 14: Hersteller melden aktiv ausgenutzte S
+ chwachstellen und schwerwiegende Sicherheitsvorfälle über die einheitlic
+ he Meldeplattform. Erste Warnung innerhalb von 24 Stunden. Art. 71(2).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cra-2027-12-11-full-application@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+SUMMARY:CRA gilt vollständig
+DESCRIPTION:Ab heute gelten alle übrigen Pflichten für Produkte\, die in 
+ Verkehr gebracht werden: grundlegende Anforderungen (Anhang I)\, technisch
+ e Dokumentation (Anhang VII)\, EU-Konformitätserklärung (Anhang V) und C
+ E-Kennzeichnung. Art. 71(2).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CRA gilt vollständig
+TRIGGER:-P180D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:CRA gilt vollständig
+TRIGGER:-P30D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

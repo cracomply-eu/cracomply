@@ -1,82 +1,88 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="it" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Guida EU Cyber Resilience Act (CRA) per PMI Software e Sviluppatori in Italia (2026–2027) | CRAComply</title>
-  <meta name="description" content="Conformità CRA (Regolamento UE 2024/2847): SBOM CycloneDX 1.6, notifica ENISA/ACN entro 24 ore e Fascicolo Tecnico Allegato VII.">
-  <link rel="canonical" href="https://cracomply.pages.dev/guides/guida-cra-pmi-software-italia.html">
-  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/guia-cra-espana-pymes-software.html">
-  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/cra-leitfaden-kmu-deutschland.html">
-  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/guide-cra-pme-logiciel-france.html">
-  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/guida-cra-pmi-software-italia.html">
-  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/cra-gids-mkb-software-nederland.html">
+  <title>Cyber Resilience Act: guida per le PMI del software in Italia | CRAComply</title>
+  <meta name="description" content="Quali prodotti rientrano, che cosa vale già, che cosa arriva a dicembre 2027 e da dove partire con un team piccolo.">
+  <link rel="canonical" href="https://cracomply.pages.dev/guides/guida-cra-pmi-software-italia">
+  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/guia-cra-espana-pymes-software">
+  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/cra-leitfaden-kmu-deutschland">
+  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/guide-cra-pme-logiciel-france">
+  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/guida-cra-pmi-software-italia">
+  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/cra-gids-mkb-software-nederland">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Cyber Resilience Act: guida per le PMI del software in Italia", "description": "Quali prodotti rientrano, che cosa vale già, che cosa arriva a dicembre 2027 e da dove partire con un team piccolo.", "dateModified": "2026-12-24", "inLanguage": "it", "image": "https://cracomply.pages.dev/og.png", "url": "https://cracomply.pages.dev/guides/guida-cra-pmi-software-italia", "author": {"@type": "Organization", "name": "CRAComply", "url": "https://cracomply.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/guida-cra-pmi-software-italia"}}</script>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CRAComply">
   <meta property="og:locale" content="it_IT">
-  <meta property="og:url" content="https://cracomply.pages.dev/guides/guida-cra-pmi-software-italia.html">
-  <meta property="og:title" content="Guida EU Cyber Resilience Act (CRA) per PMI Software e Sviluppatori in Italia (2026–2027)">
-  <meta property="og:description" content="Conformità CRA (Regolamento UE 2024/2847): SBOM CycloneDX 1.6, notifica ENISA/ACN entro 24 ore e Fascicolo Tecnico Allegato VII.">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Guida EU Cyber Resilience Act (CRA) per PMI Software e Sviluppatori in Italia (2026–2027)">
-  <meta name="twitter:description" content="Conformità CRA (Regolamento UE 2024/2847): SBOM CycloneDX 1.6, notifica ENISA/ACN entro 24 ore e Fascicolo Tecnico Allegato VII.">
-  <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Guida EU Cyber Resilience Act (CRA) per PMI Software e Sviluppatori in Italia (2026–2027)", "description": "Conformità CRA (Regolamento UE 2024/2847): SBOM CycloneDX 1.6, notifica ENISA/ACN entro 24 ore e Fascicolo Tecnico Allegato VII.", "dateModified": "2026-12-23", "inLanguage": "it", "author": {"@type": "Organization", "name": "CRAComply"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/guida-cra-pmi-software-italia.html"}, "url": "https://cracomply.pages.dev/guides/guida-cra-pmi-software-italia.html"}</script>
+  <meta property="og:url" content="https://cracomply.pages.dev/guides/guida-cra-pmi-software-italia">
+  <meta property="og:title" content="Cyber Resilience Act: guida per le PMI del software in Italia">
+  <meta property="og:description" content="Quali prodotti rientrano, che cosa vale già, che cosa arriva a dicembre 2027 e da dove partire con un team piccolo.">
+  <meta property="og:image" content="https://cracomply.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("cracomply_v5_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="/pages.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="../index.html?lang=it">CRAComply<span>EU 2024/2847</span></a>
-      <nav class="nav">
-        <a href="../index.html?lang=it#scanner">Scanner SBOM Gratuito</a>
-        <a href="../index.html?lang=it#classifier">Classificatore CRA</a>
-        <a href="../index.html?lang=it#kev-tracker">Tracker KEV Art. 14</a>
-        <a class="btn btn-sm btn-primary" href="../index.html?lang=it#pro-kit">Kit Pro — 39 €</a>
+  <a class="skip" href="#content">Vai al contenuto</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/?lang=it"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.5 8.6v6.1c0 5.6-3.9 9.6-9.5 11.5-5.6-1.9-9.5-5.9-9.5-11.5V6.3L14 2.6l5.1 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M9.6 13.6l3.5 3.5L24 5.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CRA</b>Comply</span></a>
+      <nav>
+        <a href="/?lang=it#scanner">Scanner</a>
+        <a href="/guides/#it">Guide</a>
+        <a href="/?lang=it#pro-kit">Prezzi</a>
       </nav>
     </div>
   </header>
-  <main class="container guide-article">
-    <p class="eyebrow">Ecosistema: Tutti gli ecosistemi · Lockfile: <code>package-lock.json / pom.xml / composer.lock</code> · Catalogo: 2026-12-23</p>
-    <h1>Guida EU Cyber Resilience Act (CRA) per PMI Software e Sviluppatori in Italia (2026–2027)</h1>
-    <p class="lead">Conformità CRA (Regolamento UE 2024/2847): SBOM CycloneDX 1.6, notifica ENISA/ACN entro 24 ore e Fascicolo Tecnico Allegato VII.</p>
-    <div class="card">
-      <h2>Passaggi Pratici di Preparazione CRA</h2>
-      <ol class="guide-steps"><li>Nessuna esenzione per microimprese: qualsiasi software commerciale venduto nell&#x27;UE rientra nel CRA.</li>
-<li>Dal 11 settembre 2026 è obbligatoria la notifica entro 24 ore a ENISA/CSIRT per vulnerabilità sfruttate attivamente.</li>
-<li>Entro l&#x27;11 dicembre 2027 servono SBOM CycloneDX/SPDX, valutazione del rischio (Allegato I) e Dichiarazione UE di Conformità (Allegato V).</li>
-<li>Usa lo scanner gratuito lato client di CRAComply, esporta il passaggio JSON e prepara le bozze del fascicolo tecnico nel Kit Pro offline (39 €).</li></ol>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="../index.html?lang=it#scanner">Avvia Scanner SBOM Gratuito (Locale)</a>
-        <a class="btn btn-outline" href="../index.html?lang=it#pro-kit">Confronta Gratis vs. Kit Pro (39 €)</a>
-        <a class="btn btn-outline" href="https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ" target="_blank" rel="noopener noreferrer">Acquista Kit Pro via Polar.sh (39 €)</a>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Ultime CVE Sfruttate Attivamente (Monitoraggio Art. 14 ENISA 24h)</h2>
-      <p class="muted">Aggiornato da CISA KEV (1867 vulnerabilità monitorate, catalogo 2026.12.23).</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>ID CVE</th><th>Fornitore e Prodotto</th><th>Data aggiunta</th></tr></thead>
-          <tbody><tr><td><code>CVE-2026-156442</code></td><td>Quantum — CatDV</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-156441</code></td><td>Quantum — CatDV</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-144980</code></td><td>Six Apart — Movable Type</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-125615</code></td><td>Six Apart — Movable Type</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-145459</code></td><td>Apple — iOS and iPadOS</td><td>2026-12-22</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Guide CRA Correlate</h2>
-      <ul class="guide-steps"><li><a href="article-14-enisa-24h-reporting.html">EU CRA Article 14: 24-Hour ENISA Vulnerability Reporting Playbook (Active Since Sept 2026)</a></li>
-<li><a href="openvex-eu-cra-vulnerability-evidence.html">OpenVEX &amp; EU Cyber Resilience Act: Proving Non-Exploitable CVEs in Your Technical File</a></li>
-<li><a href="eu-cra-deadlines-penalties-2026-2027.html">EU Cyber Resilience Act (CRA) Deadlines &amp; Penalties: 2026–2027 Compliance Calendar</a></li>
-<li><a href="allegato-vii-documentazione-tecnica-cra.html">Allegato VII CRA: Guida al Fascicolo Tecnico Software (Regolamento UE 2024/2847)</a></li></ul>
-    </div>
+  <main id="content" class="wrap doc">
+    <aside><nav class="toc" aria-label="In questa pagina"><p>In questa pagina</p><ol><li><a href="#ambito">Il tuo prodotto rientra?</a></li><li><a href="#date">Le date</a></li><li><a href="#segnalare">Che cosa è già obbligatorio: segnalare</a></li><li><a href="#iniziare">Cinque attività per iniziare</a></li><li><a href="#sanzioni">Sanzioni e agevolazioni</a></li><li><a href="#italia">Informazioni in Italia</a></li><li><a href="#fonti">Fonti</a></li></ol></nav></aside>
+    <article>
+      <h1>Cyber Resilience Act: guida per le PMI del software in Italia</h1>
+      <p class="lead">Quali prodotti rientrano, che cosa vale già, che cosa arriva a dicembre 2027 e da dove partire con un team piccolo.</p>
+      <p class="meta">Aggiornata il <time datetime="2026-12-24">24 dicembre 2026</time> <a href="/guides/guia-cra-espana-pymes-software" hreflang="es" lang="es">Español</a> <a href="/guides/cra-leitfaden-kmu-deutschland" hreflang="de" lang="de">Deutsch</a> <a href="/guides/guide-cra-pme-logiciel-france" hreflang="fr" lang="fr">Français</a> <a href="/guides/cra-gids-mkb-software-nederland" hreflang="nl" lang="nl">Nederlands</a></p>
+<p>Il regolamento (UE) 2024/2847, noto come Cyber Resilience Act o CRA, stabilisce requisiti di cibersicurezza per il software e l'hardware venduti nell'Unione europea. Essendo un regolamento, si applica direttamente in Italia.</p>
+<p>Se offri un'applicazione, un plugin, un programma desktop o un dispositivo connesso con il tuo nome o il tuo marchio, ne sei il fabbricante, anche se siete in due.</p>
+<h2 id="ambito">Il tuo prodotto rientra?</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>Caso</th><th>Rientra di norma?</th></tr></thead><tbody><tr><td>Applicazione desktop o mobile a pagamento</td><td>Sì</td></tr><tr><td>Plugin gratuito con una versione a pagamento</td><td>Sì</td></tr><tr><td>Dispositivo connesso con il tuo firmware</td><td>Sì</td></tr><tr><td>Servizio web usato solo nel browser</td><td>Di norma no. Può applicarsi la NIS2</td></tr><tr><td>Server senza il quale la tua app perde una funzione</td><td>Sì, come parte del prodotto</td></tr><tr><td>Progetto open source senza attività commerciale</td><td>No</td></tr></tbody></table></div>
+<p>La maggior parte del software non compare negli elenchi dei prodotti importanti o critici (allegati III e IV). In quel caso puoi valutare da solo la conformità. Il <a href="/?lang=it#classifier">classificatore</a> dà un primo orientamento.</p>
+<h2 id="date">Le date</h2>
+<ul><li><strong>Dall'11 settembre 2026</strong> vanno segnalate le vulnerabilità attivamente sfruttate e gli incidenti gravi, anche per i prodotti venduti prima.</li><li><strong>Dall'11 dicembre 2027</strong> si applica il resto: requisiti essenziali, documentazione tecnica, dichiarazione di conformità UE e marcatura CE.</li></ul>
+<p>Puoi <a href="/calendars/cra-milestones-it.ics">aggiungere queste date al tuo calendario</a> (file .ics).</p>
+<h2 id="segnalare">Che cosa è già obbligatorio: segnalare</h2>
+<p>Quando vieni a sapere che una vulnerabilità del tuo prodotto è attivamente sfruttata, i termini sono questi:</p>
+<ol><li>Preallarme entro 24 ore.</li><li>Notifica entro 72 ore, con le informazioni generali e le misure adottate.</li><li>Relazione finale entro 14 giorni da quando è disponibile una correzione o una misura di attenuazione.</li></ol>
+<p>Per gli incidenti gravi, la relazione finale va presentata entro un mese dalla notifica delle 72 ore.</p>
+<p>Si segnala una sola volta, sulla piattaforma unica dell'ENISA. La segnalazione arriva anche al CSIRT coordinatore del paese in cui hai lo stabilimento principale. Devi inoltre informare gli utenti colpiti. Tutti i passaggi sono nella <a href="/guides/articolo-14-notifica-enisa-24-ore-cra">guida all'articolo 14</a>.</p>
+<h2 id="iniziare">Cinque attività per iniziare</h2>
+<ol><li><strong>Pubblica un contatto per la sicurezza</strong> e una breve politica di divulgazione coordinata delle vulnerabilità.</li><li><strong>Genera una distinta base del software (SBOM)</strong> per ogni versione e conservala insieme alla versione pubblicata.</li><li><strong>Decidi chi segnala</strong> e chi lo sostituisce durante le ferie. Prepara l'accesso alla piattaforma prima che serva.</li><li><strong>Stabilisci il periodo di assistenza.</strong> Dura almeno cinque anni, salvo che l'uso previsto sia più breve. La data finale deve essere visibile al momento dell'acquisto.</li><li><strong>Valuta i rischi</strong> e confrontali con i requisiti dell'allegato I. Da qui nasce la <a href="/guides/allegato-vii-documentazione-tecnica-cra">documentazione tecnica</a>.</li></ol>
+<h2 id="sanzioni">Sanzioni e agevolazioni</h2>
+<p>Il massimo è di 15 milioni di euro o del 2,5 % del fatturato mondiale annuo, se superiore. Riguarda le violazioni dei requisiti essenziali e degli articoli 13 e 14. Per altre violazioni i limiti sono 10 milioni o il 2 %, e 5 milioni o l'1 %.</p>
+<p>Le microimprese e le piccole imprese non possono essere multate per il mancato rispetto del termine di 24 ore del preallarme. Gli altri termini valgono anche per loro. Potranno inoltre usare un formato semplificato della documentazione tecnica, che la Commissione deve definire.</p>
+<h2 id="italia">Informazioni in Italia</h2>
+<p>L'Agenzia per la cybersicurezza nazionale (ACN) pubblica notizie sul CRA e rimanda agli orientamenti della Commissione europea, che non sono vincolanti ma aiutano a interpretare gli obblighi. Conviene consultare il suo sito prima di decisioni importanti.</p>
+<p>La dichiarazione di conformità UE deve essere disponibile nelle lingue richieste da ogni paese in cui vendi. Trovi i dettagli nella <a href="/guides/allegato-v-dichiarazione-conformita-ue-cra">guida all'allegato V</a>.</p>
+<h2 id="fonti">Fonti</h2>
+<ul><li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">Regolamento (UE) 2024/2847, articoli 2, 3, 13, 14, 33, 64 e 71</a></li><li><a href="https://www.enisa.europa.eu/news/the-cra-single-reporting-platform-is-launched" target="_blank" rel="noopener">ENISA: piattaforma unica di segnalazione (in inglese)</a></li><li><a href="https://www.acn.gov.it/portale/en/w/online-le-linee-guida-europee-sull-applicazione-del-cyber-resilience-act" target="_blank" rel="noopener">ACN: linee guida europee sull'applicazione del CRA</a></li></ul>
+    </article>
+    <section class="next">
+      <h2>Controlla il tuo prodotto</h2>
+      <p>Lo scanner legge il lockfile o la SBOM nel browser e mostra le vulnerabilità note e sfruttate. È gratuito e non richiede un account.</p>
+      <p class="actions"><a class="btn main" href="/?lang=it#scanner">Apri lo scanner</a><a class="btn" href="/?lang=it#pro-kit">Scopri cosa aggiunge il Kit Pro</a></p>
+      <h2>Guide correlate</h2>
+      <ul><li><a href="/guides/allegato-vii-documentazione-tecnica-cra">Allegato VII del CRA: preparare la documentazione tecnica del software</a></li><li><a href="/guides/allegato-v-dichiarazione-conformita-ue-cra">Allegato V del CRA: come redigere la dichiarazione di conformità UE</a></li><li><a href="/guides/articolo-14-notifica-enisa-24-ore-cra">Articolo 14 del CRA: come notificare entro 24 ore, 72 ore e 14 giorni</a></li><li><a href="/guides/generare-sbom-per-linguaggio-cra">Come generare una SBOM per il CRA nel tuo linguaggio</a></li><li><a href="/guides/#it">Tutte le guide</a></li></ul>
+    </section>
   </main>
-  <footer class="footer">
-    <div class="container">
-      <p>CRAComply · EU 2024/2847 · <a href="../index.html?lang=it#scanner">Torna allo Scanner</a> · <a href="../feed.xml">Feed RSS</a> · <a href="../sitemap.xml">Sitemap</a></p>
-      <p class="muted small">Strumento tecnico di supporto — non costituisce consulenza legale, non certifica conformità e non invia notifiche Art. 14 automaticamente.</p>
+  <footer class="foot">
+    <div class="wrap">
+      <p>Indicazioni pratiche, non consulenza legale. Fa fede il testo del regolamento.</p>
+      <nav>
+        <a href="/legal-it">Note legali</a>
+        <a href="/privacy-it">Privacy</a>
+        <a href="https://github.com/cracomply-eu/cracomply" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
     </div>
   </footer>
 </body>

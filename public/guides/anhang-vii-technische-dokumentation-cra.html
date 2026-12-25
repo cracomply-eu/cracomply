@@ -1,83 +1,89 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EU CRA Anhang VII: Technische Dokumentation für Software-Produkte (2026–2027) | CRAComply</title>
-  <meta name="description" content="Pflichtinhalte der Technischen Dokumentation nach Anhang VII der EU-Verordnung 2024/2847: Risikoanalyse, CycloneDX-SBOM, Support-Zeitraum und 10-Jahres-Aufbewahrung.">
-  <link rel="canonical" href="https://cracomply.pages.dev/guides/anhang-vii-technische-dokumentation-cra.html">
-  <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist.html">
-  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/anexo-vii-documentacion-tecnica-cra-guia.html">
-  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/anhang-vii-technische-dokumentation-cra.html">
-  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/annexe-vii-documentation-technique-cra.html">
-  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/allegato-vii-documentazione-tecnica-cra.html">
-  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/bijlage-vii-technische-documentatie-cra.html">
+  <title>CRA Anhang VII: technische Dokumentation für Software erstellen | CRAComply</title>
+  <meta name="description" content="Die acht Teile der Unterlagen, was ein Softwareteam jeweils beiträgt und welche Lücken vor der Unterschrift auffallen sollten.">
+  <link rel="canonical" href="https://cracomply.pages.dev/guides/anhang-vii-technische-dokumentation-cra">
+  <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist">
+  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/anexo-vii-documentacion-tecnica-cra-guia">
+  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/anhang-vii-technische-dokumentation-cra">
+  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/annexe-vii-documentation-technique-cra">
+  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/allegato-vii-documentazione-tecnica-cra">
+  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/bijlage-vii-technische-documentatie-cra">
+  <link rel="alternate" hreflang="x-default" href="https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CRA Anhang VII: technische Dokumentation für Software erstellen", "description": "Die acht Teile der Unterlagen, was ein Softwareteam jeweils beiträgt und welche Lücken vor der Unterschrift auffallen sollten.", "dateModified": "2026-12-24", "inLanguage": "de", "image": "https://cracomply.pages.dev/og.png", "url": "https://cracomply.pages.dev/guides/anhang-vii-technische-dokumentation-cra", "author": {"@type": "Organization", "name": "CRAComply", "url": "https://cracomply.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/anhang-vii-technische-dokumentation-cra"}}</script>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CRAComply">
   <meta property="og:locale" content="de_DE">
-  <meta property="og:url" content="https://cracomply.pages.dev/guides/anhang-vii-technische-dokumentation-cra.html">
-  <meta property="og:title" content="EU CRA Anhang VII: Technische Dokumentation für Software-Produkte (2026–2027)">
-  <meta property="og:description" content="Pflichtinhalte der Technischen Dokumentation nach Anhang VII der EU-Verordnung 2024/2847: Risikoanalyse, CycloneDX-SBOM, Support-Zeitraum und 10-Jahres-Aufbewahrung.">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="EU CRA Anhang VII: Technische Dokumentation für Software-Produkte (2026–2027)">
-  <meta name="twitter:description" content="Pflichtinhalte der Technischen Dokumentation nach Anhang VII der EU-Verordnung 2024/2847: Risikoanalyse, CycloneDX-SBOM, Support-Zeitraum und 10-Jahres-Aufbewahrung.">
-  <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "EU CRA Anhang VII: Technische Dokumentation für Software-Produkte (2026–2027)", "description": "Pflichtinhalte der Technischen Dokumentation nach Anhang VII der EU-Verordnung 2024/2847: Risikoanalyse, CycloneDX-SBOM, Support-Zeitraum und 10-Jahres-Aufbewahrung.", "dateModified": "2026-12-23", "inLanguage": "de", "author": {"@type": "Organization", "name": "CRAComply"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/anhang-vii-technische-dokumentation-cra.html"}, "url": "https://cracomply.pages.dev/guides/anhang-vii-technische-dokumentation-cra.html"}</script>
+  <meta property="og:url" content="https://cracomply.pages.dev/guides/anhang-vii-technische-dokumentation-cra">
+  <meta property="og:title" content="CRA Anhang VII: technische Dokumentation für Software erstellen">
+  <meta property="og:description" content="Die acht Teile der Unterlagen, was ein Softwareteam jeweils beiträgt und welche Lücken vor der Unterschrift auffallen sollten.">
+  <meta property="og:image" content="https://cracomply.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("cracomply_v5_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="/pages.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="../index.html?lang=de">CRAComply<span>EU 2024/2847</span></a>
-      <nav class="nav">
-        <a href="../index.html?lang=de#scanner">Gratis SBOM-Scanner</a>
-        <a href="../index.html?lang=de#classifier">CRA-Klassifizierer</a>
-        <a href="../index.html?lang=de#kev-tracker">Art.-14 KEV-Tracker</a>
-        <a class="btn btn-sm btn-primary" href="../index.html?lang=de#pro-kit">Pro Kit — 39 €</a>
+  <a class="skip" href="#content">Zum Inhalt</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/?lang=de"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.5 8.6v6.1c0 5.6-3.9 9.6-9.5 11.5-5.6-1.9-9.5-5.9-9.5-11.5V6.3L14 2.6l5.1 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M9.6 13.6l3.5 3.5L24 5.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CRA</b>Comply</span></a>
+      <nav>
+        <a href="/?lang=de#scanner">Scanner</a>
+        <a href="/guides/#de">Leitfäden</a>
+        <a href="/?lang=de#pro-kit">Preise</a>
       </nav>
     </div>
   </header>
-  <main class="container guide-article">
-    <p class="eyebrow">Ökosystem: Alle Ökosysteme · Lockfile: <code>CycloneDX 1.6 / Lockfiles</code> · Katalog: 2026-12-23</p>
-    <h1>EU CRA Anhang VII: Technische Dokumentation für Software-Produkte (2026–2027)</h1>
-    <p class="lead">Pflichtinhalte der Technischen Dokumentation nach Anhang VII der EU-Verordnung 2024/2847: Risikoanalyse, CycloneDX-SBOM, Support-Zeitraum und 10-Jahres-Aufbewahrung.</p>
-    <div class="card">
-      <h2>Praktische CRA-Vorbereitungsschritte</h2>
-      <ol class="guide-steps"><li>Dokumentieren Sie Zweckbestimmung, sicherheitsrelevante Softwareversionen und Systemarchitektur (Anhang VII Punkt 1).</li>
-<li>Erstellen Sie eine Cybersicherheits-Risikobewertung mit Bezug auf die grundlegenden Anforderungen in Anhang I (Anhang VII Punkt 3).</li>
-<li>Legen Sie den Unterstützungszeitraum fest (mindestens 5 Jahre nach Art. 13(8), sofern die erwartete Lebensdauer nicht kürzer ist) und bewahren Sie Nachweise 10 Jahre auf.</li>
-<li>Archivieren Sie Ihre maschinenlesbare CycloneDX-1.6-SBOM lokal zusammen mit den technischen Nachweisen.</li></ol>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="../index.html?lang=de#scanner">Kostenlosen Browser-SBOM-Scan starten</a>
-        <a class="btn btn-outline" href="../index.html?lang=de#pro-kit">Gratis vs. Pro Kit vergleichen (39 €)</a>
-        <a class="btn btn-outline" href="https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ" target="_blank" rel="noopener noreferrer">Pro Kit über Polar.sh (39 €)</a>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Aktuell aktiv ausgenutzte CVEs (CRA Art. 14 24h-ENISA-Watchlist)</h2>
-      <p class="muted">Aktualisiert aus CISA KEV (1867 erfasste Schwachstellen, Katalog 2026.12.23).</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>CVE-ID</th><th>Hersteller &amp; Produkt</th><th>Hinzugefügt</th></tr></thead>
-          <tbody><tr><td><code>CVE-2026-156442</code></td><td>Quantum — CatDV</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-156441</code></td><td>Quantum — CatDV</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-144980</code></td><td>Six Apart — Movable Type</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-125615</code></td><td>Six Apart — Movable Type</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-145459</code></td><td>Apple — iOS and iPadOS</td><td>2026-12-22</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Weitere EU-CRA-Leitfäden</h2>
-      <ul class="guide-steps"><li><a href="article-14-enisa-24h-reporting.html">EU CRA Article 14: 24-Hour ENISA Vulnerability Reporting Playbook (Active Since Sept 2026)</a></li>
-<li><a href="cra-leitfaden-kmu-deutschland.html">EU Cyber Resilience Act (CRA) Leitfaden für Software-KMU &amp; Entwickler (2026–2027)</a></li>
-<li><a href="openvex-eu-cra-vulnerability-evidence.html">OpenVEX &amp; EU Cyber Resilience Act: Proving Non-Exploitable CVEs in Your Technical File</a></li>
-<li><a href="eu-cra-deadlines-penalties-2026-2027.html">EU Cyber Resilience Act (CRA) Deadlines &amp; Penalties: 2026–2027 Compliance Calendar</a></li></ul>
-    </div>
+  <main id="content" class="wrap doc">
+    <aside><nav class="toc" aria-label="Auf dieser Seite"><p>Auf dieser Seite</p><ol><li><a href="#teile">Die acht Teile</a></li><li><a href="#risiken">Beginnen Sie mit der Risikobewertung</a></li><li><a href="#architektur">Die tatsächliche Architektur beschreiben</a></li><li><a href="#sbom">SBOM und Schwachstellen</a></li><li><a href="#unterstuetzung">Unterstützungszeitraum</a></li><li><a href="#luecken">Häufige Lücken</a></li><li><a href="#kleine">Kleine Unternehmen</a></li><li><a href="#quellen">Quellen</a></li></ol></nav></aside>
+    <article>
+      <h1>CRA Anhang VII: technische Dokumentation für Software erstellen</h1>
+      <p class="lead">Die acht Teile der Unterlagen, was ein Softwareteam jeweils beiträgt und welche Lücken vor der Unterschrift auffallen sollten.</p>
+      <p class="meta">Überarbeitet am <time datetime="2026-12-24">24. Dezember 2026</time> <a href="/guides/cra-annex-vii-technical-documentation-checklist" hreflang="en" lang="en">English</a> <a href="/guides/anexo-vii-documentacion-tecnica-cra-guia" hreflang="es" lang="es">Español</a> <a href="/guides/annexe-vii-documentation-technique-cra" hreflang="fr" lang="fr">Français</a> <a href="/guides/allegato-vii-documentazione-tecnica-cra" hreflang="it" lang="it">Italiano</a> <a href="/guides/bijlage-vii-technische-documentatie-cra" hreflang="nl" lang="nl">Nederlands</a></p>
+<p>Die technische Dokumentation zeigt, dass Ihr Produkt die Anforderungen aus Anhang I des Cyber Resilience Act erfüllt. Sie wird weder veröffentlicht noch unaufgefordert verschickt. Sie bewahren sie auf und legen sie vor, wenn eine Marktüberwachungsbehörde danach fragt.</p>
+<p>Sie muss vorliegen, bevor das Produkt in Verkehr gebracht wird. Die Pflicht gilt ab dem 11. Dezember 2027. Aufzubewahren sind die Unterlagen mindestens zehn Jahre oder über den Unterstützungszeitraum, falls dieser länger ist (Artikel 13 Absatz 13).</p>
+<p>Als Ausgangspunkt können Sie unsere <a href="/downloads/annex-vii-outline.md">kostenlose Gliederung zu Anhang VII</a> verwenden, eine englische Textdatei mit den acht Teilen und den zugehörigen Fragen.</p>
+<h2 id="teile">Die acht Teile</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>Teil</th><th>Was verlangt wird</th><th>Was ein Softwareteam meist beiträgt</th></tr></thead><tbody><tr><td>1</td><td>Allgemeine Beschreibung</td><td>Zweckbestimmung, für die Konformität relevante Versionen, Nutzerinformationen nach Anhang II</td></tr><tr><td>2</td><td>Konzeption, Entwicklung und Behandlung von Schwachstellen</td><td>Architektur, SBOM, Offenlegungsregelung, sichere Verteilung von Updates</td></tr><tr><td>3</td><td>Bewertung der Cybersicherheitsrisiken</td><td>Bedrohungen und die Anwendung jeder Anforderung aus Anhang I</td></tr><tr><td>4</td><td>Unterstützungszeitraum</td><td>Angaben, auf denen seine Dauer beruht</td></tr><tr><td>5</td><td>Angewandte Normen</td><td>Harmonisierte Normen, gemeinsame Spezifikationen oder eigene Lösungen</td></tr><tr><td>6</td><td>Prüfberichte</td><td>Ergebnisse, die die Konformität belegen</td></tr><tr><td>7</td><td>EU-Konformitätserklärung</td><td>Eine Kopie der Erklärung</td></tr><tr><td>8</td><td>SBOM auf Verlangen</td><td>Die SBOM nach begründetem Antrag einer Behörde</td></tr></tbody></table></div>
+<h2 id="risiken">Beginnen Sie mit der Risikobewertung</h2>
+<p>Teil 3 bestimmt den Inhalt der übrigen Teile. Eine brauchbare Bewertung nennt, was das Produkt schützt, wer es auf welchem Weg angreifen könnte und was Sie dagegen getan haben.</p>
+<p>Gehen Sie die dreizehn Punkte aus Anhang I Teil I Nummer 2 einzeln durch: sichere Standardkonfiguration, Zugriffsschutz, Verschlüsselung, Datenminimierung, Protokollierung, sichere Löschung und die weiteren. Trifft ein Punkt nicht zu, halten Sie den Grund fest. Ein leeres Feld sieht aus, als hätte es niemand geprüft.</p>
+<h2 id="architektur">Die tatsächliche Architektur beschreiben</h2>
+<p>Bei einem kleinen Produkt genügen oft ein Diagramm und zwei Seiten Text. Nehmen Sie auch die Teile auf, die auf Ihren Servern laufen, wenn das Produkt ohne sie eine Funktion verliert. Diese Datenfernverarbeitung gehört zum Produkt (Artikel 3 Nummer 2).</p>
+<h2 id="sbom">SBOM und Schwachstellen</h2>
+<p>Verlangt wird eine Software-Stückliste in einem gängigen, maschinenlesbaren Format, die mindestens die Abhängigkeiten der obersten Ebene enthält. Erzeugen Sie sie beim Build, bewahren Sie für jede Version eine auf und notieren Sie den Ablageort. Die <a href="/guides/sbom-erstellen-nach-programmiersprache-cra">Befehle je Programmiersprache</a> finden Sie in einer eigenen Anleitung.</p>
+<p>Dazu gehören die Regelung zur koordinierten Offenlegung, ein Nachweis, dass der Sicherheitskontakt funktioniert, und eine Beschreibung, wie Nutzer Updates erhalten und prüfen.</p>
+<h2 id="unterstuetzung">Unterstützungszeitraum</h2>
+<p>Er muss die erwartete Nutzungsdauer widerspiegeln und beträgt mindestens fünf Jahre, sofern keine kürzere Nutzung zu erwarten ist. Halten Sie fest, was Sie berücksichtigt haben: Erwartungen der Nutzer, ähnliche Produkte, Lebensdauer der Komponenten.</p>
+<h2 id="luecken">Häufige Lücken</h2>
+<ul><li>Die Unterlagen beschreiben Version 1.0, verkauft wird 3.2.</li><li>Die SBOM wurde einmal von Hand exportiert und passt zu keiner Version.</li><li>Prüfberichte melden „bestanden“ ohne Datum, Version oder Umfang.</li><li>Die Risikobewertung behandelt das Firmennetz und nicht das Produkt.</li><li>Niemand weiß, wer das Dokument freigegeben hat.</li></ul>
+<h2 id="kleine">Kleine Unternehmen</h2>
+<p>Kleinst- und Kleinunternehmen dürfen ein vereinfachtes Format nutzen, das die Kommission festlegen soll (Artikel 33 Absatz 5). Vereinfacht wird die Form. Die Anforderungen an das Produkt bleiben gleich.</p>
+<p>Danach folgt die <a href="/guides/anhang-v-eu-konformitaetserklaerung-cra">EU-Konformitätserklärung</a>.</p>
+<h2 id="quellen">Quellen</h2>
+<ul><li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">Verordnung (EU) 2024/2847, Artikel 13, 31 und 33, Anhänge I, II und VII</a></li></ul>
+    </article>
+    <section class="next">
+      <h2>Prüfen Sie Ihr eigenes Produkt</h2>
+      <p>Der Scanner liest Ihre Lockfile oder SBOM im Browser und zeigt bekannte und ausgenutzte Schwachstellen. Kostenlos und ohne Konto.</p>
+      <p class="actions"><a class="btn main" href="/?lang=de#scanner">Scanner öffnen</a><a class="btn" href="/?lang=de#pro-kit">Was das Pro Kit ergänzt</a></p>
+      <h2>Verwandte Leitfäden</h2>
+      <ul><li><a href="/guides/cra-leitfaden-kmu-deutschland">Cyber Resilience Act: Leitfaden für kleine Softwareunternehmen in Deutschland</a></li><li><a href="/guides/anhang-v-eu-konformitaetserklaerung-cra">CRA Anhang V: die EU-Konformitätserklärung richtig ausfüllen</a></li><li><a href="/guides/artikel-14-enisa-meldung-24-stunden-cra">CRA Artikel 14: richtig melden in 24 Stunden, 72 Stunden und 14 Tagen</a></li><li><a href="/guides/sbom-erstellen-nach-programmiersprache-cra">SBOM für den CRA erstellen: Befehle je Programmiersprache</a></li><li><a href="/guides/#de">Alle Leitfäden</a></li></ul>
+    </section>
   </main>
-  <footer class="footer">
-    <div class="container">
-      <p>CRAComply · EU 2024/2847 · <a href="../index.html?lang=de#scanner">Zurück zum Scanner</a> · <a href="../feed.xml">RSS-Feed</a> · <a href="../sitemap.xml">Sitemap</a></p>
-      <p class="muted small">Technisches Hilfswerkzeug — keine Rechtsberatung, keine Konformitätszertifizierung und keine automatische Art.-14-Meldung.</p>
+  <footer class="foot">
+    <div class="wrap">
+      <p>Praktische Orientierung, keine Rechtsberatung. Maßgeblich ist der Text der Verordnung.</p>
+      <nav>
+        <a href="/legal-de">Impressum</a>
+        <a href="/privacy-de">Datenschutz</a>
+        <a href="https://github.com/cracomply-eu/cracomply" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
     </div>
   </footer>
 </body>

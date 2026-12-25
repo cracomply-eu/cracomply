@@ -1,0 +1,33 @@
+{
+  "prevStatus": {
+    "status": "updated",
+    "lastResult": "updated",
+    "recoveryState": "healthy",
+    "catalogDateReleased": "2026-12-23T17:48:01.4745Z",
+    "catalogVersion": "2026.12.23",
+    "totalCount": 1867,
+    "lastDownloadSuccessUtc": "2026-12-24T13:31:29Z",
+    "lastSuccessfulCheckUtc": "2026-12-24T13:31:29Z",
+    "lastSuccessfulSyncUtc": "2026-12-24T13:31:29Z",
+    "lastContentChangeUtc": "2026-12-24T13:31:29Z",
+    "lastAttemptAtUtc": "2026-12-24T13:31:29Z",
+    "lastErrorAtUtc": null,
+    "consecutiveFailures": 0,
+    "ageHours": 19.72,
+    "stalenessState": "fresh",
+    "recoveredOrphanLock": false,
+    "recoveredFromFutureBackup": false,
+    "repairedFiles": [],
+    "rejectedCandidateVersion": null,
+    "rejectedCandidateTotalCount": null,
+    "rejectedCandidateDateReleased": null,
+    "error": null
+  },
+  "hadPreviousCatalog": true,
+  "prevCatalogMeta": {
+    "catalogVersion": "2026.12.22",
+    "dateReleased": "2026-12-22T17:44:22.387Z",
+    "totalCount": 1863
+  },
+  "createdFiles": []
+}

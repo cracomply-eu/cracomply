@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CRAComply — EU Cyber Resilience Act (CRA) SBOM &amp; Vulnerability Workstation</title>
-  <meta name="description" content="Client-side EU Cyber Resilience Act (Regulation 2024/2847) SBOM generator (CycloneDX 1.6), OSV.dev &amp; CISA KEV Art. 14 scanner, CRA classifier, and optional €39 offline Pro Kit.">
+  <title>CRAComply — SBOM and vulnerability scanner for the EU Cyber Resilience Act</title>
+  <meta name="description" content="Scan your dependency files in the browser, see known and exploited vulnerabilities (OSV.dev, CISA KEV) and export a CycloneDX 1.6 SBOM. Free, no account.">
   <meta name="google-site-verification" content="8TavNdfihHFLBLbnE22eJQ5lzyA0NglWA4aInINCiSo">
   <meta name="msvalidate.01" content="252046E834B604538DB0DC6A2D88DC0B">
   <link rel="canonical" href="https://cracomply.pages.dev/">
@@ -14,13 +14,16 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://cracomply.pages.dev/">
   <meta property="og:site_name" content="CRAComply">
-  <meta property="og:title" content="CRAComply — EU Cyber Resilience Act (CRA) SBOM &amp; Vulnerability Workstation">
-  <meta property="og:description" content="Inspect 10 dependency formats locally in your browser: CycloneDX 1.6 SBOM export, BSI TR-03183 checks, OSV.dev CVSS patches, CISA KEV Art. 14 watchlist, and an optional €39 offline Pro Kit.">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="CRAComply — EU Cyber Resilience Act Workstation">
-  <meta name="twitter:description" content="Client-side CycloneDX 1.6 SBOM generator, OSV.dev + CISA KEV Art. 14 scanner, and CRA Annex VII/V offline Pro Kit.">
-  <link rel="stylesheet" href="styles.css?v=cfd10d62">
-  <link rel="stylesheet" href="ui-v6.css?v=4cc49b18">
+  <meta property="og:title" content="CRAComply — SBOM and vulnerability scanner for the EU Cyber Resilience Act">
+  <meta property="og:description" content="Scan your dependency files in the browser, see known and exploited vulnerabilities (OSV.dev, CISA KEV) and export a CycloneDX 1.6 SBOM. Free, no account.">
+  <meta property="og:image" content="https://cracomply.pages.dev/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="CRAComply — SBOM and vulnerability scanner for the EU Cyber Resilience Act">
+  <meta name="twitter:description" content="Scan your dependency files in the browser, see known and exploited vulnerabilities (OSV.dev, CISA KEV) and export a CycloneDX 1.6 SBOM. Free, no account.">
+  <link rel="stylesheet" href="styles.css?v=44b1948b">
+  <link rel="stylesheet" href="ui-v6.css?v=5ce342b6">
   <link rel="alternate" type="application/rss+xml" title="CRAComply Art. 14 KEV Feed" href="feed.xml">
   <script type="application/ld+json">
   {
@@ -28,20 +31,21 @@
     "@type": "SoftwareApplication",
     "name": "CRAComply",
     "url": "https://cracomply.pages.dev/",
-    "softwareVersion": "6.0",
+    "softwareVersion": "5.25",
     "applicationCategory": "SecurityApplication",
     "operatingSystem": "Web, Windows, macOS, Linux",
     "inLanguage": ["en", "es", "de", "fr", "it", "nl"],
     "isAccessibleForFree": true,
     "offers": [
-      {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "name": "Free Client-Side SBOM, OSV/KEV & CRA Diagnostic Scanner"},
-      {"@type": "Offer", "price": "39", "priceCurrency": "EUR", "name": "CRA Pro Compliance Kit v5.24 (Offline Generator, OpenVEX, Word/Excel & CI/CD Pack)"}
+      {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "name": "Web scanner"},
+      {"@type": "Offer", "price": "39", "priceCurrency": "EUR", "name": "CRAComply Pro Kit"}
     ],
-    "description": "Client-side EU Cyber Resilience Act (Regulation 2024/2847) SBOM generator, OSV.dev & CISA KEV vulnerability scanner, CRA classifier, and optional offline Pro compliance kit."
+    "description": "Scan your dependency files in the browser, see known and exploited vulnerabilities (OSV.dev, CISA KEV) and export a CycloneDX 1.6 SBOM. Free, no account."
   }
   </script>
 </head>
 <body>
+  <a href="#top" id="skipLink" class="skip-link">Skip to content</a>
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-glow" aria-hidden="true"></div>
 
@@ -53,15 +57,12 @@
           <path class="bl-check" d="M9.6 13.6l3.5 3.5L24 5.4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
         <span class="brand-name"><b>CRA</b>Comply</span>
-        <span class="brand-tag">EU 2024/2847</span>
       </a>
       <nav class="nav">
-        <a href="#scanner" data-goto-view="view-scanner" data-i18n="nav_scanner">Scanner</a>
-        <a href="#workspace" data-goto-view="view-workspace" data-i18n="nav_tools">Tools &amp; KEV</a>
-        <a href="#pro-kit" data-goto-view="view-pricing" data-i18n="nav_pro">Pricing</a>
+        <button type="button" class="nav-btn" id="proKitBtn" data-goto-view="view-pricing">Pro Kit (€39)</button>
         <button type="button" class="nav-btn" id="privacyModeBtn" title="Toggle Strictly Local vs Connected OSV.dev Mode">Connected (OSV.dev)</button>
         <button type="button" class="nav-btn" id="themeToggleBtn" title="Switch Dark/Light Theme">Light</button>
-        <button type="button" class="nav-btn" id="openManualBtn" aria-label="Manual">
+        <button type="button" class="nav-btn" id="openManualBtn">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
           <span data-i18n="nav_manual">Manual</span>
         </button>
@@ -79,7 +80,7 @@
 
   <div class="privacy-bar">
     <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:0.75rem;flex-wrap:wrap">
-      <span id="privacyModeNotice">Connected Mode ACTIVE: Lockfiles stay 100% in your browser; only public package names &amp; versions are queried on api.osv.dev.</span>
+      <span id="privacyModeNotice">Connected mode: your files stay in this browser. Package names, ecosystems and versions (including internal names, unless you list them under “Private packages”) go to api.osv.dev, and the CVE IDs found go to api.first.org. Switch to Strictly Local mode for zero external requests.</span>
       <div class="privacy-actions">
         <button type="button" class="nav-btn" id="exportAllLocalBtn">Export Local Data</button>
         <button type="button" class="nav-btn" id="eraseAllLocalBtn">Erase Local Data</button>
@@ -89,79 +90,103 @@
 
   <div class="app-shell">
     <aside class="sidebar" aria-label="Workspace Navigation">
-      <div class="sb-group">Workspace</div>
-      <button type="button" class="sb-item active" data-view="view-overview">Overview</button>
-      <button type="button" class="sb-item" data-view="view-scanner">SBOM &amp; CVE Scanner</button>
-      <button type="button" class="sb-item" data-view="view-workspace">Compliance Tools &amp; KEV</button>
-      <div class="sb-group">Commercial</div>
-      <button type="button" class="sb-item" data-view="view-pricing">Pro Kit (€39)</button>
-    </aside>
-    <main id="top" class="app-main">
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList"><span class="nav-toggle-t" data-fx="navMenu">Menu</span> <strong id="navNow">Overview</strong></button>
+        <div class="nav-list" id="navList">
+          <button type="button" class="sb-item active" aria-current="true" id="navOverview" data-view="view-overview">Overview</button>
+          <div class="sb-group" data-fx="gParts">Components</div>
+          <button type="button" class="sb-item" data-view="view-scanner">SBOM and CVE Scanner</button>
+          <button type="button" class="sb-item tab-btn" data-view="view-workspace" data-tab="tab-diff" data-lock><span>SBOM comparison</span><span class="only-pro" data-fx="proOnly">Only in the Pro Kit</span></button>
+          <div class="sb-group" data-fx="gReport">Report</div>
+          <button type="button" class="sb-item tab-btn" data-view="view-workspace" data-tab="tab-kev" data-i18n="tab_kev">Art. 14 and KEV</button>
+          <div class="sb-group" data-fx="gPrepare">Prepare for the CRA</div>
+          <button type="button" class="sb-item tab-btn" data-view="view-workspace" data-tab="tab-classifier" data-i18n="tab_class">CRA class</button>
+          <button type="button" class="sb-item tab-btn" data-view="view-workspace" data-tab="tab-wizard">Readiness wizard</button>
+          <button type="button" class="sb-item tab-btn" data-view="view-workspace" data-tab="tab-checklist">Annex I checklist</button>
+          <button type="button" class="sb-item tab-btn" data-view="view-workspace" data-tab="tab-evidence">Evidence center</button>
+          <div class="sb-group" data-fx="gDocs">Documents</div>
+          <button type="button" class="sb-item tab-btn" data-view="view-workspace" data-tab="tab-preview" data-i18n="tab_prev">Annex V preview</button>
+          <button type="button" class="sb-item tab-btn" data-view="view-workspace" data-tab="tab-report">Management report</button>
+          <div class="sb-group" data-fx="gLearn">Learn</div>
+          <button type="button" class="sb-item tab-btn" data-view="view-workspace" data-tab="tab-guides" data-i18n="tab_guides">47 guides</button>
+        </div>
+      </aside>
+    <main id="top" class="app-main" tabindex="-1">
     <section id="view-overview" class="hero app-view active">
       <div class="container">
+        <section id="homeWatch" class="wa hidden" aria-labelledby="waTitle"></section>
         <div class="ov-top">
           <div class="ov-intro">
-            <div class="status-pill">
-              <span class="pulse-dot" aria-hidden="true"></span>
-              <span data-i18n="hero_badge">Art. 14 24h ENISA Reporting Active · Full Deadline Dec 11, 2027</span>
+            <h1 data-i18n="hero_title">From your dependencies to your CRA documentation</h1>
+            <p class="lead" data-i18n="hero_sub">Reads 37 lockfile and SBOM formats and shows the known vulnerabilities, the version that fixes each one and your SBOM. Free in the browser. The €39 offline kit writes the Word and Excel documents.</p>
+            <div class="hs" id="homeStart">
+              <div class="hs-drop">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>
+                <p data-i18n="drop_title">Drop your project folder, a dependency file or an SBOM here</p>
+                <div class="hs-btns">
+                  <button type="button" class="btn btn-white" id="homeFileBtn" data-i18n="btn_choose">Choose file</button>
+                  <button type="button" class="btn btn-secondary" id="homeFolderBtn">Choose folder</button>
+                </div>
+              </div>
+              <form class="hs-repo" id="homeRepoForm">
+                <label class="sr-only" for="homeRepo">Public GitHub repository</label>
+                <input type="text" id="homeRepo" class="input" autocomplete="off" spellcheck="false" data-i18n-placeholder="ph_github" placeholder="GitHub: expressjs/express">
+                <button type="submit" class="btn btn-secondary" data-i18n="btn_scan_repo">Scan repository</button>
+              </form>
             </div>
-            <h1 data-i18n="hero_title">EU Cyber Resilience Act audit, built for engineering teams.</h1>
-            <p class="lead" data-i18n="hero_sub">Inspect 10 dependency formats locally in your browser. Export CycloneDX 1.6 SBOMs, check OSV.dev CVSS advisories and Article 14 KEV alerts, and hand off diagnostics to the offline Pro Kit.</p>
-            <div class="cta-row">
-              <a class="btn btn-white" href="#scanner" data-goto-view="view-scanner">
-                <span data-i18n="hero_cta_free">Start Free Scan</span>
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-              </a>
-              <a class="btn btn-secondary" href="#pro-kit" data-goto-view="view-pricing" data-i18n="hero_cta_pro">Pro Compliance Kit — €39</a>
-              <button type="button" class="btn btn-ghost" id="heroManualBtn" data-i18n="hero_manual">Read Manual</button>
-            </div>
-            <ul class="meta-strip">
-              <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span data-i18n="meta_1">Zero-knowledge local parsing</span></li>
-              <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> <span data-i18n="meta_2">OSV.dev + CISA KEV live</span></li>
-              <li><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg> <span data-i18n="meta_3">No micro-enterprise exemption</span></li>
-            </ul>
-            <p class="ov-privacy-note muted small">Connected Mode sends only public package names, ecosystems &amp; versions to api.osv.dev (and fetches public manifests when scanning a GitHub repo). Full lockfiles never leave your browser; switch to Strictly Local Mode for 0 external requests.</p>
+            <p class="hs-foot"><span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span data-i18n="meta_1">Your files are never uploaded</span></span> <a href="#pro-kit" data-goto-view="view-pricing" data-i18n="hero_cta_pro">See the Pro Kit — €39</a></p>
           </div>
 
-          <aside class="deadline-card" aria-label="CRA timeline">
-            <svg class="dl-art" viewBox="0 0 320 120" fill="none" aria-hidden="true">
-              <path d="M10 92 C60 92 70 40 120 44 S190 96 240 58 S300 20 312 26" stroke="currentColor" stroke-width="1" stroke-dasharray="2 5" opacity=".5"/>
-              <circle cx="120" cy="44" r="3.5" fill="currentColor" opacity=".7"/><circle cx="240" cy="58" r="3.5" fill="currentColor" opacity=".7"/>
-              <circle class="dl-art-hot" cx="312" cy="26" r="5" fill="currentColor"/>
-            </svg>
-            <div class="dl-head">
-              <span class="dl-label" data-i18n="stat_countdown">Full Enforcement</span>
-              <small data-i18n="stat_countdown_sub">Dec 11, 2027 (CE Mark)</small>
-            </div>
-            <strong id="craCountdown" class="dl-days mono">365d</strong>
-            <div class="dl-bar" aria-hidden="true"><i id="dlFill"></i><b class="dl-tick" style="left:58%"></b></div>
-            <ol class="milestones">
-              <li class="ms done"><span class="ms-dot"></span><div><strong>Dec 2024</strong><small data-i18n="tl_1">In Force</small></div></li>
-              <li class="ms done"><span class="ms-dot"></span><div><strong>Sept 2026</strong><small data-i18n="tl_2">24h ENISA Live</small></div></li>
-              <li class="ms next"><span class="ms-dot"></span><div><strong>Dec 2027</strong><small data-i18n="tl_3">Full CE + SBOM</small></div></li>
-            </ol>
+          <div class="ov-side">
+          <aside class="hero-example" aria-labelledby="heroExampleTitle">
+            <h2 id="heroExampleTitle">What you will see</h2>
+            <p class="he-verdict"><strong class="he-state" data-fx="vCrit">At risk</strong> <span>45 advisories in 8 of 21 packages</span></p>
+            <div class="fx-hbar he-bar" aria-hidden="true"><i class="is-crit"></i><i class="is-high"></i><i class="is-med"></i><i class="is-low"></i></div>
+            <p class="fx-hleg"><span><b class="is-crit"></b><span data-fx="sevCritical">Critical</span> 1</span><span><b class="is-high"></b><span data-fx="sevHigh">High</span> 21</span><span><b class="is-med"></b><span data-fx="sevMedium">Medium</span> 22</span><span><b class="is-low"></b><span data-fx="sevLow">Low</span> 1</span></p>
+            <h3>What to update</h3>
+            <ul class="he-list">
+              <li><b>lodash</b> <span class="he-ver">4.17.15 → 4.18.1</span><span class="he-share" aria-hidden="true"><i style="--w:11"></i></span><small>Closes 5 advisories</small></li>
+              <li><b>ws</b> <span class="he-ver">7.4.5 → 7.5.14</span><span class="he-share" aria-hidden="true"><i style="--w:9"></i></span><small>Closes 4 advisories</small></li>
+              <li><b>axios</b> <span class="he-ver">0.21.1 → 0.34.0</span><span class="he-share" aria-hidden="true"><i style="--w:53"></i></span><small>Closes 24, with a big version jump</small></li>
+            </ul>
+            <button type="button" class="btn btn-secondary btn-sm" id="heroExampleBtn">Open this example</button>
+            <p class="he-note">Real result of a sample project, checked on 23 December 2026.</p>
           </aside>
+          </div>
         </div>
+
+        <section class="tl" aria-labelledby="tlTitle">
+          <div class="tl-head">
+            <h2 id="tlTitle"><strong id="craCountdown" class="dl-days">365</strong> <span>days until the CRA applies in full</span></h2>
+            <p data-i18n="meta_3">Applies to small companies too</p>
+          </div>
+          <div class="tl-line" aria-hidden="true"><i id="dlFill"></i><b class="tl-point" style="--at:58.4"></b><b class="tl-today"></b><b class="tl-point is-end" style="--at:100"></b></div>
+          <ol class="tl-marks">
+            <li>The CRA enters into force on 10 December 2024</li>
+            <li class="is-on" data-i18n="hero_badge">Article 14 reporting applies since 11 September 2026</li>
+            <li data-i18n="stat_countdown_sub">Every obligation and the CE marking from 11 December 2027</li>
+          </ol>
+        </section>
 
         <div class="ov-grid">
           <section class="ov-card kev-feed" aria-labelledby="kevFeedTitle">
             <header class="ov-card-head">
               <div>
                 <h3 id="kevFeedTitle" data-fx="kevTitle">Newly exploited vulnerabilities</h3>
-                <p class="muted small"><span id="kevTotalStat" class="mono">—</span> <span data-fx="kevTracked">tracked</span> · <span id="kevUpdatedStat" data-i18n="stat_kev_sub">Syncs daily 06:00 UTC</span></p>
+                <p class="muted small"><strong id="kevTotalStat">—</strong> <span data-fx="kevTracked">tracked</span> <span class="kev-src" id="kevUpdatedStat" data-i18n="stat_kev_sub">Source: CISA KEV</span></p>
               </div>
               <button type="button" class="btn btn-ghost btn-sm" id="kevViewAll" data-fx="viewAll">View all</button>
             </header>
             <div id="fxKevFeed" class="kev-list" aria-live="polite"></div>
           </section>
 
-          <section class="ov-card how" aria-labelledby="howTitle">
-            <header class="ov-card-head"><h3 id="howTitle" data-fx="howTitle">How it works</h3></header>
-            <ol class="how-list">
-              <li><span class="step-idx mono">1</span><div><strong data-i18n="s1_t">Drop lockfile or GitHub URL</strong><small data-i18n="s1_d">Hashed locally with SHA-256. Source never leaves your device.</small></div></li>
-              <li><span class="step-idx mono">2</span><div><strong data-i18n="s2_t">Cross-check OSV &amp; CISA KEV</strong><small data-i18n="s2_d">CVSS severity, exact patched versions, and 24h Art. 14 flags.</small></div></li>
-              <li><span class="step-idx mono">3</span><div><strong data-i18n="s3_t">Export SBOM &amp; prepare evidence</strong><small data-i18n="s3_d">Export CycloneDX 1.6 SBOM and diagnostic JSON free, or continue in the €39 offline Pro Kit (OpenVEX, Word, Excel &amp; Annex VII/V).</small></div></li>
-            </ol>
+          <section class="ov-card home-flow" aria-labelledby="flowTitle">
+            <header class="ov-card-head"><h3 id="flowTitle" data-fx="archTitle">What leaves your browser</h3></header>
+            <div id="homeFlow"></div>
+            <p class="muted small" data-fx="archSub">Your file is read here.</p>
+            <details class="ov-privacy">
+              <summary>What is sent and what is not</summary>
+              <p class="ov-privacy-note muted small">Connected mode sends package names, ecosystems and versions to api.osv.dev and the CVE IDs found to api.first.org. Scanning a GitHub repository also reads its public manifests. The files themselves are never uploaded. Strictly Local mode makes 0 external requests.</p>
+            </details>
           </section>
         </div>
       </div>
@@ -171,100 +196,83 @@
       <div class="container">
         <div class="section-head-row">
           <div>
-            <h2 data-i18n="scanner_title">SBOM &amp; Vulnerability Scanner</h2>
+            <h2 data-i18n="scanner_title">SBOM and vulnerability scanner</h2>
           </div>
         </div>
 
         <div class="surface-card">
           <div class="dropzone" id="dropzone">
-            <input type="file" id="fileInput" accept=".json,.txt,.mod,.lock,.xml" multiple hidden>
+            <input type="file" id="fileInput" accept=".json,.jsonld,.txt,.mod,.lock,.xml,.yaml,.yml,.lockfile,.csproj,.fsproj,.vbproj,.props,.toml,.config,.resolved,.spdx,.py" multiple hidden>
             <div class="drop-icon" aria-hidden="true">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             </div>
-            <p class="drop-title" data-i18n="drop_title">Drop a dependency manifest or SBOM here</p>
-            <p class="drop-hint" data-fx="fmtLine">Supports npm, PyPI, Go, Rust, PHP, Java and Ruby lockfiles · CycloneDX · SPDX</p>
+            <p class="drop-title" data-i18n="drop_title">Drop your project folder, a dependency file or an SBOM here</p>
+            <p class="drop-hint" data-fx="fmtLine">Supports npm, PyPI, Go, Rust, PHP, Java, .NET, Ruby, Dart, Elixir, Swift and C/C++ lockfiles, plus CycloneDX and SPDX</p>
+            <details class="fmt-more">
+            <summary>See all supported files</summary>
             <ul class="fmt-chips" aria-label="Formats">
-              <li>package-lock.json</li><li>package.json</li><li>requirements.txt</li><li>poetry.lock</li><li>go.mod</li><li>Cargo.lock</li><li>composer.lock</li><li>pom.xml</li><li>Gemfile.lock</li><li>CycloneDX · SPDX</li>
+              <li>package-lock.json</li><li>yarn.lock</li><li>pnpm-lock.yaml</li><li>bun.lock</li><li>deno.lock</li><li>package.json</li><li>requirements.txt</li><li>poetry.lock</li><li>uv.lock</li><li>pdm.lock</li><li>pylock.toml</li><li>Pipfile.lock</li><li>go.mod</li><li>Cargo.lock</li><li>composer.lock</li><li>pom.xml</li><li>gradle.lockfile</li><li>packages.lock.json</li><li>.deps.json</li><li>.csproj</li><li>packages.config</li><li>Directory.Packages.props</li><li>Gemfile.lock</li><li>pubspec.lock</li><li>mix.lock</li><li>Package.resolved</li><li>renv.lock</li><li>libs.versions.toml</li><li>conan.lock</li><li>conanfile.txt</li><li>conanfile.py</li><li>vcpkg.json</li><li>vcpkg status</li><li>CycloneDX · SPDX</li><li>Syft</li><li>Trivy</li>
             </ul>
+            </details>
             <div class="cta-row center">
-              <button type="button" class="btn btn-white btn-sm" id="browseBtn" data-i18n="btn_choose">Select File</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="demoBtn" data-i18n="btn_demo_npm">Load npm Demo</button>
-              <button type="button" class="btn btn-danger-soft btn-sm" id="demoKevBtn" data-i18n="btn_demo_kev">Simulate Log4j Art. 14 Alert</button>
+              <button type="button" class="btn btn-white btn-sm" id="browseBtn" data-i18n="btn_choose">Choose file</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="folderBtn">Choose folder</button>
+              <input type="file" id="folderInput" webkitdirectory multiple hidden>
+            </div>
+            <div class="demo-row">
+              <span>No file at hand?</span>
+              <button type="button" class="link-btn" id="demoBtn" data-i18n="btn_demo_npm">Load npm demo</button>
+              <button type="button" class="link-btn" id="demoKevBtn" data-i18n="btn_demo_kev">Simulate a Log4j alert</button>
             </div>
             <div class="gh-scan-bar">
               <div class="input-with-icon">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                <input type="text" id="ghRepoInput" class="input" data-i18n-placeholder="ph_github" placeholder="Scan any public GitHub repo (e.g. expressjs/express)">
+                <input type="text" id="ghRepoInput" class="input" aria-labelledby="ghScanBtn" data-i18n-placeholder="ph_github" placeholder="GitHub: expressjs/express">
               </div>
-              <button type="button" class="btn btn-secondary btn-sm" id="ghScanBtn" data-i18n="btn_scan_repo">Scan Repo</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="ghScanBtn" data-i18n="btn_scan_repo">Scan repository</button>
+            </div>
+          </div>
+
+          <details class="private-names">
+            <summary>Private packages</summary>
+            <label for="privateNames">Names that must not leave this browser</label>
+            <input type="text" id="privateNames" class="input" placeholder="@acme/*, com.acme.*" aria-describedby="privateNamesHint" autocomplete="off" autocapitalize="off" spellcheck="false">
+            <p id="privateNamesHint">Separate them with commas and use * for any text. They still appear in the SBOM, but they are not checked for known vulnerabilities. The list is saved only in this browser and applies from the next scan.</p>
+          </details>
+
+          <div id="firstQueryBox" class="first-query hidden" role="region" aria-labelledby="firstQueryTitle" tabindex="-1">
+            <h3 id="firstQueryTitle">Before the first check</h3>
+            <p>To find known vulnerabilities, this page sends the package names, ecosystems and versions in your file to OSV.dev, the public database run by Google, and the CVE IDs found to FIRST.org. The file itself stays in this browser.</p>
+            <p>If only some names are confidential, list them under “Private packages” and they will not be sent. If all of them are, stay offline: you still get the SBOM and the licence review, but known vulnerabilities are not checked. You can change this at any time with the mode button at the top of the page.</p>
+            <div class="cta-row">
+              <button type="button" class="btn btn-white btn-sm" id="firstQueryOnlineBtn">Check with OSV.dev</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="firstQueryOfflineBtn">Stay offline</button>
             </div>
           </div>
 
           <div class="scan-status-row">
-            <div id="scanStatus" class="status-bar hidden"></div>
+            <div class="scan-live" role="status"><div id="scanStatus" class="status-bar hidden"></div><p id="scanDone" class="sr-only"></p></div>
             <button type="button" id="cancelScanBtn" class="btn btn-danger-soft btn-sm hidden">Cancel scan</button>
           </div>
 
           <div id="scanResults" class="results hidden">
-            <div class="hash-bar mono">
-              <span><strong>MANIFEST</strong> <code id="scannedFileName">-</code></span>
-              <span><strong>SHA-256</strong> <code id="scannedFileHash">-</code></span>
-            </div>
-
-            <div class="dashboard-row">
-              <div class="gauge-card">
-                <svg class="gauge-svg" viewBox="0 0 120 120" aria-hidden="true">
-                  <circle class="gauge-bg" cx="60" cy="60" r="50"/>
-                  <circle id="gaugeRing" class="gauge-ring" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"/>
-                </svg>
-                <div class="gauge-label">
-                  <strong id="scoreValue" class="mono">--</strong>
-                  <span data-i18n="kpi_score">CRA SCORE</span>
-                </div>
-              </div>
-              <div class="kpi-grid">
-                <div class="metric-pill"><span data-i18n="kpi_deps">Dependencies</span><strong id="depCount" class="mono">0</strong></div>
-                <div class="metric-pill"><span data-i18n="kpi_vulns">Total Advisories</span><strong id="vulnCount" class="mono">0</strong></div>
-                <div class="metric-pill warn"><span data-i18n="kpi_crithigh">Critical / High</span><strong id="critHighCount" class="mono">0</strong></div>
-                <div class="metric-pill danger"><span data-i18n="kpi_kev">KEV (24h Art. 14)</span><strong id="kevHitCount" class="mono">0</strong></div>
-              </div>
-            </div>
-
-            <div id="sevBar" class="sev-bar" aria-label="Severity distribution"></div>
+            <div id="otherProduct" class="other-product hidden"></div>
+            <div id="nextSteps" class="next-steps hidden"></div>
+            <div id="diffBanner" class="diff-bar hidden" tabindex="-1"></div>
             <div id="art14Banner" class="alert-danger hidden"></div>
-
-            <div class="action-toolbar">
-              <button type="button" class="btn btn-white btn-sm" id="downloadSbomBtn">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span data-i18n="btn_dl_sbom">CycloneDX 1.6 (Free)</span>
-              </button>
-              <button type="button" class="btn btn-secondary btn-sm" id="exportHandoffBtn" data-i18n="btn_handoff">Export for Pro (.json)</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="downloadVexBtn" data-i18n="btn_dl_vex">OpenVEX Preview · PRO</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="downloadCsvBtn">CSV Preview · PRO</button>
-              <button type="button" class="btn btn-secondary btn-sm" id="printReportBtn" data-i18n="btn_dl_pdf">Sample PDF · PRO</button>
-              <a class="btn btn-emerald btn-sm" href="#pro-kit" data-goto-view="view-pricing" data-i18n="btn_fix_gaps">Resolve Annex VII &amp; Art. 14 Gaps (€39)</a>
-            </div>
-            <div id="freeProPreviewBox" class="surface-card hidden" style="margin:0.75rem 0;padding:0.9rem"></div>
-            <div id="proContextRec" class="pro-rec-box hidden" style="margin:0.75rem 0"></div>
-
-            <div id="diffBanner" class="diff-bar hidden"></div>
-            <div id="fixCmdBox" class="fix-cmd-bar hidden">
-              <div class="fix-cmd-head">
-                <span class="mono-tag">REMEDIATION COMMAND</span>
-                <button type="button" class="btn btn-ghost btn-sm" id="copyFixCmdBtn">Copy</button>
-              </div>
-              <pre id="fixCmdText" class="mono"></pre>
-            </div>
-
-            <div id="gapChips" class="gap-chips"></div>
+            <div id="scanNotes" class="scan-notes hidden"></div>
+            <section id="riskMap" class="risk-map hidden">
+              <div id="pkgMap" class="viz-card"></div>
+              <div id="urgMap" class="viz-card"></div>
+              <div id="orgMap" class="viz-card" style="display:none"></div>
+            </section>
 
             <div class="table-card">
               <div class="table-head-bar">
-                <h3 data-i18n="tbl_vuln_title">Vulnerability &amp; Patch Intelligence</h3>
-                <span class="muted small mono">OSV.dev + CISA KEV + OpenVEX Triage</span>
+                <h3 data-i18n="tbl_vuln_title">Findings and fixed versions</h3>
               </div>
               <div class="table-wrap">
-                <table>
+                <table role="table">
                   <thead>
                     <tr>
                       <th data-i18n="th_pkg">Package</th>
@@ -276,12 +284,73 @@
                       <th>VEX Triage</th>
                     </tr>
                   </thead>
-                  <tbody id="vulnTableBody"></tbody>
+                  <tbody id="vulnTableBody" role="rowgroup"></tbody>
                 </table>
               </div>
               <div id="vulnPager" class="table-pager hidden" style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;padding:0.65rem 0.9rem;border-top:1px solid var(--line);flex-wrap:wrap"></div>
             </div>
+            <div id="fixCmdBox" class="fix-cmd-bar hidden">
+              <div class="fix-cmd-head">
+                <h3>Commands to apply the plan</h3>
+                <button type="button" class="btn btn-ghost btn-sm" id="copyFixCmdBtn">Copy</button>
+              </div>
+              <pre id="fixCmdText" class="mono" tabindex="0"></pre>
+            </div>
+
+            <section id="namesBox" class="names-box hidden" aria-labelledby="namesHead"></section>
+            <section id="vexBox" class="names-box vex-box hidden" aria-labelledby="vexHead"></section>
+            <details id="upkeepBox" class="sbom-check hidden" open></details>
+            <details id="licenceBox" class="sbom-check hidden"></details>
+            <details id="scanFigures" class="scan-figures">
+            <summary>Scan figures and coverage</summary>
+            <div class="hash-bar">
+              <span><strong>File</strong> <code id="scannedFileName" translate="no">-</code></span>
+              <span><strong>SHA-256</strong> <code id="scannedFileHash">-</code></span>
+            </div>
+            <p id="scannedFiles" class="files-read hidden"></p>
+
+            <div class="dashboard-row">
+              <div class="gauge-card">
+                <svg class="gauge-svg" viewBox="0 0 120 120" aria-hidden="true">
+                  <circle class="gauge-bg" cx="60" cy="60" r="50"/>
+                  <circle id="gaugeRing" class="gauge-ring" cx="60" cy="60" r="50" stroke-dasharray="314" stroke-dashoffset="314"/>
+                </svg>
+                <div class="gauge-label">
+                  <strong id="scoreValue" class="mono">--</strong>
+                  <span data-i18n="kpi_score">Dependency score</span>
+                </div>
+              </div>
+              <div class="kpi-grid">
+                <div class="metric-pill"><span data-i18n="kpi_deps">Dependencies</span><strong id="depCount" class="mono">0</strong></div>
+                <div class="metric-pill"><span data-i18n="kpi_vulns">Total Advisories</span><strong id="vulnCount" class="mono">0</strong></div>
+                <div class="metric-pill warn"><span data-i18n="kpi_crithigh">Critical / High</span><strong id="critHighCount" class="mono">0</strong></div>
+                <div class="metric-pill danger"><span data-i18n="kpi_kev">Known exploited (KEV)</span><strong id="kevHitCount" class="mono">0</strong></div>
+              </div>
+            </div>
+
+            </details>
+
+            <div id="resFiles" class="action-toolbar">
+              <button type="button" class="btn btn-white btn-sm" id="downloadSbomBtn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                <span data-i18n="btn_dl_sbom">CycloneDX 1.6</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" id="exportHandoffBtn" data-i18n="btn_handoff">Save scan for the Pro Kit (.json)</button>
+            <div id="gapChips" class="gap-chips"></div>
+            </div>
+
+            <div class="pro-block">
+              <div id="proContextRec" class="hidden"></div>
+              <div class="pro-block-samples">
+                <button type="button" class="btn btn-secondary btn-sm" id="downloadVexBtn" data-i18n="btn_dl_vex">OpenVEX Preview (Pro)</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="downloadCsvBtn">CSV Preview (Pro)</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="printReportBtn" data-i18n="btn_dl_pdf">Sample PDF (Pro)</button>
+              </div>
+              <div id="freeProPreviewBox" class="hidden" tabindex="-1"></div>
+            </div>
           </div>
+
+          <div id="sbomCheck" class="sbom-check hidden"></div>
 
           <div id="historyBox" class="history-box hidden">
             <div class="table-head-bar">
@@ -289,6 +358,8 @@
               <button type="button" class="btn btn-ghost btn-sm" id="clearHistoryBtn">Clear History</button>
             </div>
             <div id="historyList" class="history-list"></div>
+            <p id="historyHint" class="muted small">“Check again” looks for new advisories in the same package list, without choosing the file again. The list is saved only in this browser.</p>
+            <p class="history-reminder"><button type="button" class="btn btn-secondary btn-sm" id="reminderBtn">Weekly reminder for your calendar</button> <span class="muted small">Downloads an .ics file for Outlook, Google Calendar or Apple Calendar. You can change the day or delete it there.</span></p>
           </div>
         </div>
       </div>
@@ -298,32 +369,23 @@
       <div class="container">
         <div class="section-head-row">
           <div>
-            <h2 data-i18n="ws_title">Regulatory Intelligence &amp; Generators</h2>
+            <h2 id="wsTitle" data-fx="gReport">Report</h2>
           </div>
         </div>
 
-        <div class="tabs-header" role="tablist">
-          <button type="button" class="tab-btn active" data-tab="tab-kev" data-i18n="tab_kev">Art. 14 KEV Tracker</button>
-          <button type="button" class="tab-btn" data-tab="tab-wizard">CRA Readiness Wizard</button>
-          <button type="button" class="tab-btn" data-tab="tab-evidence">Evidence Center</button>
-          <button type="button" class="tab-btn" data-tab="tab-report">Boardroom Report</button>
-          <button type="button" class="tab-btn" data-tab="tab-classifier" data-i18n="tab_class">CRA Classifier</button>
-          <button type="button" class="tab-btn" data-tab="tab-diff">SBOM Diff</button>
-          <button type="button" class="tab-btn" data-tab="tab-checklist">Annex I Checklist</button>
-          <button type="button" class="tab-btn" data-tab="tab-preview" data-i18n="tab_prev">Annex V Preview</button>
-          <button type="button" class="tab-btn" data-tab="tab-guides" data-i18n="tab_guides">31 Guides</button>
-        </div>
-
         <div id="tab-kev" class="surface-card tab-panel active">
+          <section id="kevMine" class="kev-mine hidden" aria-live="polite"></section>
+          <div id="kevChart" class="kev-chart"></div>
           <div class="filter-bar">
             <input type="search" id="kevSearch" class="input" data-i18n-placeholder="ph_kev_search" placeholder="Search 1,800+ actively exploited CVEs (e.g. Chrome, OpenSSL, Linux, Log4j, PHP)...">
             <label class="checkbox-label">
               <input type="checkbox" id="kevRansomOnly">
-              <span data-i18n="chk_ransom">Known Ransomware Only</span>
+              <span data-i18n="chk_ransom">Known ransomware only</span>
             </label>
           </div>
-          <div class="table-wrap">
-            <table>
+          <p id="kevShown" class="muted small" role="status"></p>
+          <div class="table-wrap kev-table">
+            <table role="table">
               <thead>
                 <tr>
                   <th data-i18n="th_cve">CVE ID</th>
@@ -333,7 +395,7 @@
                   <th data-i18n="th_ransom">Ransomware</th>
                 </tr>
               </thead>
-              <tbody id="kevTableBody">
+              <tbody id="kevTableBody" role="rowgroup">
                 <tr><td colspan="5" class="muted">Loading daily KEV dataset...</td></tr>
               </tbody>
             </table>
@@ -341,10 +403,9 @@
         </div>
 
         <div id="tab-wizard" class="surface-card tab-panel">
-          <h3>Guided EU CRA Readiness Wizard (Deterministic Rules — EUR-Lex 2024/2847)</h3>
+          <h3>What the CRA asks of your product</h3>
           <div class="wiz-grid">
             <div class="form-group"><label for="wizCompanyType">Organization Type</label><select id="wizCompanyType" class="input"><option value="micro">Micro-enterprise (&lt;10 staff)</option><option value="sme" selected>SME (10–249 staff)</option><option value="enterprise">Large Enterprise (250+)</option><option value="solo">Indie / Solo Maker</option></select></div>
-            <div class="form-group"><label for="wizCountry">Primary Country</label><input id="wizCountry" class="input" value="Spain / EU"></div>
             <div class="form-group"><label for="wizProdType">Product Category</label><select id="wizProdType" class="input"><option value="default">Default (General software)</option><option value="class1">Important Class I (Annex III)</option><option value="class2">Important Class II (Annex III)</option><option value="critical">Critical (Annex IV)</option></select></div>
             <div class="form-group"><label for="wizDistModel">Distribution Model</label><select id="wizDistModel" class="input"><option value="commercial">Commercial (Paid / Freemium / Monetized)</option><option value="b2b_oem">B2B / OEM Component</option><option value="foss_noncommercial">Pure Non-Commercial Open Source</option></select></div>
             <div class="form-group"><label for="wizEuMarket">Placed on EU Market?</label><select id="wizEuMarket" class="input"><option value="yes">Yes (EU customers / distribution)</option><option value="no">No (Outside EU only)</option></select></div>
@@ -358,13 +419,18 @@
 
         <div id="tab-evidence" class="surface-card tab-panel">
           <div class="ev-toolbar">
-            <select id="evProjectSelect" class="input" style="max-width:280px" aria-label="Select Project"></select>
+            <select id="evProjectSelect" class="input" aria-label="Select Project"></select>
             <button type="button" class="btn btn-white btn-sm" id="evNewProjectBtn">+ New Product</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="evExportBtn">Export Backup (.json)</button>
-            <label class="btn btn-secondary btn-sm" style="cursor:pointer">Import Backup<input type="file" id="evImportFile" accept=".json" hidden></label>
-            <span id="evCoverageBadge" class="mono-tag">Evidence Coverage: 0/7 (0%)</span>
+            <span class="ev-files">
+              <button type="button" class="btn btn-secondary btn-sm" id="evExportBtn">Export Backup (.json)</button>
+              <label class="btn btn-secondary btn-sm" style="cursor:pointer">Import Backup<input type="file" id="evImportFile" accept=".json" hidden></label>
+            </span>
           </div>
-          <div class="ev-prog" aria-hidden="true"><i id="evProgFill"></i></div>
+          <div class="ev-prog">
+            <strong id="evCoverageBadge">Evidence Coverage: 0/7 (0%)</strong>
+            <div id="evSegs" class="segs"></div>
+            <div id="evLegend" class="viz-legend ev-legend"></div>
+          </div>
           <div class="wiz-grid">
             <div class="form-group"><label for="evName">Product Name</label><input id="evName" class="input"></div>
             <div class="form-group"><label for="evVersion">Version</label><input id="evVersion" class="input"></div>
@@ -372,28 +438,31 @@
             <div class="form-group"><label for="evOwner">Internal Owner</label><input id="evOwner" class="input"></div>
             <div class="form-group"><label for="evReviewDate">Next Review Date</label><input id="evReviewDate" type="date" class="input"></div>
           </div>
-          <button type="button" class="btn btn-secondary btn-sm" id="evSaveMetaBtn" style="margin-bottom:1rem">Save Product Metadata</button>
+          <div class="ev-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="evSaveMetaBtn">Save Product Metadata</button>
+            <button type="button" class="btn btn-danger-soft btn-sm" id="evDeleteProjectBtn">Delete This Product</button>
+          </div>
           <div id="evReqList"></div>
         </div>
 
         <div id="tab-report" class="surface-card tab-panel">
-          <h3>Sample Professional Executive PDF (Pro Kit Preview)</h3>
-          <p class="muted small">Preview the executive CRA readiness PDF layout included in the €39 Pro Offline Workstation. Full customizable PDF reports with your company logo, consolidated Annex VII/V Word (.docx), and 4-sheet Excel (.xlsx) run 100% offline in the Pro Kit.</p>
+          <h3>Sample PDF report (Pro Kit)</h3>
+          <p class="muted small">This is the PDF report the Pro Kit (€39) produces. The kit also creates, offline, a Word file (.docx) with Annexes VII and V and an Excel file (.xlsx) with 4 sheets.</p>
           <div id="repContextPreview" class="rep-ctx-card"></div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem">
-            <button type="button" class="btn btn-white btn-sm" id="generateBoardReportBtn" data-i18n="btn_sample_pdf">Open Sample Professional PDF (Fictional)</button>
-            <a class="btn btn-emerald btn-sm" href="#pro-kit" data-goto-view="view-pricing" data-i18n="btn_buy_pro">Download Pro Kit v5.24 — €39</a>
+            <button type="button" class="btn btn-white btn-sm" id="generateBoardReportBtn" data-i18n="btn_sample_pdf">Open the sample PDF (fictional data)</button>
+            <a class="btn btn-secondary btn-sm" href="#pro-kit" data-goto-view="view-pricing" data-i18n="btn_buy_pro">Buy Pro Kit — €39</a>
           </div>
         </div>
 
         <div id="tab-classifier" class="surface-card tab-panel">
           <div class="form-group">
-            <label for="prodType" data-i18n="lbl_prod_cat">Product Category (Regulation (EU) 2024/2847 Annex III &amp; IV)</label>
+            <label for="prodType" data-i18n="lbl_prod_cat">Product category (Regulation (EU) 2024/2847, Annexes III and IV)</label>
             <select id="prodType" class="input">
-              <option value="default" data-i18n="opt_default">General Commercial Software / SaaS Client / Plugin / App (Default Category)</option>
-              <option value="class1" data-i18n="opt_class1">Annex III Class I (Browsers, VPNs, password managers, SIEM, OS, routers)</option>
-              <option value="class2" data-i18n="opt_class2">Annex III Class II (Hypervisors, container runtimes, firewalls, IDS/IPS)</option>
-              <option value="critical" data-i18n="opt_critical">Annex IV Critical (HSMs, smartcards, smart meter gateways)</option>
+              <option value="default" data-i18n="opt_default">Any other software or app (default category)</option>
+              <option value="class1" data-i18n="opt_class1">Class I, Annex III (browsers, VPNs, password managers, SIEM, operating systems, routers)</option>
+              <option value="class2" data-i18n="opt_class2">Class II, Annex III (hypervisors, container runtimes, firewalls, IDS/IPS)</option>
+              <option value="critical" data-i18n="opt_critical">Critical, Annex IV (hardware with security boxes, smartcards, smart meter gateways)</option>
             </select>
           </div>
           <div class="form-group">
@@ -408,25 +477,19 @@
         <div id="tab-diff" class="surface-card tab-panel">
           <div class="preview-grid">
             <div>
-              <div class="form-group">
-                <label for="diffOldFile">Previous Release Manifest / SBOM (Baseline)</label>
-                <input type="file" id="diffOldFile" class="input" accept=".json,.txt,.mod,.lock,.xml">
-              </div>
-              <div class="form-group">
-                <label for="diffNewFile">New Release Manifest / SBOM (Target)</label>
-                <input type="file" id="diffNewFile" class="input" accept=".json,.txt,.mod,.lock,.xml">
-              </div>
-              <button type="button" class="btn btn-white btn-sm" id="runDiffBtn">Compare Releases</button>
+              <h3>Compare two releases</h3>
+              <p>This is an example with fictional data. In the Pro Kit you load two of your own manifests or SBOMs, offline, and get what was added, removed, upgraded or downgraded for your Annex VII file.</p>
+              <a class="btn btn-secondary btn-sm" data-lock href="#pro-kit" data-goto-view="view-pricing" data-i18n="hero_cta_pro">See the Pro Kit — €39</a>
             </div>
             <div>
-              <pre id="diffOutput" class="code-preview mono">Select two manifests or CycloneDX SBOMs to compute Added, Removed, and Upgraded dependencies for your CRA Annex VII release changelog.</pre>
+              <div id="diffOutput" class="dif"></div>
             </div>
           </div>
         </div>
 
         <div id="tab-checklist" class="surface-card tab-panel">
           <div class="table-head-bar" style="padding:0 0 0.85rem;margin-bottom:0.85rem">
-            <h3>EU CRA Annex I Readiness Self-Audit (Auto-Saved)</h3>
+            <h3>Annex I checklist (saved automatically)</h3>
             <strong id="checklistScore" class="mono-tag">0 / 10 (0%)</strong>
           </div>
           <div id="annexIChecklist" class="checklist-grid"></div>
@@ -435,48 +498,64 @@
         <div id="tab-preview" class="surface-card tab-panel">
           <div class="preview-grid">
             <div>
-              <div class="form-group"><label for="pvCompany" data-i18n="lbl_company">Manufacturer Legal Name</label><input id="pvCompany" class="input" value="Acme Software S.L."></div>
-              <div class="form-group"><label for="pvProduct" data-i18n="lbl_product">Product &amp; Version</label><input id="pvProduct" class="input" value="AcmeCloud Agent v2.4.0"></div>
-              <div class="form-group"><label for="pvSupport" data-i18n="lbl_support">Security Support End Date</label><input id="pvSupport" type="date" class="input" value="2031-12-31"></div>
-              <a class="btn btn-white full" href="#view-pricing" data-goto-view="view-pricing" data-i18n="btn_unlock_gen">Unlock Full Offline Generator — €39</a>
+              <div class="form-group"><label for="pvCompany" data-i18n="lbl_company">Manufacturer Legal Name</label><input id="pvCompany" class="input"></div>
+              <div class="form-group"><label for="pvProduct" data-i18n="lbl_product">Product and Version</label><input id="pvProduct" class="input"></div>
+              <div class="form-group"><label for="pvSupport" data-i18n="lbl_support">Security Support End Date</label><input id="pvSupport" type="date" class="input"></div>
+              <a class="btn btn-white full" data-lock href="#view-pricing" data-goto-view="view-pricing" data-i18n="btn_unlock_gen">See the full generator — €39</a>
             </div>
-            <div><pre id="annexVPreview" class="code-preview mono"></pre></div>
+            <div><pre id="annexVPreview" class="doc-page"></pre></div>
           </div>
         </div>
 
         <div id="tab-guides" class="surface-card tab-panel">
           <div class="guides-grid">
-            <a class="guide-link" href="guides/npm-cra-sbom-compliance.html"><span>Node.js / npm CRA SBOM</span><span class="mono-tag">EN</span></a>
-            <a class="guide-link" href="guides/python-pypi-cra-sbom-compliance.html"><span>Python / PyPI CRA Guide</span><span class="mono-tag">EN</span></a>
-            <a class="guide-link" href="guides/java-maven-pom-xml-cra-sbom.html"><span>Java / Maven pom.xml CRA</span><span class="mono-tag">EN</span></a>
-            <a class="guide-link" href="guides/go-rust-php-cra-compliance.html"><span>Go, Rust &amp; PHP CRA Guide</span><span class="mono-tag">EN</span></a>
-            <a class="guide-link" href="guides/openvex-eu-cra-vulnerability-evidence.html"><span>OpenVEX &amp; EU CRA Evidence</span><span class="mono-tag">EN</span></a>
-            <a class="guide-link" href="guides/wordpress-shopify-plugin-cra-compliance.html"><span>WordPress &amp; Shopify Plugins</span><span class="mono-tag">EN</span></a>
-            <a class="guide-link" href="guides/article-14-enisa-24h-reporting.html"><span>Art. 14: 24h ENISA Playbook</span><span class="mono-tag">EN</span></a>
-            <a class="guide-link" href="guides/eu-cra-deadlines-penalties-2026-2027.html"><span>CRA Deadlines &amp; Penalties</span><span class="mono-tag">EN</span></a>
-            <a class="guide-link" href="guides/guia-cra-espana-pymes-software.html"><span>Guía CRA Pymes España</span><span class="mono-tag">ES</span></a>
-            <a class="guide-link" href="guides/cra-leitfaden-kmu-deutschland.html"><span>CRA Leitfaden KMU</span><span class="mono-tag">DE</span></a>
-            <a class="guide-link" href="guides/guide-cra-pme-logiciel-france.html"><span>Guide CRA PME Logiciel</span><span class="mono-tag">FR</span></a>
-            <a class="guide-link" href="guides/guida-cra-pmi-software-italia.html"><span>Guida CRA PMI Italia</span><span class="mono-tag">IT</span></a>
-            <a class="guide-link" href="guides/cra-gids-mkb-software-nederland.html"><span>CRA Gids MKB Nederland</span><span class="mono-tag">NL</span></a>
-            <a class="guide-link" href="guides/nextjs-react-typescript-cra-sbom.html"><span>Next.js / React / TypeScript CRA SBOM</span><span class="mono-tag">EN</span></a>
-            <a class="guide-link" href="guides/django-fastapi-python-cra-compliance.html"><span>Django &amp; FastAPI Python CRA</span><span class="mono-tag">EN</span></a>
-            <a class="guide-link" href="guides/spring-boot-java-cra-sbom-guide.html"><span>Spring Boot Java CRA SBOM</span><span class="mono-tag">EN</span></a>
-            <a class="guide-link" href="guides/laravel-symfony-php-cra-compliance.html"><span>Laravel &amp; Symfony PHP CRA</span><span class="mono-tag">EN</span></a>
-            <a class="guide-link" href="guides/ruby-rails-gemfile-lock-cra-sbom.html"><span>Ruby on Rails Gemfile.lock CRA</span><span class="mono-tag">EN</span></a>
-            <a class="guide-link" href="guides/cyclonedx-vs-spdx-eu-cra-sbom.html"><span>CycloneDX 1.6 vs. SPDX 2.3 for CRA</span><span class="mono-tag">EN</span></a>
-            <a class="guide-link" href="guides/cra-annex-vii-technical-documentation-checklist.html"><span>Annex VII Technical Documentation</span><span class="mono-tag">EN</span></a>
-            <a class="guide-link" href="guides/anexo-vii-documentacion-tecnica-cra-guia.html"><span>Anexo VII Documentación Técnica CRA</span><span class="mono-tag">ES</span></a>
-            <a class="guide-link" href="guides/anhang-vii-technische-dokumentation-cra.html"><span>Anhang VII Technische Dokumentation</span><span class="mono-tag">DE</span></a>
-            <a class="guide-link" href="guides/annexe-vii-documentation-technique-cra.html"><span>Annexe VII Documentation Technique</span><span class="mono-tag">FR</span></a>
-            <a class="guide-link" href="guides/allegato-vii-documentazione-tecnica-cra.html"><span>Allegato VII Documentazione Tecnica</span><span class="mono-tag">IT</span></a>
-            <a class="guide-link" href="guides/bijlage-vii-technische-documentatie-cra.html"><span>Bijlage VII Technische Documentatie</span><span class="mono-tag">NL</span></a>
-            <a class="guide-link" href="guides/cra-annex-v-eu-declaration-of-conformity.html"><span>Annex V EU Declaration of Conformity</span><span class="mono-tag">EN</span></a>
-            <a class="guide-link" href="guides/anexo-v-declaracion-conformidad-ue-cra.html"><span>Anexo V Declaración UE Conformidad</span><span class="mono-tag">ES</span></a>
-            <a class="guide-link" href="guides/anhang-v-eu-konformitaetserklaerung-cra.html"><span>Anhang V EU-Konformitätserklärung</span><span class="mono-tag">DE</span></a>
-            <a class="guide-link" href="guides/annexe-v-declaration-ue-conformite-cra.html"><span>Annexe V Déclaration UE Conformité</span><span class="mono-tag">FR</span></a>
-            <a class="guide-link" href="guides/allegato-v-dichiarazione-conformita-ue-cra.html"><span>Allegato V Dichiarazione Conformità UE</span><span class="mono-tag">IT</span></a>
-            <a class="guide-link" href="guides/bijlage-v-eu-conformiteitsverklaring-cra.html"><span>Bijlage V EU-Conformiteitsverklaring</span><span class="mono-tag">NL</span></a>
+            <a class="guide-link" href="guides/article-14-enisa-24h-reporting"><span>CRA Article 14: how to report within 24 hours, 72 hours and 14 days</span><span class="mono-tag">EN</span></a>
+            <a class="guide-link" href="guides/cra-annex-vii-technical-documentation-checklist"><span>CRA Annex VII checklist: technical documentation for software</span><span class="mono-tag">EN</span></a>
+            <a class="guide-link" href="guides/cra-annex-v-eu-declaration-of-conformity"><span>CRA Annex V: how to write the EU declaration of conformity</span><span class="mono-tag">EN</span></a>
+            <a class="guide-link" href="guides/eu-cra-deadlines-penalties-2026-2027"><span>CRA dates and fines: what applies now and what applies in December 2027</span><span class="mono-tag">EN</span></a>
+            <a class="guide-link" href="guides/sbom-generation-by-ecosystem"><span>How to generate an SBOM for the CRA, by language</span><span class="mono-tag">EN</span></a>
+            <a class="guide-link" href="guides/openvex-eu-cra-vulnerability-evidence"><span>OpenVEX: how to record that a vulnerability does not affect your product</span><span class="mono-tag">EN</span></a>
+            <a class="guide-link" href="guides/wordpress-shopify-plugin-cra-compliance"><span>Are plugins, apps and SaaS covered by the CRA?</span><span class="mono-tag">EN</span></a>
+            <a class="guide-link" href="guides/guia-cra-espana-pymes-software"><span>Reglamento de Ciberresiliencia (CRA): guía para pymes de software en España</span><span class="mono-tag">ES</span></a>
+            <a class="guide-link" href="guides/articulo-14-notificar-enisa-24-horas-cra"><span>Artículo 14 del CRA: cómo notificar en 24 horas, 72 horas y 14 días</span><span class="mono-tag">ES</span></a>
+            <a class="guide-link" href="guides/anexo-vii-documentacion-tecnica-cra-guia"><span>Anexo VII del CRA: cómo preparar la documentación técnica del software</span><span class="mono-tag">ES</span></a>
+            <a class="guide-link" href="guides/anexo-v-declaracion-conformidad-ue-cra"><span>Anexo V del CRA: cómo redactar la declaración UE de conformidad</span><span class="mono-tag">ES</span></a>
+            <a class="guide-link" href="guides/generar-sbom-por-lenguaje-cra"><span>Cómo generar un SBOM para el CRA según tu lenguaje</span><span class="mono-tag">ES</span></a>
+            <a class="guide-link" href="guides/plugins-apps-saas-cra"><span>Plugins, apps y SaaS: ¿les afecta el CRA?</span><span class="mono-tag">ES</span></a>
+            <a class="guide-link" href="guides/fechas-y-multas-cra-2026-2027"><span>Fechas y multas del CRA: qué se aplica ya y qué llega en diciembre de 2027</span><span class="mono-tag">ES</span></a>
+            <a class="guide-link" href="guides/openvex-justificar-vulnerabilidades-cra"><span>OpenVEX: cómo dejar constancia de que una vulnerabilidad no afecta a tu producto</span><span class="mono-tag">ES</span></a>
+            <a class="guide-link" href="guides/cra-leitfaden-kmu-deutschland"><span>Cyber Resilience Act: Leitfaden für kleine Softwareunternehmen in Deutschland</span><span class="mono-tag">DE</span></a>
+            <a class="guide-link" href="guides/artikel-14-enisa-meldung-24-stunden-cra"><span>CRA Artikel 14: richtig melden in 24 Stunden, 72 Stunden und 14 Tagen</span><span class="mono-tag">DE</span></a>
+            <a class="guide-link" href="guides/anhang-vii-technische-dokumentation-cra"><span>CRA Anhang VII: technische Dokumentation für Software erstellen</span><span class="mono-tag">DE</span></a>
+            <a class="guide-link" href="guides/anhang-v-eu-konformitaetserklaerung-cra"><span>CRA Anhang V: die EU-Konformitätserklärung richtig ausfüllen</span><span class="mono-tag">DE</span></a>
+            <a class="guide-link" href="guides/sbom-erstellen-nach-programmiersprache-cra"><span>SBOM für den CRA erstellen: Befehle je Programmiersprache</span><span class="mono-tag">DE</span></a>
+            <a class="guide-link" href="guides/plugins-apps-saas-cra-pflicht"><span>Plugins, Apps und SaaS: Gilt der CRA dafür?</span><span class="mono-tag">DE</span></a>
+            <a class="guide-link" href="guides/cra-fristen-und-bussgelder-2026-2027"><span>CRA-Fristen und Bußgelder: was schon gilt und was im Dezember 2027 kommt</span><span class="mono-tag">DE</span></a>
+            <a class="guide-link" href="guides/openvex-schwachstellen-begruenden-cra"><span>OpenVEX: festhalten, dass eine Schwachstelle Ihr Produkt nicht betrifft</span><span class="mono-tag">DE</span></a>
+            <a class="guide-link" href="guides/guide-cra-pme-logiciel-france"><span>Cyber Resilience Act : guide pour les PME du logiciel en France</span><span class="mono-tag">FR</span></a>
+            <a class="guide-link" href="guides/article-14-notification-enisa-24-heures-cra"><span>Article 14 du CRA : comment notifier sous 24 heures, 72 heures et 14 jours</span><span class="mono-tag">FR</span></a>
+            <a class="guide-link" href="guides/annexe-vii-documentation-technique-cra"><span>Annexe VII du CRA : préparer la documentation technique d'un logiciel</span><span class="mono-tag">FR</span></a>
+            <a class="guide-link" href="guides/annexe-v-declaration-ue-conformite-cra"><span>Annexe V du CRA : rédiger la déclaration UE de conformité</span><span class="mono-tag">FR</span></a>
+            <a class="guide-link" href="guides/generer-sbom-par-langage-cra"><span>Générer un SBOM pour le CRA selon votre langage</span><span class="mono-tag">FR</span></a>
+            <a class="guide-link" href="guides/plugins-applications-saas-cra"><span>Extensions, applications et SaaS : le CRA s'applique-t-il ?</span><span class="mono-tag">FR</span></a>
+            <a class="guide-link" href="guides/dates-et-amendes-cra-2026-2027"><span>Dates et amendes du CRA : ce qui s'applique déjà et ce qui arrive en décembre 2027</span><span class="mono-tag">FR</span></a>
+            <a class="guide-link" href="guides/openvex-justifier-vulnerabilites-cra"><span>OpenVEX : comment consigner qu'une vulnérabilité ne touche pas votre produit</span><span class="mono-tag">FR</span></a>
+            <a class="guide-link" href="guides/guida-cra-pmi-software-italia"><span>Cyber Resilience Act: guida per le PMI del software in Italia</span><span class="mono-tag">IT</span></a>
+            <a class="guide-link" href="guides/articolo-14-notifica-enisa-24-ore-cra"><span>Articolo 14 del CRA: come notificare entro 24 ore, 72 ore e 14 giorni</span><span class="mono-tag">IT</span></a>
+            <a class="guide-link" href="guides/allegato-vii-documentazione-tecnica-cra"><span>Allegato VII del CRA: preparare la documentazione tecnica del software</span><span class="mono-tag">IT</span></a>
+            <a class="guide-link" href="guides/allegato-v-dichiarazione-conformita-ue-cra"><span>Allegato V del CRA: come redigere la dichiarazione di conformità UE</span><span class="mono-tag">IT</span></a>
+            <a class="guide-link" href="guides/generare-sbom-per-linguaggio-cra"><span>Come generare una SBOM per il CRA nel tuo linguaggio</span><span class="mono-tag">IT</span></a>
+            <a class="guide-link" href="guides/plugin-app-saas-cra"><span>Plugin, app e SaaS: il CRA si applica?</span><span class="mono-tag">IT</span></a>
+            <a class="guide-link" href="guides/date-e-sanzioni-cra-2026-2027"><span>Date e sanzioni del CRA: che cosa si applica già e che cosa arriva a dicembre 2027</span><span class="mono-tag">IT</span></a>
+            <a class="guide-link" href="guides/openvex-giustificare-vulnerabilita-cra"><span>OpenVEX: come registrare che una vulnerabilità non riguarda il tuo prodotto</span><span class="mono-tag">IT</span></a>
+            <a class="guide-link" href="guides/cra-gids-mkb-software-nederland"><span>Cyber Resilience Act: gids voor kleine softwarebedrijven in Nederland</span><span class="mono-tag">NL</span></a>
+            <a class="guide-link" href="guides/artikel-14-melden-enisa-24-uur-cra"><span>Artikel 14 van de CRA: melden binnen 24 uur, 72 uur en 14 dagen</span><span class="mono-tag">NL</span></a>
+            <a class="guide-link" href="guides/bijlage-vii-technische-documentatie-cra"><span>Bijlage VII van de CRA: technische documentatie voor software opstellen</span><span class="mono-tag">NL</span></a>
+            <a class="guide-link" href="guides/bijlage-v-eu-conformiteitsverklaring-cra"><span>Bijlage V van de CRA: de EU-conformiteitsverklaring opstellen</span><span class="mono-tag">NL</span></a>
+            <a class="guide-link" href="guides/sbom-maken-per-programmeertaal-cra"><span>Een SBOM maken voor de CRA, per programmeertaal</span><span class="mono-tag">NL</span></a>
+            <a class="guide-link" href="guides/plugins-apps-saas-cra-regels"><span>Plug-ins, apps en SaaS: vallen ze onder de CRA?</span><span class="mono-tag">NL</span></a>
+            <a class="guide-link" href="guides/cra-data-en-boetes-2026-2027"><span>CRA-data en boetes: wat nu al geldt en wat in december 2027 komt</span><span class="mono-tag">NL</span></a>
+            <a class="guide-link" href="guides/openvex-kwetsbaarheden-onderbouwen-cra"><span>OpenVEX: vastleggen dat een kwetsbaarheid je product niet raakt</span><span class="mono-tag">NL</span></a>
           </div>
         </div>
       </div>
@@ -485,70 +564,81 @@
     <section id="view-pricing" class="section app-view">
       <div class="container">
         <div class="center-text">
-          <h2 data-i18n="pro_title">Free Scanner or €39 Complete Compliance Kit</h2>
-          <p class="muted small" data-i18n="pro_sub">One-time €39 company license via Polar.sh. Zero subscriptions. Offline ZIP bundle with checkout receipt handled by Polar.sh.</p>
+          <h2 data-i18n="pro_title">Free scanner, or the €39 Pro Kit</h2>
+          <p class="muted small" data-i18n="pro_sub">The scanner shows what you have to fix. The kit helps you write it up. One payment per company, no subscription.</p>
+        </div>
+        <div class="surface-card kit-owned" id="kitOwned">
+          <p data-fx="kitOwned">The Pro Kit offer is hidden in this browser.</p>
+          <button type="button" class="btn btn-secondary btn-sm" id="kitBackBtn" data-fx="kitBack">Show the offer again</button>
         </div>
         <div class="pricing-grid">
           <div class="surface-card pricing-card">
-            <span class="tier-label mono" data-i18n="tier_free">OPEN TOOL</span>
-            <h3 data-i18n="card_free_t">Free Web Scanner</h3>
-            <div class="price mono">€0 <span data-i18n="price_forever">forever</span></div>
+            <h3 data-i18n="card_free_t">Web scanner</h3>
+            <div class="price"><b data-i18n="price_free_amt">€0</b> <span data-i18n="price_forever">forever</span></div>
             <ul class="feature-list">
-              <li data-i18n="f1">10 manifest/SBOM formats + 1-click public GitHub scan</li>
-              <li data-i18n="f2">OSV.dev CVSS advisories, license analysis &amp; Strictly Local mode</li>
-              <li data-i18n="f3">CycloneDX 1.6 SBOM export + Free → Pro diagnostic handoff (.json)</li>
-              <li data-i18n="f4">Sample previews of Executive PDF, OpenVEX v0.2 &amp; Annex VII/V</li>
-              <li data-i18n="f5">Daily Art. 14 KEV Tracker, CRA Classifier &amp; Checklist diagnostic</li>
+              <li data-i18n="f1">Reads 37 dependency and SBOM formats, or a public GitHub repository</li>
+              <li data-i18n="f2">Known vulnerabilities and a fix plan: which version to move to and the command to run</li>
+              <li data-i18n="f3">CycloneDX 1.6 SBOM to download, and a scan file that the kit opens</li>
+              <li data-i18n="f4">Versions out of support, licences, and a mode that sends nothing out</li>
+              <li data-i18n="f5">Exploited vulnerabilities (CISA KEV), CRA classification, checklist and a draft for the ENISA portal</li>
             </ul>
-            <a class="btn btn-secondary full" href="#view-scanner" data-goto-view="view-scanner" data-i18n="btn_use_free">Use Free Scanner</a>
+            <a class="btn btn-secondary full" href="#view-scanner" data-goto-view="view-scanner" data-i18n="btn_use_free">Open the scanner</a>
           </div>
           <div class="surface-card pricing-card featured">
-            <span class="tier-label mono featured-tag" data-i18n="tier_pro">COMPLETE SME PACK · V5.24</span>
-            <h3 data-i18n="card_pro_t">CRA Pro Compliance Kit</h3>
-            <div class="price mono">€39 <span data-i18n="price_once">one-time (+ VAT)</span></div>
+            <h3 data-i18n="card_pro_t">Pro Kit: CRA documentation</h3>
+            <div class="price"><b data-i18n="price_pro_amt">€39</b> <span data-i18n="price_once">one-time (+ VAT)</span></div>
             <ul class="feature-list">
-              <li data-i18n="p1">Offline HTML Document Generator: 1 form -> Annex V (8 points), Annex VII, SECURITY.md &amp; OpenVEX</li>
-              <li data-i18n="p2">Multilingual Technical File Suite (EN, ES, DE, FR, IT, NL) + Word (.docx) &amp; 4-Sheet Excel (.xlsx)</li>
-              <li data-i18n="p3">Article 14 ENISA Playbook (24h / 72h / 14d vulns · 1m incidents) &amp; Pro CSV</li>
-              <li data-i18n="p4">Multi-Project Evidence Center, Unlimited History, Offline Diff &amp; Custom Logo PDF</li>
-              <li data-i18n="p5">Zero-Dep Python CLI + Local-First GitHub Action CI + Full Offline Assistant</li>
+              <li data-i18n="p1">One offline form that fills in Annex VII, Annex V, SECURITY.md and OpenVEX</li>
+              <li data-i18n="p2">Editable Word (.docx) and Excel (.xlsx, 4 sheets) in 6 languages</li>
+              <li data-i18n="p3">Article 14 reporting guide: 24 h, 72 h and final report</li>
+              <li data-i18n="p4">Several products, full scan history and version comparison, with your logo on the PDF</li>
+              <li data-i18n="p5">Command-line scanner (Python, no dependencies) and a GitHub Actions workflow</li>
             </ul>
-            <a class="btn btn-white full" id="checkoutBtn" href="https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy_pro">Download Pro Kit v5.24 — €39</a>
-            <button type="button" class="btn btn-secondary full btn-sm" id="openProDemoBtn" style="margin-top:0.5rem" data-i18n="btn_pro_demo">Interactive Pro Demo (Fictional Data)</button>
-            <button type="button" class="btn btn-ghost full btn-sm" id="freeSampleBtn" style="margin-top:0.35rem" data-i18n="btn_free_sample">Download Free 1-Page Sample (Annex VII &amp; V Excerpt)</button>
+            <a class="btn btn-white full" id="checkoutBtn" href="https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy_pro">Buy Pro Kit — €39</a>
+            <button type="button" class="btn btn-secondary full btn-sm" id="openProDemoBtn" style="margin-top:0.5rem" data-i18n="btn_pro_demo">Try the Pro demo (fictional data)</button>
+            <button type="button" class="btn btn-ghost full btn-sm" id="freeSampleBtn" style="margin-top:0.35rem" data-i18n="btn_free_sample">Download a free sample (Annexes VII and V, PDF)</button>
+            <div class="have-kit">
+              <button type="button" class="link-btn" id="haveKitBtn" data-fx="haveKit">I already have the Pro Kit</button>
+              <p class="muted small" data-fx="haveKitNote">This website has no accounts.</p>
+            </div>
           </div>
         </div>
 
         <div class="surface-card cmp-card">
           <div class="cmp-head">
-            <h3 data-i18n="cmp_title">Free Diagnostic vs. €39 Pro Compliance Kit (Outcome Comparison)</h3>
-            <p class="muted small" data-i18n="cmp_sub">Free helps you discover vulnerabilities, check CRA applicability, and export a CycloneDX 1.6 SBOM. Pro (€39 one-time company license, no subscription) imports your diagnostic JSON to generate editable deliverables, CSV, OpenVEX, and offline CI/CD evidence.</p>
+            <h3 data-i18n="cmp_title">What each version includes</h3>
+            <p class="muted small" data-i18n="cmp_sub">The scanner finds the problems. The kit opens the file you export from it and turns it into documents you can edit.</p>
           </div>
           <div class="cmp-wrap">
             <table class="cmp-table">
               <thead>
                 <tr>
-                  <th data-i18n="cmp_th_cap">Outcome / Capability</th>
-                  <th data-i18n="cmp_th_free">Free Web Diagnostic</th>
-                  <th class="cmp-pro-col" data-i18n="cmp_th_pro">Pro Kit (€39 one-time)</th>
+                  <th data-i18n="cmp_th_cap">Feature</th>
+                  <th data-i18n="cmp_th_free">Free scanner</th>
+                  <th class="cmp-pro-col" data-i18n="cmp_th_pro">Pro Kit (€39, one payment)</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td data-i18n="cmp_r1">Dependency Scanner (10 formats), OSV/KEV alerts, License analysis &amp; Strictly Local privacy</td><td><span class="cmp-yes" data-i18n="cmp_yes">Included</span></td><td class="cmp-pro-col"><span class="cmp-yes" data-i18n="cmp_yes">Included</span></td></tr>
-                <tr><td data-i18n="cmp_r2">CRA Classifier, Checklist Diagnostic, Basic Remediation &amp; Basic Assistant</td><td><span class="cmp-yes" data-i18n="cmp_yes">Included</span></td><td class="cmp-pro-col"><span class="cmp-yes" data-i18n="cmp_yes">Included</span></td></tr>
-                <tr><td data-i18n="cmp_r3">CycloneDX 1.6 SBOM export + Free → Pro Diagnostic Handoff (.json)</td><td><span class="cmp-yes" data-i18n="cmp_yes">Included</span></td><td class="cmp-pro-col"><span class="cmp-yes" data-i18n="cmp_yes">Included</span></td></tr>
-                <tr><td data-i18n="cmp_r4">Scan History</td><td data-i18n="cmp_free_hist">Last 3 scans (all prior data exportable)</td><td class="cmp-pro-col"><span class="cmp-yes" data-i18n="cmp_pro_hist">Unlimited · Multi-project</span></td></tr>
-                <tr><td data-i18n="cmp_r5">Version-to-Version Diff, Evidence Center &amp; OpenVEX v0.2</td><td><span class="cmp-no" data-i18n="cmp_free_prev">Preview only</span></td><td class="cmp-pro-col"><span class="cmp-yes" data-i18n="cmp_pro_eng">Full offline engine &amp; export</span></td></tr>
-                <tr><td data-i18n="cmp_r6">Executive PDF with Custom Company Logo &amp; Pro Compliance CSV</td><td><span class="cmp-no" data-i18n="cmp_free_pdf">Sample preview</span></td><td class="cmp-pro-col"><span class="cmp-yes" data-i18n="cmp_pro_pdf">Customizable + Full CSV</span></td></tr>
-                <tr><td data-i18n="cmp_r7">Offline HTML Workstation (6 languages: Annex VII, 8-point Annex V, Word .docx, 4-sheet Excel .xlsx, Full Assistant)</td><td><span class="cmp-no" data-i18n="cmp_free_sample">1-page sample</span></td><td class="cmp-pro-col"><span class="cmp-yes" data-i18n="cmp_pro_bundle">Complete offline bundle</span></td></tr>
-                <tr><td data-i18n="cmp_r8">Zero-Dep Python CLI + Local-First GitHub Action CI (offline default, optional connected OSV/KEV)</td><td><span class="cmp-no">—</span></td><td class="cmp-pro-col"><span class="cmp-yes" data-i18n="cmp_yes">Included</span></td></tr>
-                <tr><td data-i18n="cmp_r9">Delivery, Connectivity &amp; Billing</td><td data-i18n="cmp_free_tier">Browser · Free web tier</td><td class="cmp-pro-col"><strong data-i18n="cmp_pro_bill">€39 once via Polar.sh · Offline ZIP workstation (OSV/KEV CLI optional)</strong></td></tr>
+                <tr><td data-i18n="cmp_r1">Dependency scan, OSV.dev and KEV alerts, licences and local-only mode</td><td><span class="cmp-yes" data-i18n="cmp_yes">Included</span></td><td class="cmp-pro-col"><span class="cmp-yes" data-i18n="cmp_yes">Included</span></td></tr>
+                <tr><td data-i18n="cmp_r2">CRA classification, checklist, fix plan with commands and assistant</td><td><span class="cmp-yes" data-i18n="cmp_yes">Included</span></td><td class="cmp-pro-col"><span class="cmp-yes" data-i18n="cmp_yes">Included</span></td></tr>
+                <tr><td data-i18n="cmp_r3">CycloneDX 1.6 SBOM and scan file (.json)</td><td><span class="cmp-yes" data-i18n="cmp_yes">Included</span></td><td class="cmp-pro-col"><span class="cmp-yes" data-i18n="cmp_yes">Included</span></td></tr>
+                <tr><td data-i18n="cmp_r4">Scan history</td><td data-i18n="cmp_free_hist">Last 3 scans (older data can be exported)</td><td class="cmp-pro-col"><span class="cmp-yes" data-i18n="cmp_pro_hist">Unlimited, for several products</span></td></tr>
+                <tr><td data-i18n="cmp_r5">Version comparison, evidence register and OpenVEX v0.2</td><td><span class="cmp-no" data-i18n="cmp_free_prev">Preview only</span></td><td class="cmp-pro-col"><span class="cmp-yes" data-i18n="cmp_pro_eng">Included</span></td></tr>
+                <tr><td data-i18n="cmp_r6">PDF report with your logo, and compliance CSV</td><td><span class="cmp-no" data-i18n="cmp_free_pdf">Sample</span></td><td class="cmp-pro-col"><span class="cmp-yes" data-i18n="cmp_pro_pdf">Included</span></td></tr>
+                <tr><td data-i18n="cmp_r7">Offline form in 6 languages: Annex VII, Annex V, Word (.docx) and Excel (.xlsx, 4 sheets)</td><td><span class="cmp-no" data-i18n="cmp_free_sample">PDF sample</span></td><td class="cmp-pro-col"><span class="cmp-yes" data-i18n="cmp_pro_bundle">Included</span></td></tr>
+                <tr><td data-i18n="cmp_r8">Command-line scanner (Python) and GitHub Actions workflow</td><td><span class="cmp-no">—</span></td><td class="cmp-pro-col"><span class="cmp-yes" data-i18n="cmp_yes">Included</span></td></tr>
+                <tr><td data-i18n="cmp_r9">Price and delivery</td><td data-i18n="cmp_free_tier">Free, in the browser</td><td class="cmp-pro-col"><strong data-i18n="cmp_pro_bill">€39 once, ZIP download from Polar.sh</strong></td></tr>
               </tbody>
             </table>
           </div>
-          <p class="muted small pricing-scope-note" id="pricingHowNote" data-i18n="pricing_how_body" style="margin-top:0.75rem">How Pro works: One-time €39 company license (zero subscriptions). Checkout, ZIP file delivery, and billing/tax receipts are handled by Polar.sh according to their checkout terms. Open CRA-Document-Generator-Offline.html directly from file:// with 0 internet calls, and import your Free diagnostic (.json) locally without repeating work. Only optional OSV.dev/KEV lookups in the web scanner or connected CLI require internet.</p>
-          <p class="muted small pricing-scope-note" id="pricingTermsNote" data-i18n="pricing_terms_body" style="margin-top:0.5rem">License, consultancies, updates &amp; refunds: €39 covers internal use by one legal entity (company) across its own products. Multi-client agency/consultancy licensing is not yet defined — each client company requires its own license unless agreed separately. Static offline ZIP v5.24 is provided as-is; formal support SLA, future upgrade policy, download recovery, taxes, and refund terms are governed by Polar.sh checkout terms and applicable statutory rules (live checkout flow pending verification before public launch).</p>
-          <p class="muted small pricing-scope-note" id="pricingScopeNote" data-i18n="pricing_scope_note">Scope clarity: The scanner parses 10 manifest/SBOM formats across supported OSV ecosystems (unsupported PURLs or unpinned ranges are inventoried as non-evaluable, not guessed). Fixed-version guidance depends on OSV.dev advisory data (when absent, no upgrade command is invented). In the Pro Kit, the Offline HTML Workstation, DOCX/XLSX exports, and Annex VII templates are in 6 languages (EN/ES/DE/FR/IT/NL); common reference files (Art. 14 playbook, CSV matrices, glossary, CLI) are provided in English.</p>
+          <h4 class="buy-title" data-i18n="buy_title">Before you buy</h4>
+          <dl class="buy-list">
+            <div id="pricingHowNote"><dt data-i18n="buy_how_t">How it works</dt><dd data-i18n="pricing_how_body">You download a ZIP and open one HTML file in your browser. It works offline and imports the diagnostic you exported from the free scanner. Only the optional OSV.dev and KEV lookups need internet.</dd></div>
+            <div id="pricingTermsNote"><dt data-i18n="buy_lic_t">Licence</dt><dd data-i18n="pricing_terms_body">One legal entity, for all of its own products. Agencies and consultancies need one licence for each client company.</dd></div>
+            <div><dt data-i18n="buy_upd_t">Updates and support</dt><dd data-i18n="buy_upd">The price covers the version you download. Future versions and a guaranteed response time are not included.</dd></div>
+            <div><dt data-i18n="buy_ref_t">Payment and refunds</dt><dd data-i18n="buy_ref">Polar.sh handles payment, VAT, the invoice and the download. Refunds follow its terms and your statutory rights.</dd></div>
+            <div id="pricingScopeNote"><dt data-i18n="buy_scope_t">What it does not do</dt><dd data-i18n="pricing_scope_note">It does not certify compliance or replace legal advice. You review and complete every document. The form, the Word and Excel files and the Annex VII template come in 6 languages; the Article 14 guide, CSV files, glossary and command-line tool are in English.</dd></div>
+          </dl>
         </div>
       </div>
     </section>
@@ -560,41 +650,65 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <span class="eyebrow mono" data-i18n="man_eyebrow">QUICK MANUAL</span>
           <h3 id="manualTitle" data-i18n="man_title">How CRAComply Works</h3>
         </div>
         <button type="button" class="btn btn-sm btn-ghost" id="closeManualBtn" aria-label="Close">✕</button>
       </div>
       <div class="manual-body">
         <div class="manual-step">
-          <span class="step-idx mono">01</span>
           <div>
             <strong data-i18n="m1_t">What file do I upload?</strong>
-            <p class="muted small" data-i18n="m1_d">Upload your dependency manifest (package-lock.json, requirements.txt, pom.xml, go.mod, Cargo.lock, composer.lock, etc.) or paste any public GitHub repo like expressjs/express. Files stay 100% in your browser.</p>
+            <p class="muted small" data-i18n="m1_d">Choose your dependency file (package-lock.json, requirements.txt, pom.xml, go.mod, Cargo.lock, composer.lock and others) or paste a public GitHub repository such as expressjs/express. The file is read in your browser and is not uploaded. With several applications, give each one its own product: if a file carries another name, the page tells you and can separate it.</p>
           </div>
         </div>
         <div class="manual-step">
-          <span class="step-idx mono">02</span>
           <div>
             <strong data-i18n="m2_t">How do I read the results?</strong>
-            <p class="muted small" data-i18n="m2_d">CRA Score (0-100): higher is better. Fixed In: exact version to upgrade to. Art. 14 KEV (Red): actively exploited CVE requiring 24-hour notification to ENISA.</p>
+            <dl class="man-terms">
+              <dt data-i18n="m2_t1">Dependency score (0-100)</dt>
+              <dd data-i18n="m2_d1">Higher is better; it only rates known vulnerabilities in your dependencies, not CRA compliance.</dd>
+              <dt data-i18n="m2_t2">Fixed in</dt>
+              <dd data-i18n="m2_d2">The version to upgrade to.</dd>
+              <dt data-i18n="m2_t3">KEV</dt>
+              <dd data-i18n="m2_d3">Attackers are already using this vulnerability. Check whether your product is affected, because Art. 14 sets a 24-hour early warning.</dd>
+              <dt data-i18n="m2_t4">Out of support</dt>
+              <dd data-i18n="m2_d4">A framework version that no longer gets free fixes, even if no advisory shows up today.</dd>
+              <dt data-i18n="m2_t5">What this scan did not cover</dt>
+              <dd data-i18n="m2_d5">What could not be checked, and how to fix it.</dd>
+            </dl>
           </div>
         </div>
         <div class="manual-step">
-          <span class="step-idx mono">03</span>
+          <div>
+            <strong data-i18n="m5_t">What do I do with each finding?</strong>
+            <p class="muted small" data-i18n="m5_d">Not sure whether one affects you? Press “Help me decide” next to it. “Look in my code”, above the fix plan, tells you which of those packages your code imports, and which come with one it imports. Did a supplier send you a VEX file? Add it in the scanner and you will see its answers next to your advisories. Then follow the fix plan from top to bottom. “Which of your dependencies bring the advisories” shows which update clears the most. “Copy as a task” gives you the text for Jira or GitHub, and “Copy a notice for customers” prepares the message for them: fill in the parts in brackets. If a package has no fix, “Copy questions for the maintainer” writes the message to its supplier or maintainer. “Are your packages still maintained?”, further down, finds the ones that have been retired and names their replacement when there is one.</p>
+          </div>
+        </div>
+        <div class="manual-step">
+          <div>
+            <strong data-i18n="m6_t">When do I have to report?</strong>
+            <p class="muted small" data-i18n="m6_d">If attackers are already using a vulnerability that affects your product, open “Article 14 deadline calculator” in the KEV list: it counts the deadlines, and “Prepare the text for the ENISA portal” drafts each step. “Find your country’s CSIRT” opens the contact page of the team that receives your report. A severe incident that affects your product's security has to be reported too. The first warning is due within 24 hours of finding out.</p>
+          </div>
+        </div>
+        <div class="manual-step">
           <div>
             <strong data-i18n="m3_t">What can I export for free?</strong>
-            <p class="muted small" data-i18n="m3_d">CycloneDX 1.6 SBOM (JSON) and Free → Pro Diagnostic Handoff (.json), plus interactive previews of OpenVEX, PDF reports, and Annex VII/V deliverables included in the €39 Pro Kit.</p>
+            <p class="muted small" data-i18n="m3_d">The CycloneDX 1.6 SBOM and the scan file (.json) that the Pro Kit opens. You can also create your security.txt file below the Annex I checklist. OpenVEX, the PDF report and Annexes VII and V are shown as samples.</p>
           </div>
         </div>
         <div class="manual-step">
-          <span class="step-idx mono">04</span>
           <div>
             <strong data-i18n="m4_t">What is inside the €39 Pro Kit ZIP?</strong>
-            <pre class="mini-tree mono">CRAComply-Pro-Kit-v5.24/
-├── CRA-Document-Generator-Offline.html  (1 form -> all docs)
-├── templates/ (en, es, de, fr, it, nl + Risk Matrix CSV + SECURITY.md)
-└── ci-cd/ (cra_audit_cli.py + cra-compliance-ci.yml GitHub Action)</pre>
+            <pre class="mini-tree mono">CRAComply-Pro-Kit/
+├── 00-START-HERE.txt
+├── CRAComply-Pro-Kit.html
+├── en/ es/ de/ fr/ it/ nl/
+│   ├── 11 × .docx
+│   ├── 3 × .xlsx
+│   └── NordicEdge-Collector (.docx, .xlsx)
+└── ci-cd/
+    ├── cra_audit_cli.py
+    └── cra-check.yml</pre>
           </div>
         </div>
       </div>
@@ -609,22 +723,34 @@
   <div id="assistantPanel" class="assistant-panel hidden" role="dialog" aria-label="CRA Compliance Assistant">
     <div class="assistant-head">
       <div>
-        <strong data-i18n="ast_title">CRA Compliance Assistant</strong>
-        <small data-i18n="ast_sub">Local answers · 0% data leaves your browser</small>
+        <strong id="assistantTitle" data-i18n="ast_title">Assistant</strong>
+        <small data-i18n="ast_sub">Prepared answers. Your questions are not sent anywhere.</small>
       </div>
       <button type="button" class="btn btn-sm btn-ghost" id="closeAssistantBtn" aria-label="Close">✕</button>
     </div>
-    <div id="assistantMessages" class="assistant-messages"></div>
+    <div id="assistantMessages" class="assistant-messages" role="log" aria-live="polite" tabindex="0" aria-labelledby="assistantTitle"></div>
     <div class="assistant-quick" id="assistantQuick">
+      <button type="button" class="quick-chip" data-i18n="ast_q0">How do I use the tool?</button>
       <button type="button" class="quick-chip" data-i18n="ast_q1">Analyze my last scan</button>
       <button type="button" class="quick-chip" data-i18n="ast_q2">Does CRA apply to SMEs?</button>
       <button type="button" class="quick-chip" data-i18n="ast_q3">What is in the €39 Pro Kit?</button>
       <button type="button" class="quick-chip" data-i18n="ast_q4">ENISA 24h reporting rules</button>
     </div>
     <form id="assistantForm" class="assistant-form">
-      <input type="text" id="assistantInput" class="input" data-i18n-placeholder="ast_ph" placeholder="Ask about EU CRA, SBOM, ENISA 24h, fines, Pro Kit..." autocomplete="off">
+      <input type="text" id="assistantInput" class="input" data-i18n-placeholder="ast_ph" placeholder="Type your question…" aria-labelledby="assistantTitle" maxlength="400" autocomplete="off">
       <button type="submit" class="btn btn-white btn-sm" data-i18n="ast_send">Send</button>
     </form>
+  </div>
+
+  <div id="decideModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="decideTitle">
+    <div class="modal-backdrop" id="closeDecideBackdrop"></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="decideTitle"></h3>
+        <button type="button" class="btn btn-sm btn-ghost" id="closeDecideBtn" aria-label="Close">✕</button>
+      </div>
+      <div id="decideBody"></div>
+    </div>
   </div>
 
   <div id="proDemoModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="proDemoTitle">
@@ -632,23 +758,22 @@
     <div class="modal-card">
       <div class="modal-head">
         <div>
-          <span class="eyebrow mono" data-i18n="demo_eyebrow">FICTIONAL INTERACTIVE DEMO · PRO KIT v5.24</span>
-          <h3 id="proDemoTitle" data-i18n="demo_title">NordicTelemetry AB — Sample Pro Deliverables (Isolated)</h3>
+          <h3 id="proDemoTitle" data-i18n="demo_title">Pro Kit sample: NordicTelemetry AB (fictional company)</h3>
         </div>
         <button type="button" class="btn btn-sm btn-ghost" id="closeProDemoBtn" aria-label="Close">✕</button>
       </div>
       <div class="manual-body">
-        <p class="muted small" data-i18n="demo_desc">100% fictional reference company (`NordicTelemetry AB`, `NordicEdge Collector v2.1.0`). Switching previews here never touches your real scans or local data.</p>
+        <p class="muted small" data-i18n="demo_desc">NordicTelemetry AB and its product NordicEdge Collector v2.1.0 are invented. Nothing you open here changes your own scans or data.</p>
         <div style="display:flex;gap:0.4rem;flex-wrap:wrap;margin:0.75rem 0">
           <button type="button" class="btn btn-sm btn-secondary" data-pro-demo="annex7" data-i18n="demo_tab_annex7">Annex VII + Word</button>
           <button type="button" class="btn btn-sm btn-secondary" data-pro-demo="annex5" data-i18n="demo_tab_annex5">Annex V (8 Points)</button>
           <button type="button" class="btn btn-sm btn-secondary" data-pro-demo="vex" data-i18n="demo_tab_vex">OpenVEX v0.2</button>
           <button type="button" class="btn btn-sm btn-secondary" data-pro-demo="diff" data-i18n="demo_tab_diff">Offline Diff</button>
-          <button type="button" class="btn btn-sm btn-secondary" data-pro-demo="csv" data-i18n="demo_tab_csv">Pro CSV &amp; 4-Sheet Excel</button>
+          <button type="button" class="btn btn-sm btn-secondary" data-pro-demo="csv" data-i18n="demo_tab_csv">Pro CSV and 4-Sheet Excel</button>
         </div>
         <pre id="proDemoOut" class="code-preview mono" style="max-height:280px"></pre>
         <div style="margin-top:0.85rem;display:flex;gap:0.5rem;flex-wrap:wrap">
-          <a class="btn btn-white btn-sm" href="https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy_pro">Download Pro Kit v5.24 — €39</a>
+          <a class="btn btn-white btn-sm" href="https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ" target="_blank" rel="noopener noreferrer" data-i18n="btn_buy_pro">Buy Pro Kit — €39</a>
         </div>
       </div>
     </div>
@@ -657,20 +782,32 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="muted small">
-        <strong style="color:#fafafa">CRAComply</strong> · <span data-i18n="footer_note">Regulation (EU) 2024/2847 Technical Toolkit · Zero cookies · Client-side only · Not formal legal counsel</span>
+        <strong>CRAComply</strong>. <span data-i18n="footer_note">Tool for Regulation (EU) 2024/2847. No cookies. Files are read in your browser. Not legal advice.</span>
       </div>
       <div class="footer-links">
-        <a href="https://github.com/Chausillo/cracomply" target="_blank" rel="noopener">GitHub</a>
+        <a href="/guides/" data-lang-href="/guides/#{lc}">Guides</a>
+        <a href="/legal" data-lang-href="/legal-{lc}">Legal notice</a>
+        <a href="/legal#contact" data-lang-href="/legal-{lc}#contact">Contact</a>
+        <a href="/privacy" data-lang-href="/privacy-{lc}">Privacy</a>
+        <a href="https://github.com/cracomply-eu/cracomply" target="_blank" rel="noopener">GitHub</a>
         <a href="feed.xml">RSS</a>
         <a href="sitemap.xml">Sitemap</a>
       </div>
     </div>
   </footer>
 
-  <script src="i18n-assistant.js?v=54975b7e"></script>
-  <script src="v5-workspace.js?v=4cdbbf26"></script>
-  <script src="app.js?v=f12eec8d"></script>
-  <script src="ui-v6.js?v=0ced763e"></script>
-  <script src="i18n-extra.js?v=c264c657"></script>
+  <div id="wsNotice" class="ws-notice hidden" translate="no">
+    <span id="wsNoticeText" role="status" aria-live="polite"></span>
+    <button type="button" id="wsNoticeUndo" class="ws-notice-undo hidden"></button>
+    <button type="button" id="wsNoticeClose" class="ws-notice-close">×</button>
+  </div>
+
+  <script src="i18n-assistant.js?v=10804da6"></script>
+  <script src="assistant-kb.js?v=5cf7bd98"></script>
+  <script src="v5-workspace.js?v=ccfe9598"></script>
+  <script src="app.js?v=7e55b55d"></script>
+  <script src="charts.js?v=0a6aec3d"></script>
+  <script src="ui-v6.js?v=0759b330"></script>
+  <script src="i18n-extra.js?v=5fc81eaa"></script>
 </body>
 </html>

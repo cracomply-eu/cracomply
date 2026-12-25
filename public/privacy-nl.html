@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy | CRAComply</title>
+  <meta name="description" content="Wat in je browser blijft, welke diensten een verzoek krijgen bij een scan en hoe bezoeken worden geteld.">
+  <link rel="canonical" href="https://cracomply.pages.dev/privacy-nl">
+  <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/privacy">
+  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/privacy-es">
+  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/privacy-de">
+  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/privacy-fr">
+  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/privacy-it">
+  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/privacy-nl">
+  <link rel="alternate" hreflang="x-default" href="https://cracomply.pages.dev/privacy">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="CRAComply">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:url" content="https://cracomply.pages.dev/privacy-nl">
+  <meta property="og:title" content="Privacy">
+  <meta property="og:description" content="Wat in je browser blijft, welke diensten een verzoek krijgen bij een scan en hoe bezoeken worden geteld.">
+  <meta property="og:image" content="https://cracomply.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("cracomply_v5_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="/pages.css">
+</head>
+<body>
+  <a class="skip" href="#content">Naar de inhoud</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/?lang=nl"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.5 8.6v6.1c0 5.6-3.9 9.6-9.5 11.5-5.6-1.9-9.5-5.9-9.5-11.5V6.3L14 2.6l5.1 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M9.6 13.6l3.5 3.5L24 5.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CRA</b>Comply</span></a>
+      <nav>
+        <a href="/?lang=nl#scanner">Scanner</a>
+        <a href="/guides/#nl">Gidsen</a>
+        <a href="/?lang=nl#pro-kit">Prijzen</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap doc">
+    <aside><nav class="toc" aria-label="Op deze pagina"><p>Op deze pagina</p><ol><li><a href="#browser">Wat in je browser blijft</a></li><li><a href="#services">Wat bij een scan wordt verstuurd</a></li><li><a href="#hosting">Hosting en bezoekcijfers</a></li><li><a href="#purchase">Als je de Pro Kit koopt</a></li><li><a href="#messages">Als je ons schrijft</a></li><li><a href="#retention">Hoelang gegevens worden bewaard</a></li><li><a href="#rights">Je rechten</a></li></ol></nav></aside>
+    <article>
+      <h1>Privacy</h1>
+      <p class="meta">Herzien op <time datetime="2026-12-24">24 december 2026</time></p>
+<p>CRAComply heeft geen accounts, geen reclame en geen eigen cookies. Je bestanden worden in je browser gelezen en niet naar een server van CRAComply geüpload. Als je op “In mijn code kijken” klikt, worden daar ook de codebestanden van de gekozen map gelezen; ze worden niet verstuurd en niet bewaard. De verwerkingsverantwoordelijke is de aanbieder in de <a href="/legal-nl">juridische informatie</a>.</p>
+<h2 id="browser">Wat in je browser blijft</h2>
+<p>De tool gebruikt de lokale opslag van je browser voor producten, scangeschiedenis (met de pakketlijst van de laatste scans), antwoorden in de wizard, taal, kleurthema en offlinemodus. Deze gegevens blijven op je apparaat totdat je ze in de tool verwijdert of de sitegegevens in je browser wist. Wie hetzelfde browserprofiel gebruikt, kan ze zien.</p>
+<h2 id="services">Wat bij een scan wordt verstuurd</h2>
+<p>Een scan heeft openbare databanken nodig. Je browser bevraagt ze rechtstreeks. Elke dienst krijgt daarom ook je IP-adres en de gebruikelijke technische gegevens van een webverzoek.</p>
+<div class="table" tabindex="0"><table><thead><tr><th>Dienst</th><th>Wat die ontvangt</th><th>Doel</th></tr></thead><tbody><tr><td><code>api.osv.dev</code> (Google)</td><td>Namen en versies van je afhankelijkheden, behalve die je als privépakket opgeeft</td><td>Bekende kwetsbaarheden vinden</td></tr><tr><td><code>api.first.org</code> (FIRST)</td><td>Kenmerken van kwetsbaarheden (CVE)</td><td>De kans op misbruik tonen</td></tr><tr><td><code>api.deps.dev</code> (Google)</td><td>Pakketnamen, behalve de privépakketten</td><td>Nagaan of ze nog worden onderhouden, alleen als je op de knop drukt</td></tr><tr><td><code>api.github.com</code> en <code>raw.githubusercontent.com</code> (GitHub)</td><td>Het repositoryadres dat je invult</td><td>Alleen als je een openbare repository scant</td></tr></tbody></table></div>
+<p>De inhoud van bestanden, bedrijfsgegevens en conceptdocumenten worden niet verstuurd. Zijn de namen van je afhankelijkheden vertrouwelijk, zet dan de offlinemodus aan. De tool stopt dan met deze verzoeken en toont alleen wat ze met haar lokale kopie van de CISA-catalogus kan controleren.</p>
+<h2 id="hosting">Hosting en bezoekcijfers</h2>
+<p>De site staat op Cloudflare Pages. Cloudflare verwerkt je IP-adres en verzoekgegevens om pagina's te leveren en de site te beschermen. Cloudflare Web Analytics telt bezoeken en laadtijden via <code>cloudflareinsights.com</code>. De dienst plaatst geen cookies en volgt je niet op andere sites.</p>
+<p>De rechtsgrond is het gerechtvaardigde belang om een veilige site te beheren en te weten of die wordt gebruikt (artikel 6, lid 1, onder f, AVG). Sommige aanbieders zitten in de Verenigde Staten. In hun voorwaarden staan de waarborgen voor de doorgifte.</p>
+<h2 id="purchase">Als je de Pro Kit koopt</h2>
+<p>De verkoop loopt via Polar.sh. Dat verzamelt de gegevens voor betaling, belasting en factuur volgens het eigen privacybeleid. CRAComply ontvangt de bestelgegevens, zoals naam, e-mail en land, en gebruikt die om de aankoop te leveren, vragen te beantwoorden en aan fiscale plichten te voldoen. Kaartnummers worden nooit doorgegeven.</p>
+<p>In het betaalproces is Polar Software, Inc. de verkoper, als wederverkoper. De rechtsgronden voor ons gebruik van de bestelgegevens zijn de uitvoering van de overeenkomst en wettelijke plichten (artikel 6, lid 1, onder b en c, AVG).</p>
+<h2 id="messages">Als je ons schrijft</h2>
+<p>Als je een e-mail stuurt, gebruiken we je adres en wat je vertelt alleen om je te antwoorden. De rechtsgrond is het gerechtvaardigde belang om je bericht te behandelen of, als het over een aankoop gaat, de overeenkomst (artikel 6, lid 1, onder f en b, AVG). Stuur geen wachtwoorden, toegangssleutels of details van kwetsbaarheden per e-mail. Je gegevens worden niet verkocht en niet gebruikt voor reclame of geautomatiseerde besluiten over jou.</p>
+<h2 id="retention">Hoelang gegevens worden bewaard</h2>
+<ul><li><strong>In je browser:</strong> totdat je ze wist.</li><li><strong>Berichten:</strong> zolang dat nodig is voor je vraag en eventuele claims die daaruit volgen.</li><li><strong>Bestelgegevens:</strong> zolang de belasting- en consumentenregels dat vereisen.</li><li><strong>Technische verzoeken en bezoekcijfers:</strong> elke aanbieder hanteert eigen termijnen. CRAComply bewaart geen kopie van je IP-adres.</li></ul>
+<h2 id="rights">Je rechten</h2>
+<p>Je kunt vragen om inzage, correctie, verwijdering, beperking of overdraagbaarheid van je gegevens, en bezwaar maken tegen het gebruik ervan. Schrijf naar het adres in de <a href="/legal-nl#contact">juridische informatie</a>. Je kunt ook een klacht indienen bij de privacytoezichthouder. In Nederland is dat de Autoriteit Persoonsgegevens.</p>
+    </article>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <p>Praktische uitleg, geen juridisch advies. De tekst van de verordening is bepalend.</p>
+      <nav>
+        <a href="/legal-nl">Juridische informatie</a>
+        <a href="/privacy-nl">Privacy</a>
+        <a href="https://github.com/cracomply-eu/cracomply" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

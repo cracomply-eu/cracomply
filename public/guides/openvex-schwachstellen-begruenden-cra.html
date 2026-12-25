@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenVEX: festhalten, dass eine Schwachstelle Ihr Produkt nicht betrifft | CRAComply</title>
+  <meta name="description" content="Die vier Status, die fünf zulässigen Begründungen, ein vollständiges Beispiel und wie VEX zu den Pflichten des CRA passt.">
+  <link rel="canonical" href="https://cracomply.pages.dev/guides/openvex-schwachstellen-begruenden-cra">
+  <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/guides/openvex-eu-cra-vulnerability-evidence">
+  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/openvex-justificar-vulnerabilidades-cra">
+  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/openvex-schwachstellen-begruenden-cra">
+  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/openvex-justifier-vulnerabilites-cra">
+  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/openvex-giustificare-vulnerabilita-cra">
+  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/openvex-kwetsbaarheden-onderbouwen-cra">
+  <link rel="alternate" hreflang="x-default" href="https://cracomply.pages.dev/guides/openvex-eu-cra-vulnerability-evidence">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "OpenVEX: festhalten, dass eine Schwachstelle Ihr Produkt nicht betrifft", "description": "Die vier Status, die fünf zulässigen Begründungen, ein vollständiges Beispiel und wie VEX zu den Pflichten des CRA passt.", "dateModified": "2026-12-24", "inLanguage": "de", "image": "https://cracomply.pages.dev/og.png", "url": "https://cracomply.pages.dev/guides/openvex-schwachstellen-begruenden-cra", "author": {"@type": "Organization", "name": "CRAComply", "url": "https://cracomply.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/openvex-schwachstellen-begruenden-cra"}}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CRAComply">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:url" content="https://cracomply.pages.dev/guides/openvex-schwachstellen-begruenden-cra">
+  <meta property="og:title" content="OpenVEX: festhalten, dass eine Schwachstelle Ihr Produkt nicht betrifft">
+  <meta property="og:description" content="Die vier Status, die fünf zulässigen Begründungen, ein vollständiges Beispiel und wie VEX zu den Pflichten des CRA passt.">
+  <meta property="og:image" content="https://cracomply.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("cracomply_v5_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="/pages.css">
+</head>
+<body>
+  <a class="skip" href="#content">Zum Inhalt</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/?lang=de"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.5 8.6v6.1c0 5.6-3.9 9.6-9.5 11.5-5.6-1.9-9.5-5.9-9.5-11.5V6.3L14 2.6l5.1 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M9.6 13.6l3.5 3.5L24 5.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CRA</b>Comply</span></a>
+      <nav>
+        <a href="/?lang=de#scanner">Scanner</a>
+        <a href="/guides/#de">Leitfäden</a>
+        <a href="/?lang=de#pro-kit">Preise</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap doc">
+    <aside><nav class="toc" aria-label="Auf dieser Seite"><p>Auf dieser Seite</p><ol><li><a href="#status">Die vier Status</a></li><li><a href="#begruendungen">Die fünf Begründungen</a></li><li><a href="#beispiel">Ein vollständiges Beispiel</a></li><li><a href="#ablauf">So arbeiten Sie damit</a></li><li><a href="#grenzen">Was VEX nicht leistet</a></li><li><a href="#quellen">Quellen</a></li></ol></nav></aside>
+    <article>
+      <h1>OpenVEX: festhalten, dass eine Schwachstelle Ihr Produkt nicht betrifft</h1>
+      <p class="lead">Die vier Status, die fünf zulässigen Begründungen, ein vollständiges Beispiel und wie VEX zu den Pflichten des CRA passt.</p>
+      <p class="meta">Überarbeitet am <time datetime="2026-12-24">24. Dezember 2026</time> <a href="/guides/openvex-eu-cra-vulnerability-evidence" hreflang="en" lang="en">English</a> <a href="/guides/openvex-justificar-vulnerabilidades-cra" hreflang="es" lang="es">Español</a> <a href="/guides/openvex-justifier-vulnerabilites-cra" hreflang="fr" lang="fr">Français</a> <a href="/guides/openvex-giustificare-vulnerabilita-cra" hreflang="it" lang="it">Italiano</a> <a href="/guides/openvex-kwetsbaarheden-onderbouwen-cra" hreflang="nl" lang="nl">Nederlands</a></p>
+<p>Der Scan einer gewöhnlichen Anwendung liefert Dutzende Schwachstellen, und viele davon lassen sich in diesem Produkt nicht ausnutzen. VEX (Vulnerability Exploitability eXchange) hält diese Entscheidung so fest, dass Menschen und Werkzeuge sie lesen können. OpenVEX ist eines der einfachsten Formate dafür: eine kleine JSON-Datei.</p>
+<p>Der Cyber Resilience Act nennt VEX nicht ausdrücklich. Er verlangt, Schwachstellen zu ermitteln, sie je nach Risiko unverzüglich zu behandeln und das zu dokumentieren (Anhang I Teil II). Eine VEX-Datei ist ein guter Weg, diesen Nachweis aufzubewahren.</p>
+<h2 id="status">Die vier Status</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>Status</th><th>Bedeutung</th><th>Was Sie zusätzlich angeben</th></tr></thead><tbody><tr><td><code>not_affected</code></td><td>Das Produkt ist über diese Schwachstelle nicht angreifbar</td><td>Eine Begründung oder eine Erklärung zur Auswirkung</td></tr><tr><td><code>affected</code></td><td>Das Produkt ist betroffen, es muss etwas geschehen</td><td>Was Nutzer tun sollen</td></tr><tr><td><code>fixed</code></td><td>Diese Version enthält die Korrektur</td><td>Nichts weiter</td></tr><tr><td><code>under_investigation</code></td><td>Sie wissen es noch nicht</td><td>Nichts weiter, aber bald aktualisieren</td></tr></tbody></table></div>
+<h2 id="begruendungen">Die fünf Begründungen</h2>
+<ul><li><code>component_not_present</code>: Die Komponente ist nicht im Produkt.</li><li><code>vulnerable_code_not_present</code>: Die Komponente ist da, aber ohne den verwundbaren Code, etwa weil er beim Bauen entfernt wurde.</li><li><code>vulnerable_code_not_in_execute_path</code>: Der Code ist da, und Ihr Produkt ruft ihn nie auf.</li><li><code>vulnerable_code_cannot_be_controlled_by_adversary</code>: Er wird ausgeführt, aber Angreifer erreichen ihn nicht mit eigenen Daten.</li><li><code>inline_mitigations_already_exist</code>: Eingebaute Schutzmaßnahmen stoppen den Angriff und lassen sich vom Nutzer nicht abschalten.</li></ul>
+<p>Die dritte wird am häufigsten verwendet und ist am häufigsten falsch. „Wir nutzen diese Funktion nicht“ genügt nicht, wenn eine andere Abhängigkeit sie nutzt. Prüfen Sie den Aufrufpfad oder verwenden Sie ein Werkzeug für die Erreichbarkeitsanalyse, und notieren Sie, wie Sie geprüft haben.</p>
+<h2 id="beispiel">Ein vollständiges Beispiel</h2>
+<pre><code>{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://example.com/vex/2026-0007",
+  "author": "Example Ltd, product security",
+  "timestamp": "2026-12-01T09:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": { "name": "CVE-2021-23337" },
+      "products": [{ "@id": "pkg:npm/example-app@3.2.0" }],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Weder die Anwendung noch ihre Abhängigkeiten rufen lodash.template auf. Geprüft am 1. Dezember 2026 durch eine Suche im Produktionspaket."
+    }
+  ]
+}</code></pre>
+<p>Die Produktkennung muss die Version enthalten. Eine Aussage zu 3.2.0 sagt nichts über 3.3.0.</p>
+<h2 id="ablauf">So arbeiten Sie damit</h2>
+<ol><li>Scannen Sie jede Veröffentlichung und listen Sie die gefundenen Schwachstellen auf.</li><li>Beginnen Sie bei allen mit <code>under_investigation</code>.</li><li>Entscheiden Sie nach Risiko: zuerst die bereits ausgenutzten, dann die mit hoher Ausnutzungswahrscheinlichkeit.</li><li>Halten Sie Entscheidung, Grund, Person und Datum fest.</li><li>Erhöhen Sie die Dokumentversion, sobald sich eine Aussage ändert, und bewahren Sie die alten Fassungen auf.</li><li>Prüfen Sie die Entscheidungen erneut, wenn sich der Code oder die Angaben zur Schwachstelle ändern.</li></ol>
+<h2 id="grenzen">Was VEX nicht leistet</h2>
+<p>Es ersetzt keine Korrektur. Anhang I verlangt, dass Produkte ohne bekannte ausnutzbare Schwachstellen bereitgestellt werden. Mit <code>affected</code> beginnt die Arbeit also erst.</p>
+<p>Es ersetzt auch keine Meldung. Wird die Schwachstelle in Ihrem Produkt aktiv ausgenutzt, gelten die <a href="/guides/artikel-14-enisa-meldung-24-stunden-cra">Fristen des Artikels 14</a>, egal was in Ihrer VEX-Datei steht.</p>
+<p>Und ein falsches <code>not_affected</code> ist schlimmer als keines, denn Ihre Kunden verlassen sich darauf.</p>
+<p>Im <a href="/?lang=de#scanner">Scanner</a> können Sie diese Entscheidung zu jeder Meldung festhalten. Das kostenpflichtige Pro Kit exportiert die Entscheidungen als OpenVEX-Entwurf, in dem nichts für Sie als nicht betroffen markiert wird. Diese Entscheidung liegt bei Ihnen.</p>
+<h2 id="quellen">Quellen</h2>
+<ul><li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">Verordnung (EU) 2024/2847, Artikel 14 und Anhang I Teil II</a></li><li><a href="https://github.com/openvex/spec" target="_blank" rel="noopener">OpenVEX-Spezifikation (Englisch)</a></li><li><a href="https://www.cisa.gov/sites/default/files/publications/VEX_Status_Justification_Jun22.pdf" target="_blank" rel="noopener">CISA: Statusbegründungen für VEX (Englisch)</a></li></ul>
+    </article>
+    <section class="next">
+      <h2>Prüfen Sie Ihr eigenes Produkt</h2>
+      <p>Der Scanner liest Ihre Lockfile oder SBOM im Browser und zeigt bekannte und ausgenutzte Schwachstellen. Kostenlos und ohne Konto.</p>
+      <p class="actions"><a class="btn main" href="/?lang=de#scanner">Scanner öffnen</a><a class="btn" href="/?lang=de#pro-kit">Was das Pro Kit ergänzt</a></p>
+      <h2>Verwandte Leitfäden</h2>
+      <ul><li><a href="/guides/cra-leitfaden-kmu-deutschland">Cyber Resilience Act: Leitfaden für kleine Softwareunternehmen in Deutschland</a></li><li><a href="/guides/anhang-vii-technische-dokumentation-cra">CRA Anhang VII: technische Dokumentation für Software erstellen</a></li><li><a href="/guides/anhang-v-eu-konformitaetserklaerung-cra">CRA Anhang V: die EU-Konformitätserklärung richtig ausfüllen</a></li><li><a href="/guides/artikel-14-enisa-meldung-24-stunden-cra">CRA Artikel 14: richtig melden in 24 Stunden, 72 Stunden und 14 Tagen</a></li><li><a href="/guides/#de">Alle Leitfäden</a></li></ul>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <p>Praktische Orientierung, keine Rechtsberatung. Maßgeblich ist der Text der Verordnung.</p>
+      <nav>
+        <a href="/legal-de">Impressum</a>
+        <a href="/privacy-de">Datenschutz</a>
+        <a href="https://github.com/cracomply-eu/cracomply" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

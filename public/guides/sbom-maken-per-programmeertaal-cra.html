@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="nl" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Een SBOM maken voor de CRA, per programmeertaal | CRAComply</title>
+  <meta name="description" content="Opdrachten voor JavaScript, Python, Java, .NET, Go, Rust, PHP, Ruby en containers, wat de verordening vraagt en welk formaat je kiest.">
+  <link rel="canonical" href="https://cracomply.pages.dev/guides/sbom-maken-per-programmeertaal-cra">
+  <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/guides/sbom-generation-by-ecosystem">
+  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/generar-sbom-por-lenguaje-cra">
+  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/sbom-erstellen-nach-programmiersprache-cra">
+  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/generer-sbom-par-langage-cra">
+  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/generare-sbom-per-linguaggio-cra">
+  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/sbom-maken-per-programmeertaal-cra">
+  <link rel="alternate" hreflang="x-default" href="https://cracomply.pages.dev/guides/sbom-generation-by-ecosystem">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Een SBOM maken voor de CRA, per programmeertaal", "description": "Opdrachten voor JavaScript, Python, Java, .NET, Go, Rust, PHP, Ruby en containers, wat de verordening vraagt en welk formaat je kiest.", "dateModified": "2026-12-24", "inLanguage": "nl", "image": "https://cracomply.pages.dev/og.png", "url": "https://cracomply.pages.dev/guides/sbom-maken-per-programmeertaal-cra", "author": {"@type": "Organization", "name": "CRAComply", "url": "https://cracomply.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/sbom-maken-per-programmeertaal-cra"}}</script>
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="CRAComply">
+  <meta property="og:locale" content="nl_NL">
+  <meta property="og:url" content="https://cracomply.pages.dev/guides/sbom-maken-per-programmeertaal-cra">
+  <meta property="og:title" content="Een SBOM maken voor de CRA, per programmeertaal">
+  <meta property="og:description" content="Opdrachten voor JavaScript, Python, Java, .NET, Go, Rust, PHP, Ruby en containers, wat de verordening vraagt en welk formaat je kiest.">
+  <meta property="og:image" content="https://cracomply.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("cracomply_v5_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="/pages.css">
+</head>
+<body>
+  <a class="skip" href="#content">Naar de inhoud</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/?lang=nl"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.5 8.6v6.1c0 5.6-3.9 9.6-9.5 11.5-5.6-1.9-9.5-5.9-9.5-11.5V6.3L14 2.6l5.1 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M9.6 13.6l3.5 3.5L24 5.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CRA</b>Comply</span></a>
+      <nav>
+        <a href="/?lang=nl#scanner">Scanner</a>
+        <a href="/guides/#nl">Gidsen</a>
+        <a href="/?lang=nl#pro-kit">Prijzen</a>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap doc">
+    <aside><nav class="toc" aria-label="Op deze pagina"><p>Op deze pagina</p><ol><li><a href="#format">CycloneDX of SPDX</a></li><li><a href="#before">Voordat je begint</a></li><li><a href="#npm">JavaScript en TypeScript</a></li><li><a href="#python">Python</a></li><li><a href="#java">Java en Kotlin</a></li><li><a href="#dotnet">.NET</a></li><li><a href="#go-rust">Go en Rust</a></li><li><a href="#php">PHP</a></li><li><a href="#ruby">Ruby</a></li><li><a href="#containers">Containers en gemengde producten</a></li><li><a href="#supplier">Wat je in het contract van een leverancier vraagt</a></li><li><a href="#check">Controleer het resultaat</a></li><li><a href="#sources">Bronnen</a></li></ol></nav></aside>
+    <article>
+      <h1>Een SBOM maken voor de CRA, per programmeertaal</h1>
+      <p class="lead">Opdrachten voor JavaScript, Python, Java, .NET, Go, Rust, PHP, Ruby en containers, wat de verordening vraagt en welk formaat je kiest.</p>
+      <p class="meta">Herzien op <time datetime="2026-12-24">24 december 2026</time> <a href="/guides/sbom-generation-by-ecosystem" hreflang="en" lang="en">English</a> <a href="/guides/generar-sbom-por-lenguaje-cra" hreflang="es" lang="es">Español</a> <a href="/guides/sbom-erstellen-nach-programmiersprache-cra" hreflang="de" lang="de">Deutsch</a> <a href="/guides/generer-sbom-par-langage-cra" hreflang="fr" lang="fr">Français</a> <a href="/guides/generare-sbom-per-linguaggio-cra" hreflang="it" lang="it">Italiano</a></p>
+<p>Bijlage I, deel II, van de verordening cyberweerbaarheid vraagt fabrikanten om een softwarestuklijst (SBOM) in een gangbaar, machineleesbaar formaat. Die moet minstens de afhankelijkheden van het hoogste niveau bevatten.</p>
+<p>Je hoeft hem niet te publiceren. Hij hoort bij de technische documentatie en autoriteiten kunnen erom vragen. In de praktijk gebruik je hem vooral zelf: hij laat zien of een component die wordt aangevallen in een van je producten zit.</p>
+<h2 id="format">CycloneDX of SPDX</h2>
+<p>De verordening noemt geen formaat. Beide worden veel gebruikt en beide zijn geschikt.</p>
+<div class="table" tabindex="0"><table><thead><tr><th></th><th>CycloneDX</th><th>SPDX</th></tr></thead><tbody><tr><td>Herkomst</td><td>OWASP, voor beveiliging</td><td>Linux Foundation, voor licenties</td></tr><tr><td>Norm</td><td>ECMA-424</td><td>ISO/IEC 5962:2021 (versie 2.2.1)</td></tr><tr><td>Goede keuze als</td><td>Je kwetsbaarheden volgt en VEX gebruikt</td><td>Klanten licentiegegevens vragen of het al gebruiken</td></tr></tbody></table></div>
+<p>Kies er een en gebruik die voor al je producten. De opdrachten hieronder maken CycloneDX, omdat dat project de meeste van deze hulpmiddelen onderhoudt.</p>
+<h2 id="before">Voordat je begint</h2>
+<ul><li>Maak de SBOM uit het <strong>lockbestand of de build</strong>, niet uit de versiebereiken in het manifest. Een bereik als <code>^4.17.0</code> zegt niet wat je hebt geleverd.</li><li>Laat ontwikkelafhankelijkheden weg als ze niet in het product zitten.</li><li>Maak hem in je CI, één per versie, en bewaar hem bij die versie.</li></ul>
+<h2 id="npm">JavaScript en TypeScript</h2>
+<p>Dit geldt voor Node.js, React, Next.js en vergelijkbare projecten. npm heeft de opdracht al:</p>
+<pre><code>npm sbom --sbom-format cyclonedx --omit dev &gt; bom.json</code></pre>
+<p>Voor Yarn en pnpm leest cdxgen de lockbestanden:</p>
+<pre><code>npx @cyclonedx/cdxgen -t js -o bom.json</code></pre>
+<p>Bundel je code voor de browser, denk er dan aan dat een bibliotheek die met de hand in de repository is gekopieerd niet verschijnt. Voeg die zelf toe.</p>
+<h2 id="python">Python</h2>
+<p>Voor Django, FastAPI, Flask of een ander pakket gebruik je het hulpmiddel van CycloneDX op de omgeving die je levert:</p>
+<pre><code>pip install cyclonedx-bom
+cyclonedx-py environment .venv -o bom.json</code></pre>
+<p>Met <code>cyclonedx-py requirements</code> leest het ook <code>requirements.txt</code>, maar dan heeft elke regel een exacte versie nodig. Systeembibliotheken in wheels staan er niet bij.</p>
+<h2 id="java">Java en Kotlin</h2>
+<p>Met Maven, ook voor Spring Boot:</p>
+<pre><code>mvn org.cyclonedx:cyclonedx-maven-plugin:makeAggregateBom</code></pre>
+<p>Het resultaat staat in <code>target/bom.json</code>. Voor Gradle voeg je de plug-in <code>org.cyclonedx.bom</code> toe en voer je <code>gradle cyclonedxBom</code> uit. Dat is beter dan <code>pom.xml</code> lezen: daar komen veel versies uit een parent of een BOM en zie je ze niet.</p>
+<h2 id="dotnet">.NET</h2>
+<pre><code>dotnet tool install --global CycloneDX
+dotnet-CycloneDX MyApp.sln -o sbom -F Json</code></pre>
+<p>Zet <code>packages.lock.json</code> aan, zodat elke restore hetzelfde resultaat geeft.</p>
+<h2 id="go-rust">Go en Rust</h2>
+<pre><code>cyclonedx-gomod app -json -output bom.json ./cmd/myapp
+cargo cyclonedx --format json</code></pre>
+<p>Bij Go toont <code>app</code> wat in het programma wordt gecompileerd. Dat is nauwkeuriger dan heel <code>go.sum</code>.</p>
+<h2 id="php">PHP</h2>
+<p>Voor Laravel, Symfony en andere Composer-projecten:</p>
+<pre><code>composer require --dev cyclonedx/cyclonedx-php-composer
+composer CycloneDX:make-sbom --omit=dev --output-format=JSON --output-file=bom.json</code></pre>
+<h2 id="ruby">Ruby</h2>
+<pre><code>gem install cyclonedx-ruby
+cyclonedx-ruby -p . -f json -o bom.json</code></pre>
+<p>Het leest <code>Gemfile.lock</code>, dus neem dat bestand bij applicaties op in de repository.</p>
+<h2 id="containers">Containers en gemengde producten</h2>
+<p>Lever je een image, dan horen de pakketten van het besturingssysteem daar ook bij:</p>
+<pre><code>syft my-image:1.4.0 -o cyclonedx-json=bom.json</code></pre>
+<h2 id="supplier">Wat je in het contract van een leverancier vraagt</h2>
+<p>Als je een component van een ander bedrijf inbouwt, moet je controleren dat die je product niet verzwakt (artikel 13, lid 5). Dat gaat makkelijker als de leverancier schriftelijk heeft toegezegd wat je krijgt. Neem deze punten over in je inkoopvoorwaarden en vul de haakjes in. De termijnen spreek je zelf af; de CRA legt ze niet vast voor jouw contract.</p>
+<ol><li>De leverancier levert bij elke versie een machineleesbare SBOM in CycloneDX of SPDX. Die bevat minstens de directe afhankelijkheden met naam, exacte versie, <code>purl</code>, licentie en hash.</li><li>De leverancier noemt een contactpunt voor kwetsbaarheden: [e-mail of webadres].</li><li>De leverancier waarschuwt ons binnen [aantal] uur nadat bekend is dat een kwetsbaarheid in de component actief wordt misbruikt of dat een ernstig incident de component raakt.</li><li>Wordt er een kwetsbaarheid bekend in een component van de SBOM, dan laat de leverancier binnen [aantal] werkdagen weten of het product getroffen is en waarom, bij voorkeur met een VEX-bestand.</li><li>De leverancier biedt beveiligingsupdates tot [datum], zonder extra kosten, en vermeldt wat elke update oplost.</li><li>De leverancier waarschuwt [aantal] maanden vooraf bij het beëindigen van de ondersteuning, een andere onderhouder of het intrekken van een versie.</li><li>De leverancier bewaart de SBOM van elke geleverde versie [aantal] jaar en stuurt die op verzoek naar ons of naar de autoriteiten.</li></ol>
+<p>Spreek voor punt 3 een korte termijn af: zodra je weet dat een kwetsbaarheid in je product wordt misbruikt, heb je 24 uur voor <a href="/guides/artikel-14-melden-enisa-24-uur-cra">je eigen vroegtijdige waarschuwing</a>. Voor punt 7: je technische documentatie bewaar je minstens tien jaar (artikel 13, lid 13).</p>
+<p>Een opensourceproject zonder contract is je niets van dit alles verschuldigd. Controleer de component dan zelf en noteer wat je hebt bekeken. Deze tekst is een startpunt, geen juridisch advies: laat hem nakijken door wie je contracten beheert.</p>
+<h2 id="check">Controleer het resultaat</h2>
+<ol><li>De naam en de versie van het product zijn ingevuld.</li><li>Elke component heeft een versie en een pakketadres (<code>purl</code>). Zonder dat adres is zoeken naar kwetsbaarheden onbetrouwbaar.</li><li>Het aantal componenten past bij het project.</li><li>De datum en de versie kloppen met wat je levert.</li></ol>
+<p>Open hem daarna in de <a href="/#scanner">scanner</a>. Die controleert ook het bestand zelf: welke gegevens ontbreken en welke componenten buiten de afhankelijkheidsboom staan. Elke bekende kwetsbaarheid vraagt een beslissing: bijwerken, beperken of <a href="/guides/openvex-kwetsbaarheden-onderbouwen-cra">uitleggen waarom het product niet getroffen is</a>.</p>
+<h2 id="sources">Bronnen</h2>
+<ul><li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">Verordening (EU) 2024/2847, artikel 13 en bijlagen I en VII</a></li><li><a href="https://cyclonedx.org/tool-center/" target="_blank" rel="noopener">Hulpmiddelen van CycloneDX (in het Engels)</a></li><li><a href="https://spdx.dev/use/specifications/" target="_blank" rel="noopener">Specificaties van SPDX (in het Engels)</a></li></ul>
+    </article>
+    <section class="next">
+      <h2>Controleer je eigen product</h2>
+      <p>De scanner leest je lockfile of SBOM in de browser en toont bekende en misbruikte kwetsbaarheden. Gratis en zonder account.</p>
+      <p class="actions"><a class="btn main" href="/?lang=nl#scanner">Open de scanner</a><a class="btn" href="/?lang=nl#pro-kit">Bekijk wat de Pro Kit toevoegt</a></p>
+      <h2>Verwante gidsen</h2>
+      <ul><li><a href="/guides/cra-gids-mkb-software-nederland">Cyber Resilience Act: gids voor kleine softwarebedrijven in Nederland</a></li><li><a href="/guides/bijlage-vii-technische-documentatie-cra">Bijlage VII van de CRA: technische documentatie voor software opstellen</a></li><li><a href="/guides/bijlage-v-eu-conformiteitsverklaring-cra">Bijlage V van de CRA: de EU-conformiteitsverklaring opstellen</a></li><li><a href="/guides/artikel-14-melden-enisa-24-uur-cra">Artikel 14 van de CRA: melden binnen 24 uur, 72 uur en 14 dagen</a></li><li><a href="/guides/#nl">Alle gidsen</a></li></ul>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <p>Praktische uitleg, geen juridisch advies. De tekst van de verordening is bepalend.</p>
+      <nav>
+        <a href="/legal-nl">Juridische informatie</a>
+        <a href="/privacy-nl">Privacy</a>
+        <a href="https://github.com/cracomply-eu/cracomply" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

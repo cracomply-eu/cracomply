@@ -1,0 +1,66 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CRAComply//cra-deadlines-ics 1.1.0//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Règlement sur la cyberrésilience : dates
+BEGIN:VEVENT
+UID:cra-2024-12-10-entry-into-force@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20241210
+DTEND;VALUE=DATE:20241211
+SUMMARY:CRA en vigueur
+DESCRIPTION:Le règlement (UE) 2024/2847 est entré en vigueur 20 jours apr
+ ès sa publication. Art. 71(1).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cra-2026-06-11-conformity-assessment-bodies@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260611
+DTEND;VALUE=DATE:20260612
+SUMMARY:CRA : les règles sur les organismes d’évaluation s’appliquent
+DESCRIPTION:Le chapitre IV (articles 35 à 51)\, sur la notification des or
+ ganismes d’évaluation de la conformité\, s’applique à partir d’au
+ jourd’hui. Art. 71(2).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cra-2026-09-11-article-14-reporting@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20260911
+DTEND;VALUE=DATE:20260912
+SUMMARY:CRA : les fabricants doivent notifier vulnérabilités et incidents
+DESCRIPTION:L’article 14 s’applique à partir d’aujourd’hui : les f
+ abricants notifient les vulnérabilités activement exploitées et les inc
+ idents graves sur la plateforme unique de signalement. Première alerte da
+ ns les 24 heures. Art. 71(2).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+END:VEVENT
+BEGIN:VEVENT
+UID:cra-2027-12-11-full-application@cracomply.pages.dev
+DTSTAMP:20261223T000000Z
+DTSTART;VALUE=DATE:20271211
+DTEND;VALUE=DATE:20271212
+SUMMARY:Le CRA s’applique entièrement
+DESCRIPTION:Toutes les autres obligations s’appliquent à partir d’aujo
+ urd’hui aux produits mis sur le marché : exigences essentielles (annexe
+  I)\, documentation technique (annexe VII)\, déclaration UE de conformit
+ é (annexe V) et marquage CE. Art. 71(2).
+URL:https://eur-lex.europa.eu/eli/reg/2024/2847/oj
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Le CRA s’applique entièrement
+TRIGGER:-P180D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Le CRA s’applique entièrement
+TRIGGER:-P30D
+END:VALARM
+END:VEVENT
+END:VCALENDAR

@@ -31,10 +31,7 @@
       return true;
     } catch (_) {
       storageDegraded = true;
-      const notice = document.getElementById("privacyModeNotice");
-      if (notice) {
-        notice.textContent = "Browser storage is full or blocked: changes are kept in memory only. Export a JSON backup now to avoid losing work.";
-      }
+      showNotice("full");
       return false;
     }
   }
@@ -57,41 +54,60 @@
     return true;
   }
 
+  // A plan step reads as one thing to do; whatever explains it goes underneath, quieter.
+  function planStep(text) {
+    const [, first, rest] = text.match(/^(.+?\.)\s(?=\p{Lu})(.+)$/su) || [null, text, ""];
+    return `<span><span class="wiz-lead">${esc(first)}</span>${rest ? ` <span class="wiz-more">${esc(rest)}</span>` : ""}</span>`;
+  }
+
   function esc(s) {
     return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  // The marker stays in English in storage (it flags the sample product); on screen it follows the language.
+  const EXAMPLE_MARK = { en: "[EXAMPLE]", es: "[EJEMPLO]", de: "[BEISPIEL]", fr: "[EXEMPLE]", it: "[ESEMPIO]", nl: "[VOORBEELD]" };
+  const UNTITLED = {
+    en: "Untitled Product", es: "Producto sin título", de: "Unbenanntes Produkt",
+    fr: "Produit sans titre", it: "Prodotto senza titolo", nl: "Naamloos product",
+  };
+  const isUntitled = (name) => Object.values(UNTITLED).includes(name);
+  function displayName(proj, langCode) {
+    const lc = langCode || getLang();
+    const name = String((proj && proj.name) || "");
+    if (Object.values(UNTITLED).includes(name)) return UNTITLED[lc] || UNTITLED.en;
+    return name.replace(/\[EXAMPLE\]|\(Fictional Example\)/, EXAMPLE_MARK[lc] || EXAMPLE_MARK.en);
+  }
+  function storedName(shown) {
+    return Object.values(EXAMPLE_MARK).reduce((name, mark) => name.replace(mark, "[EXAMPLE]"), String(shown || "").trim());
   }
 
   function getLang() {
     const sel = document.getElementById("langSelect");
     const l = (sel && sel.value) || document.documentElement.lang || "en";
-    return WIZ_I18N[l] ? l : "en";
+    return Object.hasOwn(WIZ_I18N, l) ? l : "en";
   }
 
   const WIZ_I18N = {
     en: {
       outTitle: "Preliminary Orientation: Likely Out of CRA Scope",
       outFoss: "pure non-commercial open-source software (Recital 18 / Art. 2)",
+      outSteward: "If you sell an edition of it or earn money through it, the CRA does apply. An organisation that supports it on a sustained basis may be its steward, with lighter duties (Art. 24). To find out, answer “Do you publish open source?” under CRA class.",
       outNonEu: "not placed on the EU market",
-      outBody: "Based on your inputs ({reason}), Regulation (EU) 2024/2847 generally does not apply. Confirm with qualified EU legal counsel if you offer paid support, dual licensing, or commercial monetization.",
+      outBody: "Based on your inputs ({reason}), Regulation (EU) 2024/2847 generally does not apply. Confirm it with qualified EU legal counsel before relying on it.",
       inTitle: "Preliminary Orientation: In Scope of Regulation (EU) 2024/2847",
       lblClass: "Classification",
       lblEntity: "Entity",
-      noMicro: "No micro-enterprise exemption applies under the CRA.",
+      noMicro: "Micro and small enterprises are not exempt, but may use a simplified technical file (Art. 33(5)) and are not fined for missing the 24 h deadline (Art. 64(10)(a)).",
       cats: {
-        default: "Default Category (~90% of products) → Module A Internal Self-Assessment (Art. 32(1))",
-        class1: "Important Product Class I (Annex III) → Module A if harmonised standards applied in full, else Notified Body (Art. 32(2))",
-        class2: "Important Product Class II (Annex III) → Mandatory Third-Party Notified Body Assessment (Art. 32(3))",
-        critical: "Critical Product (Annex IV) → European Cybersecurity Certification (EUCC) or Notified Body (Art. 32(4))",
+        default: "Default Category: Module A Internal Self-Assessment (Art. 32(1))",
+        class1: "Important Product Class I (Annex III): Module A if harmonised standards applied in full, else Notified Body (Art. 32(2))",
+        class2: "Important Product Class II (Annex III): Notified body or EU certificate (Art. 32(3))",
+        critical: "Critical Product (Annex IV): EU certificate if the Commission requires one (Art. 8(1)), otherwise as Class II (Art. 32(4))",
       },
       supWarnTitle: "Article 13(8) Support Period Warning:",
       supWarnBody: "Your declared support period ({yrs} yrs) is shorter than the 5-year minimum baseline (unless expected product lifetime is genuinely shorter). Security updates must also remain accessible for at least 10 years or the support period, whichever is longer.",
       supOk: "Support period ({yrs} yrs) aligns with Article 13(8) baseline — communicate the exact end date clearly at point of sale.",
       planHead: "Prioritized Action Plan",
-      t0: ["IMMEDIATE", "Establish a product record in the Evidence Center tab and run a baseline SBOM scan."],
-      t1: ["ACTIVE · SEPT 11, 2026", "Art. 14 — Prepare 24h early warning / 72h notification / 14d (vulnerabilities) or 1-month (incidents) final report workflow for the ENISA Single Reporting Platform (applies retroactively to products already on the EU market)."],
-      t2: ["BY DEC 11, 2027", "Annex I Part II — Automate machine-readable CycloneDX 1.6 SBOM + OpenVEX triage per release."],
-      t3: ["BY DEC 11, 2027", "Art. 13 & Annex VII — Compile Technical Documentation (architecture, Annex I Risk Assessment, SDLC, SBOM, test reports; retain 10 years)."],
-      t4: ["BY DEC 11, 2027", "Art. 28 & Annex V — Sign EU Declaration of Conformity and affix CE marking."],
       sources: "Official Sources: EUR-Lex Regulation (EU) 2024/2847 (Art. 2, 13, 14, 28, 32, 71; Annexes I, III, IV, V, VII) · BSI TR-03183-2 v2.1.0 (non-binding technical guideline).",
       disclaimer: "Preliminary technical orientation only; not formal legal advice.",
       evCov: "Evidence Coverage: {done}/{total} ({pct}%)",
@@ -100,33 +116,28 @@
       stPending: "Pending", stProg: "In Progress", stDone: "Complete", stNa: "N/A",
       repProj: "Active product", repCov: "Documentary coverage", repScan: "Attached scan",
       repNoScan: "No scan attached in this session yet.", repGoScan: "Run a scan first",
-      repScanSummary: "{file} · Score {score}/100 · {deps} pkgs · {kev} KEV",
-      erasedMsg: "All locally stored projects, scan history, and checklist data have been permanently erased from this browser.",
+      repScanSummary: "{file} · Score {score}/100 · Packages: {deps} · KEV: {kev}",
     },
     es: {
       outTitle: "Orientación preliminar: probablemente fuera del ámbito del CRA",
       outFoss: "software de código abierto puramente no comercial (Considerando 18 / Art. 2)",
+      outSteward: "Si vendes una edición o ganas dinero con él, el CRA sí se aplica. Una organización que lo apoya de forma continuada puede ser su administrador, con obligaciones más ligeras (art. 24). Para saberlo, responde a «¿Publicas software libre?» en Clase CRA.",
       outNonEu: "no comercializado en el mercado de la UE",
-      outBody: "Según los datos indicados ({reason}), el Reglamento (UE) 2024/2847 no resulta aplicable en principio. Confírmalo con asesoramiento jurídico cualificado en la UE si ofreces soporte de pago, doble licencia o monetización comercial.",
+      outBody: "Según los datos indicados ({reason}), el Reglamento (UE) 2024/2847 no resulta aplicable en principio. Confírmalo con asesoramiento jurídico cualificado en la UE antes de darlo por hecho.",
       inTitle: "Orientación preliminar: sujeto al Reglamento (UE) 2024/2847 (CRA)",
       lblClass: "Clasificación",
       lblEntity: "Entidad",
-      noMicro: "El CRA no contempla exención para microempresas.",
+      noMicro: "Las micro y pequeñas empresas no están exentas, pero pueden usar una documentación técnica simplificada (art. 33(5)) y no se las multa por incumplir el plazo de 24 h (art. 64(10)(a)).",
       cats: {
-        default: "Categoría por defecto (~90 % de los productos) → Autoevaluación interna Módulo A (Art. 32(1))",
-        class1: "Producto importante Clase I (Anexo III) → Módulo A si se aplican íntegramente normas armonizadas; en caso contrario, Organismo Notificado (Art. 32(2))",
-        class2: "Producto importante Clase II (Anexo III) → Evaluación obligatoria por Organismo Notificado tercero (Art. 32(3))",
-        critical: "Producto crítico (Anexo IV) → Certificación europea de ciberseguridad (EUCC) u Organismo Notificado (Art. 32(4))",
+        default: "Categoría por defecto: Autoevaluación interna Módulo A (Art. 32(1))",
+        class1: "Producto importante Clase I (Anexo III): Módulo A si se aplican íntegramente normas armonizadas; en caso contrario, Organismo Notificado (Art. 32(2))",
+        class2: "Producto importante Clase II (Anexo III): Organismo notificado o certificado de la UE (Art. 32(3))",
+        critical: "Producto crítico (Anexo IV): Certificado de la UE si la Comisión lo exige (Art. 8(1)); si no, igual que la Clase II (Art. 32(4))",
       },
       supWarnTitle: "Aviso sobre periodo de soporte (Art. 13(8)):",
       supWarnBody: "El periodo de soporte declarado ({yrs} años) es inferior al mínimo general de 5 años (salvo que la vida útil prevista sea genuinamente inferior). Las actualizaciones de seguridad deben permanecer accesibles al menos 10 años o durante el periodo de soporte, lo que sea mayor.",
       supOk: "El periodo de soporte ({yrs} años) se alinea con la referencia del Art. 13(8); comunica la fecha exacta de finalización en el punto de venta.",
       planHead: "Plan de acción priorizado",
-      t0: ["INMEDIATO", "Crea la ficha de producto en el Centro de evidencias y ejecuta un escaneo SBOM inicial."],
-      t1: ["ACTIVO · 11 SEPT 2026", "Art. 14 — Prepara el flujo de preaviso en 24 h / notificación en 72 h / informe final en 14 días (vulnerabilidades) o 1 mes (incidentes graves) para la Plataforma Única de ENISA (aplicación retroactiva a productos ya en el mercado de la UE)."],
-      t2: ["HASTA 11 DIC 2027", "Anexo I Parte II — Automatiza SBOM CycloneDX 1.6 legible por máquina y triaje OpenVEX en cada versión."],
-      t3: ["HASTA 11 DIC 2027", "Art. 13 y Anexo VII — Compila el Expediente Técnico (arquitectura, evaluación de riesgos Anexo I, ciclo de vida seguro, SBOM, informes de pruebas; conservar 10 años)."],
-      t4: ["HASTA 11 DIC 2027", "Art. 28 y Anexo V — Firma la Declaración UE de Conformidad y coloca el marcado CE."],
       sources: "Fuentes oficiales: EUR-Lex Reglamento (UE) 2024/2847 (Arts. 2, 13, 14, 28, 32, 71; Anexos I, III, IV, V, VII) · BSI TR-03183-2 v2.1.0 (guía técnica no vinculante).",
       disclaimer: "Orientación técnica preliminar; no constituye asesoramiento jurídico formal.",
       evCov: "Cobertura documental: {done}/{total} ({pct}%)",
@@ -135,33 +146,28 @@
       stPending: "Pendiente", stProg: "En curso", stDone: "Completado", stNa: "N/A",
       repProj: "Producto activo", repCov: "Cobertura documental", repScan: "Escaneo adjunto",
       repNoScan: "Aún no hay ningún escaneo adjunto en esta sesión.", repGoScan: "Ejecutar un escaneo",
-      repScanSummary: "{file} · Puntuación {score}/100 · {deps} paq. · {kev} KEV",
-      erasedMsg: "Todos los proyectos, el historial de escaneos y la lista de control almacenados localmente se han borrado de este navegador.",
+      repScanSummary: "{file} · Nota {score}/100 · Paquetes: {deps} · KEV: {kev}",
     },
     de: {
       outTitle: "Vorläufige Einordnung: voraussichtlich außerhalb des CRA-Anwendungsbereichs",
       outFoss: "rein nichtkommerzielle Open-Source-Software (Erwägungsgrund 18 / Art. 2)",
+      outSteward: "Wenn Sie eine Ausgabe verkaufen oder damit Geld verdienen, gilt der CRA doch. Eine Organisation, die die Software dauerhaft unterstützt, kann ihr Verwalter sein, mit leichteren Pflichten (Art. 24). Beantworten Sie dazu „Veröffentlichen Sie Open Source?“ unter CRA-Klasse.",
       outNonEu: "nicht auf dem EU-Markt bereitgestellt",
-      outBody: "Auf Basis Ihrer Angaben ({reason}) findet die Verordnung (EU) 2024/2847 grundsätzlich keine Anwendung. Prüfen Sie mit qualifizierter EU-Rechtsberatung, falls kostenpflichtiger Support, Dual-Licensing oder kommerzielle Monetarisierung vorliegen.",
+      outBody: "Auf Basis Ihrer Angaben ({reason}) findet die Verordnung (EU) 2024/2847 grundsätzlich keine Anwendung. Klären Sie das mit qualifizierter EU-Rechtsberatung, bevor Sie sich darauf verlassen.",
       inTitle: "Vorläufige Einordnung: im Anwendungsbereich der Verordnung (EU) 2024/2847 (CRA)",
       lblClass: "Einstufung",
       lblEntity: "Organisation",
-      noMicro: "Unter dem CRA gilt keine Ausnahme für Kleinstunternehmen.",
+      noMicro: "Kleinst- und Kleinunternehmen sind nicht ausgenommen, dürfen aber eine vereinfachte technische Dokumentation nutzen (Art. 33(5)) und erhalten kein Bußgeld für das Versäumen der 24-h-Frist (Art. 64(10)(a)).",
       cats: {
-        default: "Standardkategorie (~90 % der Produkte) → Interne Kontrolle Modul A (Art. 32 Abs. 1)",
-        class1: "Wichtiges Produkt Klasse I (Anhang III) → Modul A bei vollständiger Anwendung harmonisierter Normen, sonst Benannte Stelle (Art. 32 Abs. 2)",
-        class2: "Wichtiges Produkt Klasse II (Anhang III) → Verpflichtende Prüfung durch Benannte Stelle (Art. 32 Abs. 3)",
-        critical: "Kritisches Produkt (Anhang IV) → Europäische Cybersicherheitszertifizierung (EUCC) oder Benannte Stelle (Art. 32 Abs. 4)",
+        default: "Standardkategorie: Interne Kontrolle Modul A (Art. 32 Abs. 1)",
+        class1: "Wichtiges Produkt Klasse I (Anhang III): Modul A bei vollständiger Anwendung harmonisierter Normen, sonst notifizierte Stelle (Art. 32 Abs. 2)",
+        class2: "Wichtiges Produkt Klasse II (Anhang III): Notifizierte Stelle oder EU-Zertifikat (Art. 32 Abs. 3)",
+        critical: "Kritisches Produkt (Anhang IV): EU-Zertifikat, falls die Kommission es vorschreibt (Art. 8 Abs. 1), sonst wie Klasse II (Art. 32 Abs. 4)",
       },
-      supWarnTitle: "Hinweis zum Support-Zeitraum (Art. 13 Abs. 8):",
-      supWarnBody: "Der angegebene Support-Zeitraum ({yrs} Jahre) liegt unter dem 5-Jahres-Richtwert (sofern die erwartete Nutzungsdauer nicht tatsächlich kürzer ist). Sicherheitsupdates müssen mindestens 10 Jahre oder für die Supportdauer verfügbar bleiben.",
-      supOk: "Der Support-Zeitraum ({yrs} Jahre) entspricht dem Richtwert nach Art. 13 Abs. 8 — geben Sie das genaue Enddatum klar beim Verkauf an.",
+      supWarnTitle: "Hinweis zum Unterstützungszeitraum (Art. 13 Abs. 8):",
+      supWarnBody: "Der angegebene Unterstützungszeitraum ({yrs} Jahre) liegt unter dem 5-Jahres-Richtwert (sofern die erwartete Nutzungsdauer nicht tatsächlich kürzer ist). Sicherheitsupdates müssen mindestens 10 Jahre oder für die Supportdauer verfügbar bleiben.",
+      supOk: "Der Unterstützungszeitraum ({yrs} Jahre) entspricht dem Richtwert nach Art. 13 Abs. 8 — geben Sie das genaue Enddatum klar beim Verkauf an.",
       planHead: "Priorisierter Aktionsplan",
-      t0: ["SOFORT", "Produktdatensatz im Nachweis-Center anlegen und einen Basis-SBOM-Scan durchführen."],
-      t1: ["AKTIV · 11. SEPT. 2026", "Art. 14 — Workflow für 24-h-Frühwarnung / 72-h-Meldung / Abschlussbericht in 14 Tagen (Schwachstellen) bzw. 1 Monat (Vorfälle) an die zentrale ENISA-Meldeplattform einrichten (gilt rückwirkend)."],
-      t2: ["BIS 11. DEZ. 2027", "Anhang I Teil II — Maschinenlesbare CycloneDX-1.6-SBOM und OpenVEX-Triage je Release automatisieren."],
-      t3: ["BIS 11. DEZ. 2027", "Art. 13 & Anhang VII — Technische Dokumentation erstellen (Architektur, Risikobewertung Anhang I, SDLC, SBOM, Prüfberichte; 10 Jahre aufbewahren)."],
-      t4: ["BIS 11. DEZ. 2027", "Art. 28 & Anhang V — EU-Konformitätserklärung unterzeichnen und CE-Kennzeichnung anbringen."],
       sources: "Offizielle Quellen: EUR-Lex Verordnung (EU) 2024/2847 (Art. 2, 13, 14, 28, 32, 71; Anhänge I, III, IV, V, VII) · BSI TR-03183-2 v2.1.0 (unverbindliche technische Richtlinie).",
       disclaimer: "Nur vorläufige technische Orientierung; keine formelle Rechtsberatung.",
       evCov: "Nachweisabdeckung: {done}/{total} ({pct}%)",
@@ -170,68 +176,58 @@
       stPending: "Offen", stProg: "In Arbeit", stDone: "Abgeschlossen", stNa: "N/A",
       repProj: "Aktives Produkt", repCov: "Dokumentationsabdeckung", repScan: "Angehängter Scan",
       repNoScan: "In dieser Sitzung wurde noch kein Scan angehängt.", repGoScan: "Zuerst Scan starten",
-      repScanSummary: "{file} · Wert {score}/100 · {deps} Pakete · {kev} KEV",
-      erasedMsg: "Alle lokal gespeicherten Projekte, Scan-Verläufe und Checklisten wurden aus diesem Browser gelöscht.",
+      repScanSummary: "{file} · Note {score}/100 · Pakete: {deps} · KEV: {kev}",
     },
     fr: {
-      outTitle: "Orientation préliminaire : probablement hors champ du CRA",
+      outTitle: "Orientation préliminaire : probablement hors champ du CRA",
       outFoss: "logiciel open source purement non commercial (Considérant 18 / Art. 2)",
+      outSteward: "Si vous en vendez une édition ou en tirez de l'argent, le CRA s'applique bien. Une organisation qui le soutient durablement peut en être l'intendant, avec des obligations allégées (art. 24). Pour le savoir, répondez à « Publiez-vous un logiciel libre ? » dans Classe CRA.",
       outNonEu: "non mis sur le marché de l'UE",
-      outBody: "Selon vos réponses ({reason}), le règlement (UE) 2024/2847 ne s'applique généralement pas. Vérifiez auprès d'un conseil juridique qualifié dans l'UE si vous proposez un support payant, une double licence ou une monétisation commerciale.",
-      inTitle: "Orientation préliminaire : soumis au règlement (UE) 2024/2847 (CRA)",
+      outBody: "Selon vos réponses ({reason}), le règlement (UE) 2024/2847 ne s'applique généralement pas. Faites-le confirmer par un conseil juridique qualifié dans l'UE avant de vous y fier.",
+      inTitle: "Orientation préliminaire : soumis au règlement (UE) 2024/2847 (CRA)",
       lblClass: "Classification",
       lblEntity: "Entité",
-      noMicro: "Aucune exemption pour les microentreprises n'existe dans le CRA.",
+      noMicro: "Les micro et petites entreprises ne sont pas exemptées, mais peuvent utiliser une documentation technique simplifiée (art. 33(5)) et n'encourent pas d'amende pour le non-respect du délai de 24 h (art. 64(10)(a)).",
       cats: {
-        default: "Catégorie par défaut (~90 % des produits) → Auto-évaluation interne Module A (Art. 32(1))",
-        class1: "Produit important Classe I (Annexe III) → Module A si normes harmonisées appliquées intégralement, sinon Organisme notifié (Art. 32(2))",
-        class2: "Produit important Classe II (Annexe III) → Évaluation obligatoire par un Organisme notifié tiers (Art. 32(3))",
-        critical: "Produit critique (Annexe IV) → Certification européenne de cybersécurité (EUCC) ou Organisme notifié (Art. 32(4))",
+        default: "Catégorie par défaut : Auto-évaluation interne Module A (Art. 32(1))",
+        class1: "Produit important Classe I (Annexe III) : Module A si normes harmonisées appliquées intégralement, sinon Organisme notifié (Art. 32(2))",
+        class2: "Produit important Classe II (Annexe III) : Organisme notifié ou certificat de l'UE (Art. 32(3))",
+        critical: "Produit critique (Annexe IV) : Certificat de l'UE si la Commission l'exige (Art. 8(1)), sinon comme la Classe II (Art. 32(4))",
       },
-      supWarnTitle: "Avertissement période de support (Art. 13(8)) :",
-      supWarnBody: "La période de support déclarée ({yrs} ans) est inférieure au seuil minimal de 5 ans (sauf durée de vie prévue réellement plus courte). Les mises à jour de sécurité doivent rester accessibles au moins 10 ans ou pendant la période de support.",
-      supOk: "La période de support ({yrs} ans) correspond à la référence de l'Art. 13(8) — indiquez clairement la date de fin au point de vente.",
+      supWarnTitle: "Avertissement période d'assistance (Art. 13(8)) :",
+      supWarnBody: "La période d'assistance déclarée ({yrs} ans) est inférieure au seuil minimal de 5 ans (sauf durée de vie prévue réellement plus courte). Les mises à jour de sécurité doivent rester accessibles au moins 10 ans ou pendant la période d'assistance.",
+      supOk: "La période d'assistance ({yrs} ans) correspond à la référence de l'Art. 13(8) — indiquez clairement la date de fin au point de vente.",
       planHead: "Plan d'action priorisé",
-      t0: ["IMMÉDIAT", "Créez la fiche produit dans le Centre de preuves et lancez une analyse SBOM initiale."],
-      t1: ["ACTIF · 11 SEPT. 2026", "Art. 14 — Préparez le circuit d'alerte précoce 24 h / notification 72 h / rapport final sous 14 jours (vulnérabilités) ou 1 mois (incidents) vers la plateforme unique ENISA (application rétroactive)."],
-      t2: ["D'ICI LE 11 DÉC. 2027", "Annexe I Partie II — Automatisez le SBOM CycloneDX 1.6 lisible par machine et le triage OpenVEX à chaque version."],
-      t3: ["D'ICI LE 11 DÉC. 2027", "Art. 13 & Annexe VII — Constituez le dossier technique (architecture, analyse de risques Annexe I, SDLC, SBOM, rapports de tests ; conservation 10 ans)."],
-      t4: ["D'ICI LE 11 DÉC. 2027", "Art. 28 & Annexe V — Signez la déclaration UE de conformité et apposez le marquage CE."],
-      sources: "Sources officielles : EUR-Lex Règlement (UE) 2024/2847 (Art. 2, 13, 14, 28, 32, 71 ; Annexes I, III, IV, V, VII) · BSI TR-03183-2 v2.1.0 (guide technique non contraignant).",
-      disclaimer: "Orientation technique préliminaire uniquement ; ne constitue pas un avis juridique formel.",
-      evCov: "Couverture documentaire : {done}/{total} ({pct}%)",
+      sources: "Sources officielles : EUR-Lex Règlement (UE) 2024/2847 (Art. 2, 13, 14, 28, 32, 71 ; Annexes I, III, IV, V, VII) · BSI TR-03183-2 v2.1.0 (guide technique non contraignant).",
+      disclaimer: "Orientation technique préliminaire uniquement ; ne constitue pas un avis juridique formel.",
+      evCov: "Couverture documentaire : {done}/{total} ({pct}%)",
       evPhLink: "Fichier ou lien de preuve (ex. sbom-cyclonedx-1.6.json)",
       evPhNote: "Justification / note de revue",
       stPending: "En attente", stProg: "En cours", stDone: "Terminé", stNa: "N/A",
       repProj: "Produit actif", repCov: "Couverture documentaire", repScan: "Analyse jointe",
       repNoScan: "Aucune analyse jointe dans cette session.", repGoScan: "Lancer une analyse",
-      repScanSummary: "{file} · Score {score}/100 · {deps} paq. · {kev} KEV",
-      erasedMsg: "Tous les projets, l'historique d'analyses et les listes stockés localement ont été effacés de ce navigateur.",
+      repScanSummary: "{file} · Note {score}/100 · Paquets : {deps} · KEV : {kev}",
     },
     it: {
       outTitle: "Orientamento preliminare: probabilmente fuori dall'ambito del CRA",
       outFoss: "software open source puramente non commerciale (Considerando 18 / Art. 2)",
+      outSteward: "Se ne vendi un'edizione o ci guadagni, il CRA si applica. Un'organizzazione che lo sostiene in modo continuativo può esserne il gestore, con obblighi più leggeri (art. 24). Per saperlo, rispondi a «Pubblichi software libero?» in Classe CRA.",
       outNonEu: "non immesso sul mercato UE",
-      outBody: "In base ai dati inseriti ({reason}), il Regolamento (UE) 2024/2847 generalmente non si applica. Verifica con un consulente legale UE qualificato in caso di supporto a pagamento, doppia licenza o monetizzazione commerciale.",
+      outBody: "In base ai dati inseriti ({reason}), il Regolamento (UE) 2024/2847 generalmente non si applica. Fallo confermare da un consulente legale UE qualificato prima di darlo per certo.",
       inTitle: "Orientamento preliminare: soggetto al Regolamento (UE) 2024/2847 (CRA)",
       lblClass: "Classificazione",
       lblEntity: "Organizzazione",
-      noMicro: "Il CRA non prevede esenzioni per le microimprese.",
+      noMicro: "Le micro e piccole imprese non sono esentate, ma possono usare una documentazione tecnica semplificata (art. 33(5)) e non sono sanzionate per il mancato rispetto del termine di 24 h (art. 64(10)(a)).",
       cats: {
-        default: "Categoria predefinita (~90% dei prodotti) → Autovalutazione interna Modulo A (Art. 32(1))",
-        class1: "Prodotto importante Classe I (Allegato III) → Modulo A se le norme armonizzate sono applicate integralmente, altrimenti Organismo Notificato (Art. 32(2))",
-        class2: "Prodotto importante Classe II (Allegato III) → Valutazione obbligatoria da parte di Organismo Notificato terzo (Art. 32(3))",
-        critical: "Prodotto critico (Allegato IV) → Certificazione europea di cibersicurezza (EUCC) o Organismo Notificato (Art. 32(4))",
+        default: "Categoria predefinita: Autovalutazione interna Modulo A (Art. 32(1))",
+        class1: "Prodotto importante Classe I (Allegato III): Modulo A se le norme armonizzate sono applicate integralmente, altrimenti Organismo Notificato (Art. 32(2))",
+        class2: "Prodotto importante Classe II (Allegato III): Organismo notificato o certificato UE (Art. 32(3))",
+        critical: "Prodotto critico (Allegato IV): Certificato UE se la Commissione lo impone (Art. 8(1)), altrimenti come la Classe II (Art. 32(4))",
       },
-      supWarnTitle: "Avviso periodo di supporto (Art. 13(8)):",
-      supWarnBody: "Il periodo di supporto dichiarato ({yrs} anni) è inferiore alla soglia minima di 5 anni (salvo vita utile prevista realmente più breve). Gli aggiornamenti di sicurezza devono restare accessibili almeno 10 anni o per l'intera durata del supporto.",
-      supOk: "Il periodo di supporto ({yrs} anni) è allineato al riferimento dell'Art. 13(8) — indica chiaramente la data di fine al punto vendita.",
+      supWarnTitle: "Avviso periodo di assistenza (Art. 13(8)):",
+      supWarnBody: "Il periodo di assistenza dichiarato ({yrs} anni) è inferiore alla soglia minima di 5 anni (salvo vita utile prevista realmente più breve). Gli aggiornamenti di sicurezza devono restare accessibili almeno 10 anni o per l'intera durata del supporto.",
+      supOk: "Il periodo di assistenza ({yrs} anni) è allineato al riferimento dell'Art. 13(8) — indica chiaramente la data di fine al punto vendita.",
       planHead: "Piano d'azione prioritario",
-      t0: ["IMMEDIATO", "Crea la scheda prodotto nel Centro prove ed esegui una scansione SBOM di base."],
-      t1: ["ATTIVO · 11 SETT 2026", "Art. 14 — Prepara il flusso di preallarme 24 h / notifica 72 h / report finale entro 14 giorni (vulnerabilità) o 1 mese (incidenti) sulla piattaforma unica ENISA (applicazione retroattiva)."],
-      t2: ["ENTRO 11 DIC 2027", "Allegato I Parte II — Automatizza SBOM CycloneDX 1.6 leggibile da macchina e triage OpenVEX per ogni release."],
-      t3: ["ENTRO 11 DIC 2027", "Art. 13 e Allegato VII — Compila il Fascicolo Tecnico (architettura, valutazione dei rischi Allegato I, SDLC, SBOM, report di test; conservazione 10 anni)."],
-      t4: ["ENTRO 11 DIC 2027", "Art. 28 e Allegato V — Firma la Dichiarazione UE di conformità e apponi la marcatura CE."],
       sources: "Fonti ufficiali: EUR-Lex Regolamento (UE) 2024/2847 (Artt. 2, 13, 14, 28, 32, 71; Allegati I, III, IV, V, VII) · BSI TR-03183-2 v2.1.0 (linea guida tecnica non vincolante).",
       disclaimer: "Solo orientamento tecnico preliminare; non costituisce consulenza legale formale.",
       evCov: "Copertura documentale: {done}/{total} ({pct}%)",
@@ -240,33 +236,28 @@
       stPending: "In sospeso", stProg: "In corso", stDone: "Completato", stNa: "N/A",
       repProj: "Prodotto attivo", repCov: "Copertura documentale", repScan: "Scansione allegata",
       repNoScan: "Nessuna scansione allegata in questa sessione.", repGoScan: "Esegui una scansione",
-      repScanSummary: "{file} · Punteggio {score}/100 · {deps} pacc. · {kev} KEV",
-      erasedMsg: "Tutti i progetti, la cronologia delle scansioni e le checklist salvate localmente sono stati eliminati da questo browser.",
+      repScanSummary: "{file} · Punteggio {score}/100 · Pacchetti: {deps} · KEV: {kev}",
     },
     nl: {
       outTitle: "Voorlopige oriëntatie: waarschijnlijk buiten het toepassingsgebied van de CRA",
       outFoss: "puur niet-commerciële open-sourcesoftware (Overweging 18 / Art. 2)",
+      outSteward: "Verkoopt u een editie of verdient u er geld mee, dan geldt de CRA wel. Een organisatie die de software doorlopend ondersteunt, kan daarvan de steward zijn, met lichtere plichten (art. 24). Beantwoord daarvoor “Publiceert u open source?” onder CRA-klasse.",
       outNonEu: "niet op de EU-markt gebracht",
-      outBody: "Op basis van uw invoer ({reason}) is Verordening (EU) 2024/2847 doorgaans niet van toepassing. Controleer dit met gekwalificeerd EU-juridisch advies als u betaalde ondersteuning, dubbele licenties of commerciële exploitatie aanbiedt.",
+      outBody: "Op basis van uw invoer ({reason}) is Verordening (EU) 2024/2847 doorgaans niet van toepassing. Laat dit bevestigen door gekwalificeerd EU-juridisch advies voordat u ervan uitgaat.",
       inTitle: "Voorlopige oriëntatie: valt onder Verordening (EU) 2024/2847 (CRA)",
       lblClass: "Classificatie",
       lblEntity: "Organisatie",
-      noMicro: "De CRA kent geen vrijstelling voor micro-ondernemingen.",
+      noMicro: "Micro- en kleine ondernemingen zijn niet vrijgesteld, maar mogen vereenvoudigde technische documentatie gebruiken (art. 33(5)) en krijgen geen boete voor het missen van de 24-uurstermijn (art. 64(10)(a)).",
       cats: {
-        default: "Standaardcategorie (~90% van producten) → Interne zelfbeoordeling Module A (Art. 32(1))",
-        class1: "Belangrijk product Klasse I (Bijlage III) → Module A bij volledige toepassing van geharmoniseerde normen, anders Aangemelde Instantie (Art. 32(2))",
-        class2: "Belangrijk product Klasse II (Bijlage III) → Verplichte beoordeling door externe Aangemelde Instantie (Art. 32(3))",
-        critical: "Kritiek product (Bijlage IV) → Europese cyberbeveiligingscertificering (EUCC) of Aangemelde Instantie (Art. 32(4))",
+        default: "Standaardcategorie: Interne zelfbeoordeling Module A (Art. 32(1))",
+        class1: "Belangrijk product Klasse I (Bijlage III): Module A bij volledige toepassing van geharmoniseerde normen, anders Aangemelde Instantie (Art. 32(2))",
+        class2: "Belangrijk product Klasse II (Bijlage III): Aangemelde instantie of EU-certificaat (Art. 32(3))",
+        critical: "Kritiek product (Bijlage IV): EU-certificaat als de Commissie dat verplicht stelt (Art. 8(1)), anders zoals Klasse II (Art. 32(4))",
       },
       supWarnTitle: "Waarschuwing ondersteuningsperiode (Art. 13(8)):",
       supWarnBody: "Uw opgegeven ondersteuningsperiode ({yrs} jaar) is korter dan het minimum van 5 jaar (tenzij de verwachte levensduur aantoonbaar korter is). Beveiligingsupdates moeten minstens 10 jaar of gedurende de ondersteuningsperiode beschikbaar blijven.",
       supOk: "De ondersteuningsperiode ({yrs} jaar) sluit aan bij Art. 13(8) — vermeld de exacte einddatum duidelijk bij verkoop.",
       planHead: "Geprioriteerd actieplan",
-      t0: ["DIRECT", "Maak een productdossier aan in het Bewijscentrum en voer een basis-SBOM-scan uit."],
-      t1: ["ACTIEF · 11 SEPT 2026", "Art. 14 — Richt de 24u-vroegtijdige waarschuwing / 72u-melding / eindrapportage binnen 14 dagen (kwetsbaarheden) of 1 maand (incidenten) in voor het ENISA-meldplatform (geldt met terugwerkende kracht)."],
-      t2: ["VOOR 11 DEC 2027", "Bijlage I Deel II — Automatiseer machineleesbare CycloneDX 1.6 SBOM en OpenVEX-triage per release."],
-      t3: ["VOOR 11 DEC 2027", "Art. 13 & Bijlage VII — Stel het Technisch Dossier samen (architectuur, risicobeoordeling Bijlage I, SDLC, SBOM, testrapporten; 10 jaar bewaren)."],
-      t4: ["VOOR 11 DEC 2027", "Art. 28 & Bijlage V — Onderteken de EU-conformiteitsverklaring en breng de CE-markering aan."],
       sources: "Officiële bronnen: EUR-Lex Verordening (EU) 2024/2847 (Art. 2, 13, 14, 28, 32, 71; Bijlagen I, III, IV, V, VII) · BSI TR-03183-2 v2.1.0 (niet-bindende technische richtlijn).",
       disclaimer: "Alleen voorlopige technische oriëntatie; geen formeel juridisch advies.",
       evCov: "Bewijsdekking: {done}/{total} ({pct}%)",
@@ -275,8 +266,7 @@
       stPending: "Open", stProg: "Bezig", stDone: "Voltooid", stNa: "N/A",
       repProj: "Actief product", repCov: "Documentdekking", repScan: "Bijgevoegde scan",
       repNoScan: "Nog geen scan bijgevoegd in deze sessie.", repGoScan: "Eerst scan uitvoeren",
-      repScanSummary: "{file} · Score {score}/100 · {deps} pakketten · {kev} KEV",
-      erasedMsg: "Alle lokaal opgeslagen projecten, scangeschiedenis en checklists zijn uit deze browser gewist.",
+      repScanSummary: "{file} · Score {score}/100 · Pakketten: {deps} · KEV: {kev}",
     },
   };
 
@@ -284,9 +274,89 @@
     return WIZ_I18N[getLang()] || WIZ_I18N.en;
   }
 
-  // 1. Strictly Local Mode vs Connected Mode
+  // Notices: one visible message box, always in the chosen language [en, es, de, fr, it, nl]
+  const NOTICE_LANGS = ["en", "es", "de", "fr", "it", "nl"];
+  const NOTICE_TEXT = {
+    full: ["Browser storage is full or blocked: changes are kept in memory only. Export a JSON backup now to avoid losing work.", "El almacenamiento del navegador está lleno o bloqueado: los cambios solo están en memoria. Exporta ahora una copia JSON para no perder el trabajo.", "Der Browserspeicher ist voll oder blockiert: Änderungen liegen nur im Arbeitsspeicher. Exportieren Sie jetzt eine JSON-Sicherung, damit nichts verloren geht.", "Le stockage du navigateur est plein ou bloqué : les modifications ne sont qu'en mémoire. Exportez maintenant une sauvegarde JSON pour ne rien perdre.", "La memoria del browser è piena o bloccata: le modifiche sono solo in memoria temporanea. Esporta ora un backup JSON per non perdere il lavoro.", "De browseropslag is vol of geblokkeerd: wijzigingen staan alleen in het geheugen. Exporteer nu een JSON-back-up om geen werk te verliezen."],
+    otherTab: ["Another tab saved newer changes. Saving is paused so nothing is overwritten; reload the page or export a backup.", "Otra pestaña ha guardado cambios más recientes. El guardado está en pausa para no sobrescribirlos; recarga la página o exporta una copia.", "Ein anderer Tab hat neuere Änderungen gespeichert. Das Speichern ist pausiert, um nichts zu überschreiben; laden Sie die Seite neu oder exportieren Sie eine Sicherung.", "Un autre onglet a enregistré des modifications plus récentes. L'enregistrement est suspendu pour ne rien écraser ; rechargez la page ou exportez une sauvegarde.", "Un'altra scheda ha salvato modifiche più recenti. Il salvataggio è in pausa per non sovrascriverle; ricarica la pagina o esporta un backup.", "Een ander tabblad heeft nieuwere wijzigingen opgeslagen. Opslaan is gepauzeerd om niets te overschrijven; herlaad de pagina of exporteer een back-up."],
+    erased: ["All locally stored projects, scan history, and checklist data have been permanently erased from this browser.", "Todos los proyectos, el historial de escaneos y la lista de control almacenados localmente se han borrado de este navegador.", "Alle lokal gespeicherten Projekte, Scan-Verläufe und Checklisten wurden aus diesem Browser gelöscht.", "Tous les projets, l'historique d'analyses et les listes stockés localement ont été effacés de ce navigateur.", "Tutti i progetti, la cronologia delle scansioni e le checklist salvate localmente sono stati eliminati da questo browser.", "Alle lokaal opgeslagen projecten, scangeschiedenis en checklists zijn uit deze browser gewist."],
+    saved: ["Saved: {name}, version {version}.", "Guardado: {name}, versión {version}.", "Gespeichert: {name}, Version {version}.", "Enregistré : {name}, version {version}.", "Salvato: {name}, versione {version}.", "Opgeslagen: {name}, versie {version}."],
+    importedOne: ["{name} imported.", "{name}: importado.", "{name} importiert.", "{name} : importé.", "{name}: importato.", "{name} geïmporteerd."],
+    importedAll: ["Workspace replaced with the backup. Products: {n}.", "Espacio de trabajo sustituido por la copia. Productos: {n}.", "Arbeitsbereich durch die Sicherung ersetzt. Produkte: {n}.", "Espace de travail remplacé par la sauvegarde. Produits : {n}.", "Area di lavoro sostituita con il backup. Prodotti: {n}.", "Werkruimte vervangen door de back-up. Producten: {n}."],
+    deleted: ["{name} deleted, with its scans.", "{name}: borrado, con sus escaneos.", "{name} gelöscht, mit allen Scans dieses Produkts.", "{name} : supprimé, avec ses analyses.", "{name}: eliminato, con le sue scansioni.", "{name} verwijderd, met de bijbehorende scans."],
+    restored: ["{name} is back, with its scans.", "{name}: recuperado, con sus escaneos.", "{name} ist wieder da, mit allen Scans.", "{name} : récupéré, avec ses analyses.", "{name}: ripristinato, con le sue scansioni.", "{name} is terug, met de bijbehorende scans."],
+    undone: ["Import undone. Your previous data is back.", "Importación deshecha. Vuelves a tener tus datos anteriores.", "Import rückgängig gemacht. Ihre vorherigen Daten sind wieder da.", "Import annulé. Vos données précédentes sont rétablies.", "Importazione annullata. I dati precedenti sono stati ripristinati.", "Import ongedaan gemaakt. Uw eerdere gegevens zijn terug."],
+    badJson: ["Nothing was imported: the file is damaged or is not a JSON file.", "No se ha importado nada: el archivo está dañado o no es un archivo JSON.", "Es wurde nichts importiert: Die Datei ist beschädigt oder keine JSON-Datei.", "Rien n'a été importé : le fichier est endommagé ou n'est pas un fichier JSON.", "Non è stato importato nulla: il file è danneggiato o non è un file JSON.", "Er is niets geïmporteerd: het bestand is beschadigd of geen JSON-bestand."],
+    notBackup: ["Nothing was imported: this file is not a CRAComply backup.", "No se ha importado nada: este archivo no es una copia de CRAComply.", "Es wurde nichts importiert: Diese Datei ist keine CRAComply-Sicherung.", "Rien n'a été importé : ce fichier n'est pas une sauvegarde CRAComply.", "Non è stato importato nulla: questo file non è un backup di CRAComply.", "Er is niets geïmporteerd: dit bestand is geen CRAComply-back-up."],
+    badData: ["Nothing was imported: the backup has missing or incorrect data. Export it again and retry.", "No se ha importado nada: a la copia le faltan datos o tiene datos incorrectos. Vuelve a exportarla e inténtalo de nuevo.", "Es wurde nichts importiert: In der Sicherung fehlen Daten oder sie sind fehlerhaft. Exportieren Sie sie erneut und versuchen Sie es noch einmal.", "Rien n'a été importé : la sauvegarde contient des données manquantes ou incorrectes. Exportez-la de nouveau et réessayez.", "Non è stato importato nulla: nel backup ci sono dati mancanti o errati. Esportalo di nuovo e riprova.", "Er is niets geïmporteerd: in de back-up ontbreken gegevens of ze kloppen niet. Exporteer opnieuw en probeer het nog eens."],
+    tooBig: ["Nothing was imported: the file is larger than 5 MB.", "No se ha importado nada: el archivo supera los 5 MB.", "Es wurde nichts importiert: Die Datei ist größer als 5 MB.", "Rien n'a été importé : le fichier dépasse 5 Mo.", "Non è stato importato nulla: il file supera i 5 MB.", "Er is niets geïmporteerd: het bestand is groter dan 5 MB."],
+    badLogo: ["Logo not accepted: use a PNG, JPEG, WebP or script-free SVG under 1.5 MB.", "Logotipo no aceptado: usa un PNG, JPEG, WebP o SVG sin scripts de menos de 1,5 MB.", "Logo abgelehnt: Verwenden Sie PNG, JPEG, WebP oder SVG ohne Skripte unter 1,5 MB.", "Logo refusé : utilisez un PNG, JPEG, WebP ou SVG sans script de moins de 1,5 Mo.", "Logo non accettato: usa un PNG, JPEG, WebP o SVG senza script sotto 1,5 MB.", "Logo geweigerd: gebruik een PNG, JPEG, WebP of SVG zonder scripts, kleiner dan 1,5 MB."],
+    askAdd: ["Add {name} to your products? Your other products stay as they are.", "¿Añadir {name} a tus productos? Los demás no cambian.", "{name} zu Ihren Produkten hinzufügen? Die übrigen Produkte bleiben unverändert.", "Ajouter {name} à vos produits ? Les autres ne changent pas.", "Aggiungere {name} ai tuoi prodotti? Gli altri non cambiano.", "{name} aan uw producten toevoegen? De andere producten blijven ongewijzigd."],
+    askReplace: ["{name} is already here. Replace it with the version in the backup? You can undo this right after importing.", "{name} ya está aquí. ¿Sustituirlo por el de la copia? Podrás deshacerlo justo después de importar.", "{name} ist bereits vorhanden. Durch den Stand aus der Sicherung ersetzen? Direkt nach dem Import können Sie das rückgängig machen.", "{name} existe déjà ici. Le remplacer par celui de la sauvegarde ? Vous pourrez annuler juste après l'import.", "{name} è già presente. Sostituirlo con quello del backup? Potrai annullare subito dopo l'importazione.", "{name} staat hier al. Vervangen door de versie uit de back-up? U kunt dit direct na het importeren ongedaan maken."],
+    askAll: ["Replace ALL products and the scan history in this browser with the backup? Products in the backup: {n}. You can undo this right after importing.", "¿Sustituir TODOS los productos y el historial de escaneos de este navegador por los de la copia? Productos en la copia: {n}. Podrás deshacerlo justo después de importar.", "ALLE Produkte und den Scan-Verlauf in diesem Browser durch die Sicherung ersetzen? Produkte in der Sicherung: {n}. Direkt nach dem Import können Sie das rückgängig machen.", "Remplacer TOUS les produits et l'historique d'analyses de ce navigateur par la sauvegarde ? Produits dans la sauvegarde : {n}. Vous pourrez annuler juste après l'import.", "Sostituire TUTTI i prodotti e la cronologia delle scansioni di questo browser con il backup? Prodotti nel backup: {n}. Potrai annullare subito dopo l'importazione.", "ALLE producten en de scangeschiedenis in deze browser vervangen door de back-up? Producten in de back-up: {n}. U kunt dit direct na het importeren ongedaan maken."],
+    askDelete: ["Delete {name} from this browser, with its evidence, checklist and scans? Your other products stay as they are. You can undo this right after.", "¿Borrar {name} de este navegador, con sus evidencias, su lista y sus escaneos? Los demás productos no cambian. Podrás deshacerlo justo después.", "{name} mit Nachweisen, Checkliste und Scans aus diesem Browser löschen? Die übrigen Produkte bleiben unverändert. Direkt danach können Sie es rückgängig machen.", "Supprimer {name} de ce navigateur, avec ses preuves, sa liste et ses analyses ? Les autres produits ne changent pas. Vous pourrez annuler juste après.", "Eliminare {name} da questo browser, con le sue prove, la checklist e le scansioni? Gli altri prodotti non cambiano. Potrai annullare subito dopo.", "{name} uit deze browser verwijderen, met bewijs, checklist en scans? Uw andere producten blijven zoals ze zijn. U kunt dit direct daarna ongedaan maken."],
+    undoBtn: ["Undo", "Deshacer", "Rückgängig", "Annuler", "Annulla", "Ongedaan maken"],
+    closeBtn: ["Close notice", "Cerrar aviso", "Hinweis schließen", "Fermer l'avis", "Chiudi avviso", "Melding sluiten"],
+  };
+  // The day on the user's clock; universal time is still on the day before just after midnight.
+  function localDay(now = new Date()) {
+    return [now.getFullYear(), now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, "0")).join("-");
+  }
+  // File name for a backup: product, version and day, without characters Windows or macOS reject.
+  function backupName(proj, day = localDay()) {
+    const clean = (v) => String(v || "").replace(/[^\p{L}\p{N}._-]+/gu, "-").replace(/^[-.]+|[-.]+$/g, "").slice(0, 60);
+    const what = proj ? [clean(proj.name) || "product", clean(proj.version)].filter(Boolean).join("-") : "backup";
+    return `cracomply-${what}-${day}.json`;
+  }
+
+  const NOTICE_ERRORS = new Set(["full", "otherTab", "badJson", "notBackup", "badData", "tooBig", "badLogo"]);
+  let currentNotice = null;
+
+  function noticeText(key, vars) {
+    const i = Math.max(0, NOTICE_LANGS.indexOf(getLang()));
+    return NOTICE_TEXT[key][i].replace(/\{(\w+)\}/g, (_, k) => String((vars || {})[k] ?? ""));
+  }
+
+  function renderNotice() {
+    const box = document.getElementById("wsNotice");
+    const text = document.getElementById("wsNoticeText");
+    if (!box || !text) return;
+    const n = currentNotice;
+    text.textContent = n ? noticeText(n.key, n.vars) : "";
+    box.classList.toggle("hidden", !n);
+    box.classList.toggle("err", !!n && NOTICE_ERRORS.has(n.key));
+    const undo = document.getElementById("wsNoticeUndo");
+    if (undo) {
+      undo.textContent = noticeText("undoBtn");
+      undo.classList.toggle("hidden", !(n && n.undo));
+    }
+    document.getElementById("wsNoticeClose")?.setAttribute("aria-label", noticeText("closeBtn"));
+  }
+
+  function showNotice(key, vars, undo) {
+    currentNotice = { key, vars, undo: !!undo };
+    renderNotice();
+  }
+
+  function hideNotice() {
+    currentNotice = null;
+    renderNotice();
+  }
+
+  // 1. Strictly Local mode vs Connected mode
   function isStrictlyLocal() {
     return safeGet(MODE_KEY) === "1";
+  }
+
+  // Until the visitor has picked a mode, the scanner asks before the first lookup of their own file.
+  function isModeChosen() {
+    return safeGet(MODE_KEY) !== null;
+  }
+
+  function setStrictlyLocal(strict) {
+    safeSet(MODE_KEY, strict ? "1" : "0");
+    updateModeUi();
+    window.dispatchEvent(new CustomEvent("cracomply:privacy-mode-changed", { detail: { strictLocal: strict } }));
   }
 
   function updateModeUi() {
@@ -299,8 +369,8 @@
     }
     if (banner) {
       banner.textContent = strict
-        ? "Strictly Local Mode ACTIVE: 0 external network requests. SBOM CycloneDX 1.6, BSI TR-03183-2 check, License analysis, Diff, Wizard, Evidence Center & Reports run 100% offline. OSV.dev & GitHub lookups are blocked."
-        : "Connected Mode ACTIVE: Lockfiles stay 100% in your browser; only package names, ecosystems & versions are sent to api.osv.dev for CVE lookup (package names may include private/internal scopes). Switch to Strictly Local Mode anytime for zero external requests.";
+        ? "Strictly Local mode: nothing is sent to other servers. SBOM, BSI TR-03183-2 check, licence analysis and Evidence Center still work. OSV.dev and GitHub lookups are off, so known vulnerabilities are not checked."
+        : "Connected mode: your files stay in this browser. Package names, ecosystems and versions (including internal names, unless you list them under “Private packages”) go to api.osv.dev, and the CVE IDs found go to api.first.org. Switch to Strictly Local mode for zero external requests.";
     }
   }
 
@@ -313,21 +383,151 @@
     if (btn) btn.textContent = t === "light" ? "Dark" : "Light";
   }
 
-  // 3. Guided CRA Readiness Wizard (Deterministic, Regulation (EU) 2024/2847 — 6 languages)
+  // 3. Readiness wizard: every answer on the form changes the plan.
+  const WIZ_PLAN = {
+    en: {
+      now: "Now",
+      on: "In force since 11 Sept 2026",
+      by: "By 11 Dec 2027",
+      none: "Create the product record in the Evidence Center and run a first SBOM scan.",
+      partial: "Compare what you already have with the Annex VII list and write down what is missing. The Evidence Center shows the gaps.",
+      ready: "Review the technical file against Annex VII with the person responsible for the product, then record the version and the date.",
+      a14: "Art. 14: prepare your reports to ENISA's single platform. Early warning in 24 h, notification in 72 h, and a final report within 14 days of a fix or mitigation being available (vulnerabilities) or one month after the notification (severe incidents). Products already on the EU market are covered too.",
+      oem: "Art. 13(5): your customers must check the components they build in. Have an SBOM, a security contact and your support end date ready for them.",
+      sbom: "Annex I, Part II: produce a CycloneDX or SPDX SBOM for every release and record which vulnerabilities affect you (OpenVEX).",
+      doc: "Art. 13 and Annex VII: write the technical documentation (design, risk assessment, SBOM, test reports). Keep it for 10 years or for the support period, whichever is longer.",
+      "default": "Art. 32(1): you can assess conformity yourself (module A). Keep the evidence behind each Annex I requirement.",
+      class1: "Art. 32(2): self-assessment is only possible if harmonised standards, common specifications or an EU certificate cover every requirement. Check it now: otherwise you need a notified body (modules B+C or H).",
+      class2: "Art. 32(3): you need a notified body (modules B+C or H) or an EU cybersecurity certificate at level substantial or higher. Ask for dates and prices early.",
+      critical: "Art. 32(4): check whether the Commission already requires an EU certificate for your category. If it does not, you need a notified body (modules B+C or H) or a certificate, as in Class II.",
+      ce: "Art. 28 and Annex V: sign the EU declaration of conformity and affix the CE marking.",
+      longer: "You expect the product to be used for {life} years but plan {yrs} years of support. Art. 13(8) asks for a support period that reflects expected use: extend it or document why it is shorter.",
+      copy: "Copy the plan",
+      copied: "Plan copied",
+    },
+    es: {
+      now: "Ahora",
+      on: "En vigor desde el 11 sept 2026",
+      by: "Antes del 11 dic 2027",
+      none: "Crea la ficha del producto en el Centro de evidencias y haz un primer escaneo del SBOM.",
+      partial: "Compara lo que ya tienes con la lista del anexo VII y apunta lo que falta. El Centro de evidencias te muestra los huecos.",
+      ready: "Revisa la documentación técnica con el anexo VII delante, junto con la persona responsable del producto, y anota la versión y la fecha.",
+      a14: "Art. 14: prepara los avisos a la plataforma única de ENISA. Alerta temprana en 24 h, notificación en 72 h e informe final en 14 días desde que haya una corrección o mitigación (vulnerabilidades) o un mes después de la notificación (incidentes graves). También afecta a los productos que ya están en el mercado de la UE.",
+      oem: "Art. 13(5): tus clientes deben comprobar los componentes que integran. Ten listos para ellos un SBOM, un contacto de seguridad y la fecha de fin de soporte.",
+      sbom: "Anexo I, parte II: genera un SBOM en CycloneDX o SPDX con cada versión y anota qué vulnerabilidades te afectan (OpenVEX).",
+      doc: "Art. 13 y anexo VII: redacta la documentación técnica (diseño, evaluación de riesgos, SBOM, informes de pruebas). Consérvala 10 años o durante el periodo de soporte, lo que sea más largo.",
+      "default": "Art. 32(1): puedes evaluar tú mismo la conformidad (módulo A). Guarda las pruebas de cada requisito del anexo I.",
+      class1: "Art. 32(2): solo puedes autoevaluarte si unas normas armonizadas, unas especificaciones comunes o un certificado de la UE cubren todos los requisitos. Compruébalo ya: si no es así, necesitas un organismo notificado (módulos B+C o H).",
+      class2: "Art. 32(3): necesitas un organismo notificado (módulos B+C o H) o un certificado de ciberseguridad de la UE de nivel sustancial o superior. Pide fechas y precios con tiempo.",
+      critical: "Art. 32(4): comprueba si la Comisión ya exige un certificado de la UE para tu categoría. Si no lo exige, necesitas un organismo notificado (módulos B+C o H) o un certificado, igual que en la clase II.",
+      ce: "Art. 28 y anexo V: firma la declaración UE de conformidad y coloca el marcado CE.",
+      longer: "Prevés que el producto se use {life} años, pero planeas {yrs} años de soporte. El art. 13(8) pide un periodo de soporte acorde con el uso previsto: amplíalo o documenta por qué es más corto.",
+      copy: "Copiar el plan",
+      copied: "Plan copiado",
+    },
+    de: {
+      now: "Jetzt",
+      on: "In Kraft seit 11. Sept. 2026",
+      by: "Bis 11. Dez. 2027",
+      none: "Legen Sie den Produktdatensatz im Nachweis-Center an und führen Sie einen ersten SBOM-Scan durch.",
+      partial: "Vergleichen Sie Ihre vorhandenen Unterlagen mit der Liste in Anhang VII und notieren Sie, was fehlt. Das Nachweis-Center zeigt die Lücken.",
+      ready: "Prüfen Sie die technische Dokumentation gemeinsam mit der für das Produkt verantwortlichen Person anhand von Anhang VII und halten Sie Version und Datum fest.",
+      a14: "Art. 14: Bereiten Sie die Meldungen an die zentrale ENISA-Plattform vor. Frühwarnung in 24 h, Meldung in 72 h und Abschlussbericht innerhalb von 14 Tagen, nachdem eine Korrektur oder Abhilfe verfügbar ist (Schwachstellen), oder einen Monat nach der Meldung (schwerwiegende Vorfälle). Das gilt auch für Produkte, die bereits auf dem EU-Markt sind.",
+      oem: "Art. 13 Abs. 5: Ihre Kunden müssen die Komponenten prüfen, die sie einbauen. Halten Sie für sie eine SBOM, einen Sicherheitskontakt und das Ende Ihres Supports bereit.",
+      sbom: "Anhang I Teil II: Erstellen Sie für jedes Release eine SBOM in CycloneDX oder SPDX und halten Sie fest, welche Schwachstellen Sie betreffen (OpenVEX).",
+      doc: "Art. 13 und Anhang VII: Erstellen Sie die technische Dokumentation (Entwurf, Risikobewertung, SBOM, Prüfberichte). Bewahren Sie sie 10 Jahre oder während des Unterstützungszeitraums auf, je nachdem, was länger ist.",
+      "default": "Art. 32 Abs. 1: Sie können die Konformität selbst bewerten (Modul A). Bewahren Sie die Nachweise zu jeder Anforderung aus Anhang I auf.",
+      class1: "Art. 32 Abs. 2: Eine Selbstbewertung ist nur möglich, wenn harmonisierte Normen, gemeinsame Spezifikationen oder ein EU-Zertifikat alle Anforderungen abdecken. Prüfen Sie das jetzt: Andernfalls brauchen Sie eine notifizierte Stelle (Module B+C oder H).",
+      class2: "Art. 32 Abs. 3: Sie brauchen eine notifizierte Stelle (Module B+C oder H) oder ein EU-Cybersicherheitszertifikat der Stufe „mittel“ oder höher. Fragen Sie Termine und Preise früh an.",
+      critical: "Art. 32 Abs. 4: Prüfen Sie, ob die Kommission für Ihre Kategorie bereits ein EU-Zertifikat vorschreibt. Falls nicht, brauchen Sie wie bei Klasse II eine notifizierte Stelle (Module B+C oder H) oder ein Zertifikat.",
+      ce: "Art. 28 und Anhang V: Unterzeichnen Sie die EU-Konformitätserklärung und bringen Sie die CE-Kennzeichnung an.",
+      longer: "Sie erwarten eine Nutzung von {life} Jahren, planen aber nur {yrs} Jahre Support. Art. 13 Abs. 8 verlangt einen Unterstützungszeitraum, der der erwarteten Nutzung entspricht: Verlängern Sie ihn oder dokumentieren Sie, warum er kürzer ist.",
+      copy: "Plan kopieren",
+      copied: "Plan kopiert",
+    },
+    fr: {
+      now: "Maintenant",
+      on: "En vigueur depuis le 11 sept. 2026",
+      by: "Avant le 11 déc. 2027",
+      none: "Créez la fiche du produit dans le Centre de preuves et lancez une première analyse du SBOM.",
+      partial: "Comparez ce que vous avez déjà avec la liste de l'annexe VII et notez ce qui manque. Le Centre de preuves affiche les lacunes.",
+      ready: "Relisez la documentation technique à l'aide de l'annexe VII avec la personne responsable du produit, puis notez la version et la date.",
+      a14: "Art. 14 : préparez vos signalements à la plateforme unique de l'ENISA. Alerte précoce sous 24 h, notification sous 72 h et rapport final dans les 14 jours suivant la disponibilité d'un correctif ou d'une atténuation (vulnérabilités) ou un mois après la notification (incidents graves). Les produits déjà sur le marché de l'UE sont aussi concernés.",
+      oem: "Art. 13(5) : vos clients doivent vérifier les composants qu'ils intègrent. Préparez pour eux un SBOM, un contact de sécurité et votre date de fin de support.",
+      sbom: "Annexe I, partie II : produisez un SBOM CycloneDX ou SPDX à chaque version et notez quelles vulnérabilités vous concernent (OpenVEX).",
+      doc: "Art. 13 et annexe VII : rédigez la documentation technique (conception, analyse des risques, SBOM, rapports d'essais). Conservez-la 10 ans ou pendant la période d'assistance, selon la durée la plus longue.",
+      "default": "Art. 32(1) : vous pouvez évaluer vous-même la conformité (module A). Gardez les preuves de chaque exigence de l'annexe I.",
+      class1: "Art. 32(2) : l'auto-évaluation n'est possible que si des normes harmonisées, des spécifications communes ou un certificat de l'UE couvrent toutes les exigences. Vérifiez-le dès maintenant : sinon, il vous faut un organisme notifié (modules B+C ou H).",
+      class2: "Art. 32(3) : il vous faut un organisme notifié (modules B+C ou H) ou un certificat de cybersécurité de l'UE de niveau substantiel ou supérieur. Demandez tôt les délais et les prix.",
+      critical: "Art. 32(4) : vérifiez si la Commission exige déjà un certificat de l'UE pour votre catégorie. Sinon, il vous faut un organisme notifié (modules B+C ou H) ou un certificat, comme pour la classe II.",
+      ce: "Art. 28 et annexe V : signez la déclaration UE de conformité et apposez le marquage CE.",
+      longer: "Vous prévoyez une utilisation de {life} ans, mais {yrs} ans de support. L'art. 13(8) demande une période d'assistance qui reflète l'utilisation prévue : prolongez-la ou documentez pourquoi elle est plus courte.",
+      copy: "Copier le plan",
+      copied: "Plan copié",
+    },
+    it: {
+      now: "Subito",
+      on: "In vigore dall'11 sett 2026",
+      by: "Entro l'11 dic 2027",
+      none: "Crea la scheda del prodotto nel Centro prove ed esegui una prima scansione dell'SBOM.",
+      partial: "Confronta ciò che hai già con l'elenco dell'allegato VII e annota ciò che manca. Il Centro prove mostra le lacune.",
+      ready: "Rivedi la documentazione tecnica con l'allegato VII alla mano, insieme alla persona responsabile del prodotto, e annota versione e data.",
+      a14: "Art. 14: prepara le segnalazioni alla piattaforma unica dell'ENISA. Preallarme entro 24 h, notifica entro 72 h e relazione finale entro 14 giorni dalla disponibilità di una correzione o mitigazione (vulnerabilità) o un mese dopo la notifica (incidenti gravi). Riguarda anche i prodotti già sul mercato dell'UE.",
+      oem: "Art. 13(5): i tuoi clienti devono verificare i componenti che integrano. Prepara per loro un SBOM, un contatto di sicurezza e la data di fine supporto.",
+      sbom: "Allegato I, parte II: genera un SBOM CycloneDX o SPDX per ogni versione e annota quali vulnerabilità ti riguardano (OpenVEX).",
+      doc: "Art. 13 e allegato VII: redigi la documentazione tecnica (progettazione, valutazione dei rischi, SBOM, rapporti di prova). Conservala per 10 anni o per il periodo di assistenza, se più lungo.",
+      "default": "Art. 32(1): puoi valutare tu stesso la conformità (modulo A). Conserva le prove di ogni requisito dell'allegato I.",
+      class1: "Art. 32(2): l'autovalutazione è possibile solo se norme armonizzate, specifiche comuni o un certificato UE coprono tutti i requisiti. Verificalo subito: altrimenti ti serve un organismo notificato (moduli B+C o H).",
+      class2: "Art. 32(3): ti serve un organismo notificato (moduli B+C o H) o un certificato UE di cibersicurezza di livello sostanziale o superiore. Chiedi per tempo date e prezzi.",
+      critical: "Art. 32(4): verifica se la Commissione impone già un certificato UE per la tua categoria. In caso contrario ti serve un organismo notificato (moduli B+C o H) o un certificato, come per la classe II.",
+      ce: "Art. 28 e allegato V: firma la dichiarazione UE di conformità e apponi la marcatura CE.",
+      longer: "Prevedi che il prodotto sia usato per {life} anni, ma pianifichi {yrs} anni di supporto. L'art. 13(8) chiede un periodo di assistenza in linea con l'uso previsto: estendilo o documenta perché è più breve.",
+      copy: "Copia il piano",
+      copied: "Piano copiato",
+    },
+    nl: {
+      now: "Nu",
+      on: "Van kracht sinds 11 sept 2026",
+      by: "Vóór 11 dec 2027",
+      none: "Maak de productkaart aan in het Bewijscentrum en voer een eerste SBOM-scan uit.",
+      partial: "Vergelijk wat u al hebt met de lijst in bijlage VII en noteer wat ontbreekt. Het Bewijscentrum toont de hiaten.",
+      ready: "Loop de technische documentatie na aan de hand van bijlage VII, samen met de productverantwoordelijke, en noteer versie en datum.",
+      a14: "Art. 14: bereid uw meldingen aan het centrale ENISA-platform voor. Vroegtijdige waarschuwing binnen 24 uur, melding binnen 72 uur en een eindverslag binnen 14 dagen nadat een oplossing of beperkende maatregel beschikbaar is (kwetsbaarheden) of een maand na de melding (ernstige incidenten). Dit geldt ook voor producten die al op de EU-markt zijn.",
+      oem: "Art. 13(5): uw klanten moeten de componenten controleren die ze inbouwen. Houd voor hen een SBOM, een beveiligingscontact en de einddatum van uw ondersteuning klaar.",
+      sbom: "Bijlage I, deel II: maak bij elke release een SBOM in CycloneDX of SPDX en leg vast welke kwetsbaarheden u raken (OpenVEX).",
+      doc: "Art. 13 en bijlage VII: stel de technische documentatie op (ontwerp, risicobeoordeling, SBOM, testrapporten). Bewaar die 10 jaar of gedurende de ondersteuningsperiode, als die langer is.",
+      "default": "Art. 32(1): u mag de conformiteit zelf beoordelen (module A). Bewaar het bewijs bij elke eis uit bijlage I.",
+      class1: "Art. 32(2): zelfbeoordeling kan alleen als geharmoniseerde normen, gemeenschappelijke specificaties of een EU-certificaat alle eisen dekken. Controleer dat nu: anders hebt u een aangemelde instantie nodig (modules B+C of H).",
+      class2: "Art. 32(3): u hebt een aangemelde instantie nodig (modules B+C of H) of een EU-cyberbeveiligingscertificaat van niveau substantieel of hoger. Vraag op tijd data en prijzen op.",
+      critical: "Art. 32(4): controleer of de Commissie voor uw categorie al een EU-certificaat verplicht. Zo niet, dan hebt u net als bij klasse II een aangemelde instantie (modules B+C of H) of een certificaat nodig.",
+      ce: "Art. 28 en bijlage V: onderteken de EU-conformiteitsverklaring en breng de CE-markering aan.",
+      longer: "U verwacht dat het product {life} jaar wordt gebruikt, maar plant {yrs} jaar ondersteuning. Art. 13(8) vraagt een ondersteuningsperiode die past bij het verwachte gebruik: verleng die of leg vast waarom die korter is.",
+      copy: "Plan kopiëren",
+      copied: "Plan gekopieerd",
+    },
+  };
+  let wizPlan = null;
+
+  // The plan on screen as a Markdown checklist, ready for a ticket or an email.
+  function planText() {
+    if (!wizPlan) return "";
+    return [`# ${wizPlan.title}`, "", ...wizPlan.tasks.map(([when, text]) => `- [ ] ${when}: ${text}`), "", wizPlan.note].join("\n");
+  }
+
   function runReadinessWizard(persist = true) {
     const out = document.getElementById("wizardOutput");
     if (!out) return;
     const companyType = document.getElementById("wizCompanyType")?.value || "sme";
-    const country = document.getElementById("wizCountry")?.value || "EU";
     const prodType = document.getElementById("wizProdType")?.value || "default";
     const distModel = document.getElementById("wizDistModel")?.value || "commercial";
     const euMarket = document.getElementById("wizEuMarket")?.value || "yes";
-    const lifetime = Number(document.getElementById("wizLifetime")?.value || 5);
-    const supportYears = Number(document.getElementById("wizSupport")?.value || 5);
+    const years = (id) => Math.min(50, Math.max(1, Math.round(Number(document.getElementById(id)?.value) || 5)));
+    const lifetime = years("wizLifetime");
+    const supportYears = years("wizSupport");
     const docStatus = document.getElementById("wizDocStatus")?.value || "none";
 
     if (persist) {
-      const wizPayload = { companyType, country, prodType, distModel, euMarket, lifetime, supportYears, docStatus };
+      const wizPayload = { companyType, prodType, distModel, euMarket, lifetime, supportYears, docStatus };
       const store = loadProjects();
       const proj = getActiveProject(store);
       if (proj) {
@@ -337,6 +537,8 @@
     }
 
     const L = wl();
+    const P = WIZ_PLAN[getLang()] || WIZ_PLAN.en;
+    wizPlan = null;
     const inScope = euMarket === "yes" && distModel !== "foss_noncommercial";
     const lines = [];
     lines.push(`<div class="wiz-summary" data-scope="${inScope ? "in" : "out"}">`);
@@ -344,14 +546,27 @@
       const reason = distModel === "foss_noncommercial" ? L.outFoss : L.outNonEu;
       lines.push(`<div class="wiz-head"><span class="wiz-dot out"></span><strong>${esc(L.outTitle)}</strong></div>`);
       lines.push(`<p class="muted small">${esc(L.outBody.replace("{reason}", reason))}</p>`);
+      if (distModel === "foss_noncommercial") lines.push(`<p class="muted small">${esc(L.outSteward)}</p>`);
     } else {
       const catLabel = L.cats[prodType] || L.cats.default;
       const supportWarning = supportYears < Math.min(5, lifetime)
         ? `<div class="alert-danger" style="margin:.75rem 0"><strong>${esc(L.supWarnTitle)}</strong> ${esc(L.supWarnBody.replace("{yrs}", String(supportYears)))}</div>`
+        : lifetime > supportYears
+        ? `<p class="wiz-ok small">${esc(P.longer.replace("{life}", String(lifetime)).replace("{yrs}", String(supportYears)))}</p>`
         : `<p class="wiz-ok small">${esc(L.supOk.replace("{yrs}", String(supportYears)))}</p>`;
 
-      const tasks = [L.t1, L.t2, L.t3, L.t4];
-      if (docStatus === "none") tasks.unshift(L.t0);
+      const route = P[prodType] ? prodType : "default";
+      const tasks = [
+        [P.on, P.a14],
+        [P.now, P[docStatus] || P.none],
+        ...(distModel === "b2b_oem" ? [[P.now, P.oem]] : []),
+        ...(route === "default" ? [] : [[P.now, P[route]]]),
+        [P.by, P.sbom],
+        [P.by, P.doc],
+        ...(route === "default" ? [[P.by, P.default]] : []),
+        [P.by, P.ce],
+      ];
+      wizPlan = { title: L.planHead, tasks, note: L.disclaimer };
 
       const orgMap = {
         en: { micro: "Micro-enterprise", sme: "SME", enterprise: "Large Enterprise", solo: "Indie / Solo Maker" },
@@ -363,14 +578,22 @@
       };
       const orgLabel = (orgMap[getLang()] || orgMap.en)[companyType] || companyType.toUpperCase();
       lines.push(`<div class="wiz-head"><span class="wiz-dot in"></span><strong>${esc(L.inTitle)}</strong></div>`);
-      lines.push(`<div class="wiz-meta-grid"><div><span class="muted small">${esc(L.lblClass)}</span><div>${esc(catLabel)}</div></div><div><span class="muted small">${esc(L.lblEntity)}</span><div>${esc(orgLabel)} (${esc(country)}) · <em>${esc(L.noMicro)}</em></div></div></div>`);
-      lines.push(supportWarning);
+      lines.push(`<div class="wiz-meta-grid"><div><span class="muted small">${esc(L.lblClass)}</span><div>${esc(catLabel)}</div></div><div><span class="muted small">${esc(L.lblEntity)}</span><div>${esc(orgLabel)}</div></div></div>`);
+      if (companyType !== "enterprise") lines.push(`<p class="muted small">${esc(L.noMicro)}</p>`);
+      lines.push(`<div class="wiz-sup" id="wizSupportChart"></div>`, supportWarning);
       lines.push(`<div class="wiz-plan-head">${esc(L.planHead)}</div>`);
-      lines.push(`<ol class="wiz-plan">${tasks.map(([tag, text]) => `<li><span class="wiz-tag mono">${esc(tag)}</span><span>${esc(text)}</span></li>`).join("")}</ol>`);
+      lines.push(`<ol class="wiz-plan">${tasks.map(([tag, text], i) => `<li data-when="${tag === P.on ? "on" : tag === P.now ? "now" : "by"}"${i && tasks[i - 1][0] === tag ? " data-same" : ""}><span class="wiz-tag">${esc(tag)}</span>${planStep(text)}</li>`).join("")}</ol>`);
+      lines.push(`<button type="button" class="btn btn-white btn-sm" id="wizCopyBtn">${esc(P.copy)}</button>`);
       lines.push(`<p class="wiz-foot muted small">${esc(L.sources)} <em>${esc(L.disclaimer)}</em></p>`);
     }
     lines.push(`</div>`);
     out.innerHTML = lines.join("");
+    const supportChart = inScope && document.getElementById("wizSupportChart");
+    if (supportChart && window.CRACOMPLY_CHARTS) window.CRACOMPLY_CHARTS.drawSupport(supportChart, supportYears, lifetime);
+    document.getElementById("wizCopyBtn")?.addEventListener("click", (e) => {
+      const btn = e.currentTarget;
+      navigator.clipboard?.writeText(planText()).then(() => { btn.textContent = P.copied; }).catch(() => {});
+    });
   }
 
   // 4. Multi-Project Evidence Center (localStorage + JSON Export/Import)
@@ -381,20 +604,81 @@
     { id: "ART13_SUP", title: "Art. 13(8) — Support Period Declaration (>=5 yrs)", status: "pending", evidence: "", notes: "" },
     { id: "ANNEX1_CVD", title: "Annex I.II(5) — Vulnerability Disclosure (SECURITY.md)", status: "pending", evidence: "", notes: "" },
     { id: "ANNEX7_DOC", title: "Annex VII — Technical Documentation File (10-yr retention)", status: "pending", evidence: "", notes: "" },
-    { id: "ANNEX5_DOC", title: "Annex V — EU Declaration of Conformity & CE Mark", status: "pending", evidence: "", notes: "" },
+    { id: "ANNEX5_DOC", title: "Annex V — EU Declaration of Conformity and CE Mark", status: "pending", evidence: "", notes: "" },
   ];
 
   const VALID_REQ_STATUSES = new Set(["pending", "in_progress", "complete", "na"]);
 
-  function normalizeWebProject(p) {
+  const isRecord = (v) => Boolean(v) && typeof v === "object" && !Array.isArray(v);
+  const textOr = (v, other = "") => (typeof v === "string" ? v : other);
+
+  // Whatever is stored or loaded, a product always has the fields the page needs, each of the right kind.
+  function cleanProject(p) {
     const out = { ...p };
-    out.version = typeof out.version === "string" ? out.version : "";
-    out.manufacturer = typeof out.manufacturer === "string" ? out.manufacturer : "";
-    out.owner = typeof out.owner === "string" ? out.owner : "";
-    out.reviewDate = typeof out.reviewDate === "string" ? out.reviewDate : "";
-    out.history = Array.isArray(out.history) ? out.history : [];
-    out.checklist = out.checklist && typeof out.checklist === "object" && !Array.isArray(out.checklist) ? { ...out.checklist } : {};
-    out.annexVPreview = out.annexVPreview && typeof out.annexVPreview === "object" && !Array.isArray(out.annexVPreview) ? { ...out.annexVPreview } : { comp: "", prod: "", sup: "" };
+    for (const k of ["version", "manufacturer", "owner", "reviewDate"]) out[k] = textOr(out[k]);
+    out.name = textOr(out.name, UNTITLED.en);
+    out.history = (Array.isArray(out.history) ? out.history : []).filter(isRecord);
+    out.checklist = isRecord(out.checklist) ? { ...out.checklist } : {};
+    out.annexVPreview = isRecord(out.annexVPreview) ? { ...out.annexVPreview } : { comp: "", prod: "", sup: "" };
+    for (const k of Object.keys(out.annexVPreview)) out.annexVPreview[k] = textOr(out.annexVPreview[k]);
+    if (!isRecord(out.wizard)) out.wizard = null;
+    if (!isRecord(out.attachedScan)) out.attachedScan = null;
+    if (!isRecord(out.reportLogo) || !isSafeLogoDataUrl(out.reportLogo.dataUrl)) out.reportLogo = null;
+    const seen = new Set();
+    // A backup may list only some requirements: the rest are pending, never hidden from the coverage figure.
+    out.requirements = [...(Array.isArray(out.requirements) ? out.requirements : []), ...DEFAULT_REQS]
+      .filter((r) => isRecord(r) && textOr(r.id) && !seen.has(r.id) && seen.add(r.id))
+      .map((r) => ({ ...r, title: textOr(r.title, r.id), status: VALID_REQ_STATUSES.has(r.status) ? r.status : "pending", evidence: textOr(r.evidence), notes: textOr(r.notes) }));
+    return out;
+  }
+
+  // The stored list of products, repaired. Null when it holds none.
+  function cleanStore(data) {
+    const items = (isRecord(data) && Array.isArray(data.items) ? data.items : []).filter(isRecord).map(cleanProject);
+    if (!items.length) return null;
+    const ids = new Set();
+    items.forEach((p, i) => {
+      if (!textOr(p.id).trim() || ids.has(p.id)) p.id = `proj-recovered-${i}`;
+      ids.add(p.id);
+    });
+    return { ...data, activeId: ids.has(data.activeId) ? data.activeId : items[0].id, items };
+  }
+
+  const SESSION_LISTS = ["cracomply_annex1_checklist_v1", "cracomply_annexv_preview_v1", WIZARD_KEY];
+
+  // Takes from a progress file only what is known and well formed. It writes nothing.
+  function readSession(file) {
+    const bad = { ok: false };
+    if (!isRecord(file) || file.schema !== "cracomply-free-session-v1" || !isRecord(file.keys)) return bad;
+    const parse = (text) => { try { return JSON.parse(text); } catch (_) { return null; } };
+    const cleanHistory = (text) => {
+      const api = window.CRACOMPLY_SCAN_API;
+      return api && api.cleanHistory ? api.cleanHistory(parse(text)) : [];
+    };
+    const given = (k) => (Object.hasOwn(file.keys, k) && typeof file.keys[k] === "string" ? file.keys[k] : "");
+    const values = {};
+    const lang = given("cracomply_lang_v1"), theme = given(THEME_KEY);
+    if (Object.hasOwn(WIZ_I18N, lang)) values.cracomply_lang_v1 = lang;
+    if (theme === "dark" || theme === "light") values[THEME_KEY] = theme;
+    // A file may make this browser more private, never less.
+    if (given(MODE_KEY) === "1") values[MODE_KEY] = "1";
+    for (const k of SESSION_LISTS) if (isRecord(parse(given(k)))) values[k] = given(k);
+    const rules = [safeGet("cracomply_private_names_v1") || "", given("cracomply_private_names_v1")].join("\n").split(/[\s,;]+/).filter(Boolean);
+    if (given("cracomply_private_names_v1").trim()) values.cracomply_private_names_v1 = Array.from(new Set(rules)).join("\n");
+    const history = cleanHistory(given("cracomply_scan_history_v1"));
+    if (history.length) values.cracomply_scan_history_v1 = JSON.stringify(history);
+    const store = cleanStore(parse(given(PROJECTS_KEY)));
+    const here = cleanStore(parse(safeGet(PROJECTS_KEY)));
+    // Numbered after the data here, so other open tabs notice the change.
+    if (store) values[PROJECTS_KEY] = JSON.stringify({ ...store, _rev: Math.max(Number(here && here._rev) || 0, Number(store._rev) || 0) + 1 });
+    if (!Object.keys(values).length) return bad;
+    const replaces = Boolean((store && here && here.items.some((p) => !p.isFictional))
+      || (history.length && cleanHistory(safeGet("cracomply_scan_history_v1")).length));
+    return { ok: true, values, replaces };
+  }
+
+  function normalizeWebProject(p) {
+    const out = cleanProject(p);
     out.versionSnapshots = out.versionSnapshots && typeof out.versionSnapshots === "object" && !Array.isArray(out.versionSnapshots) ? { ...out.versionSnapshots } : {};
     if (out.attachedScan && (out.attachedScan.projectId !== out.id || out.attachedScan.projectVersion !== out.version)) {
       out.attachedScan = null;
@@ -433,7 +717,7 @@
 
   function validateWebBackupPayload(parsed) {
     if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
-      return { ok: false, error: "Backup root must be a JSON object." };
+      return { ok: false, notBackup: true, error: "Backup root must be a JSON object." };
     }
     // Single-project v2 backup
     if (parsed.schema === "cracomply-web-project-v2") {
@@ -481,18 +765,23 @@
       }
       return { ok: true, mode: "workspace", projects: parsed, history: null, summary: `${parsed.items.length} project(s) (legacy v1)` };
     }
-    return { ok: false, error: "Unrecognized or invalid backup schema." };
+    return { ok: false, notBackup: true, error: "Unrecognized or invalid backup schema." };
   }
 
   function loadProjects() {
     try {
-      const data = JSON.parse(safeGet(PROJECTS_KEY) || "null");
-      if (data && Array.isArray(data.items) && data.items.length) {
+      const data = cleanStore(JSON.parse(safeGet(PROJECTS_KEY) || "null"));
+      if (data) {
         loadedProjectsRev = typeof data._rev === "number" && Number.isFinite(data._rev) ? data._rev : 0;
+        data.items.forEach(dropExampleFlagIfRenamed);
         return data;
       }
     } catch (_) {}
     loadedProjectsRev = 0;
+    return exampleStore();
+  }
+
+  function exampleStore() {
     return {
       _rev: 0,
       activeId: "proj-default",
@@ -503,11 +792,11 @@
           name: "AcmeCloud Desktop Agent [EXAMPLE]",
           version: "2.4.0",
           manufacturer: "Acme Software S.L. (Fictional Example)",
-          owner: "Security & Compliance Lead",
+          owner: "Security and compliance lead",
           reviewDate: "",
           requirements: DEFAULT_REQS.map((r) => ({ ...r })),
           checklist: {},
-          annexVPreview: { comp: "Acme Software S.L. (Fictional Example)", prod: "AcmeCloud Desktop Agent v2.4.0 [EXAMPLE]", sup: "" },
+          annexVPreview: { comp: "", prod: "", sup: "" },
           wizard: null,
           history: [{ ts: new Date().toISOString(), action: "Initialized fictional example CRA project" }],
           attachedScan: null,
@@ -537,10 +826,7 @@
         localRev: loadedProjectsRev,
         diskRev,
       };
-      const notice = document.getElementById("privacyModeNotice");
-      if (notice) {
-        notice.textContent = "Another tab saved newer workspace changes. Save paused to prevent overwriting work; reload or export a backup.";
-      }
+      showNotice("otherTab");
       return false;
     }
     lastProjectsConflict = null;
@@ -548,6 +834,8 @@
     store._rev = nextRev;
     const ok = safeSet(PROJECTS_KEY, JSON.stringify(store));
     if (ok) loadedProjectsRev = nextRev;
+    // Undo restores the data from before the import, so it is withdrawn once something newer is saved
+    if (currentNotice && currentNotice.undo) hideNotice();
     return ok;
   }
 
@@ -567,6 +855,25 @@
     return saveProjects(store);
   }
 
+  // Once renamed, the example is the user's own product.
+  function dropExampleFlagIfRenamed(p) {
+    if (p && p.isFictional && !/\[EXAMPLE\]/.test(String(p.name || ""))) p.isFictional = false;
+  }
+
+  // A product nobody has named yet takes the name and version written in the file scanned for it.
+  function nameUntitledProject(projId, name, version) {
+    const store = loadProjects();
+    const proj = store.items.find((p) => p.id === projId);
+    if (!proj || !name || proj.isFictional || !isUntitled(proj.name)) return null;
+    proj.name = name;
+    if (version && proj.version === "0.1.0") proj.version = version;
+    proj.history.unshift({ ts: new Date().toISOString(), action: `Named from the scanned file (${proj.name} v${proj.version})` });
+    saveProjects(store);
+    renderEvidenceCenter();
+    notifyDetailsChanged();
+    return proj;
+  }
+
   function getActiveProject(store) {
     return store.items.find((p) => p.id === store.activeId) || store.items[0];
   }
@@ -576,25 +883,25 @@
       docTitle: "EU CRA Readiness Report",
       eyebrow: "EU Cyber Resilience Act — Regulation (EU) 2024/2847 · Internal Readiness Report",
       manufacturer: "Manufacturer", owner: "Internal Owner", reportDate: "Report Date", docCov: "Documentary Coverage",
-      sec1: "1. Executive Summary & Technical Telemetry",
-      sec2: "2. Documentary Evidence Coverage (Annexes I, V, VII & Art. 14)",
+      sec1: "1. Summary and scan results",
+      sec2: "2. Documentary Evidence Coverage (Annexes I, V, VII and Art. 14)",
       sec3: "3. Key Legal Milestones (Regulation (EU) 2024/2847, Article 71)",
       thReq: "Requirement", thStatus: "Status", thEv: "Evidence Reference", thNotes: "Notes / Justification",
       latestScan: "Attached Technical Scan", indicator: "Internal Readiness Indicator", comps: "Components", activeAdv: "Active Advisories", kevMatches: "Art. 14 KEV Matches", bsiRules: "BSI TR-03183-2 Automated Rules", evalStatus: "Evaluation Status",
-      noScan: "No dependency manifest scan is attached to this product and version yet. Run a scan in CRAComply while this product is active to include SBOM & OSV/KEV telemetry.",
+      noScan: "No dependency manifest scan is attached to this product and version yet. Run a scan in CRAComply while this product is active to include SBOM and OSV/KEV telemetry.",
       notEvalScore: "N/A (Not evaluated)", partialScore: "N/A (Partial coverage)",
-      warnOffline: "Vulnerability lookup (OSV.dev & KEV) was omitted in Strictly Local Mode. Component inventory and SBOM are preserved, but 0 findings does NOT mean vulnerability-free.",
+      warnOffline: "Vulnerability lookup (OSV.dev and KEV) was omitted in Strictly Local mode. Component inventory and SBOM are preserved, but 0 findings does NOT mean vulnerability-free.",
       warnFailed: "OSV.dev vulnerability lookup failed. Component inventory and SBOM are preserved, but vulnerabilities were NOT evaluated.",
-      warnPartial: "Partial evaluation: some OSV.dev or KEV queries did not complete. Inventory and partial findings are preserved, but coverage is incomplete.",
+      warnPartial: "Partial evaluation: not everything could be checked against OSV.dev and KEV. The inventory and the advisories found are kept, but part of the product is still unchecked.",
       stEval: { complete: "Complete", partial: "Partial", failed: "Failed", omitted_offline: "Omitted (Offline)" },
       stReq: { pending: "Pending", in_progress: "In Progress", complete: "Complete", na: "N/A" },
-      ms1Date: "11 September 2026 (ACTIVE):",
-      ms1Body: "Mandatory 24h early warning / 72h notification / final report (14 days for vulnerabilities, 1 month for severe incidents) to ENISA for actively exploited vulnerabilities & severe incidents (Article 14, applies retroactively).",
-      ms2Date: "11 December 2027 (FULL APPLICATION):",
+      ms1Date: "11 September 2026 (already applies):",
+      ms1Body: "Reports to the ENISA portal: early warning within 24 h, notification within 72 h and a final report (14 days after a fix or mitigation is available for actively exploited vulnerabilities, one month after the notification for severe incidents). Article 14, also for products already on the EU market.",
+      ms2Date: "11 December 2027 (full application):",
       ms2Body: "Essential cybersecurity requirements (Annex I), Technical Documentation (Annex VII), EU Declaration of Conformity (Annex V), and CE marking.",
-      discTitle: "Scope & Limitations:",
-      discBody: "This report is an internal technical preparation document generated locally by CRAComply Web UI v6. Internal readiness indicators and BSI TR-03183-2 structural checks do not constitute formal legal certification or presumption of conformity under Regulation (EU) 2024/2847. Consult qualified EU legal/regulatory counsel for formal conformity assessment.",
-      ctxLogo: "Company logo", ctxNoLogo: "None attached", ctxRemoveScan: "Remove scan", ctxRemoveLogo: "Remove logo", ctxNoScanProj: "No scan attached to this product/version.",
+      discTitle: "Scope and Limitations:",
+      discBody: "This report is an internal technical preparation document generated locally by CRAComply. Internal readiness indicators and BSI TR-03183-2 structural checks do not constitute formal legal certification or presumption of conformity under Regulation (EU) 2024/2847. Consult qualified EU legal/regulatory counsel for formal conformity assessment.",
+      ctxLogo: "Company logo", ctxNoLogo: "None attached", ctxRemoveScan: "Remove scan", ctxRemoveLogo: "Remove logo", ctxNoScanProj: "No scan attached to this product/version.", ctxExample: "This is a fictional example. Create your product to keep its scan and its report.", ctxCreate: "Create my product",
       reqs: {
         ART14: "Art. 14 — 24h ENISA Reporting Playbook",
         ANNEX1_SBOM: "Annex I.II — Machine-Readable SBOM (CycloneDX 1.6)",
@@ -602,14 +909,14 @@
         ART13_SUP: "Art. 13(8) — Support Period Declaration (>=5 yrs)",
         ANNEX1_CVD: "Annex I.II(5) — Vulnerability Disclosure (SECURITY.md)",
         ANNEX7_DOC: "Annex VII — Technical Documentation File (10-yr retention)",
-        ANNEX5_DOC: "Annex V — EU Declaration of Conformity & CE Mark",
+        ANNEX5_DOC: "Annex V — EU Declaration of Conformity and CE Mark",
       },
     },
     es: {
       docTitle: "Informe de preparación CRA de la UE",
       eyebrow: "Reglamento de Ciberresiliencia de la UE — Reglamento (UE) 2024/2847 · Informe interno de preparación",
       manufacturer: "Fabricante", owner: "Responsable interno", reportDate: "Fecha del informe", docCov: "Cobertura documental",
-      sec1: "1. Resumen ejecutivo y telemetría técnica",
+      sec1: "1. Resumen y resultados del escaneo",
       sec2: "2. Cobertura de evidencias documentales (Anexos I, V, VII y Art. 14)",
       sec3: "3. Hitos legales clave (Reglamento (UE) 2024/2847, Artículo 71)",
       thReq: "Requisito", thStatus: "Estado", thEv: "Referencia de evidencia", thNotes: "Notas / Justificación",
@@ -618,16 +925,16 @@
       notEvalScore: "N/A (No evaluado)", partialScore: "N/A (Cobertura parcial)",
       warnOffline: "La consulta de vulnerabilidades (OSV.dev y KEV) se omitió en Modo solo local. Se conservan el inventario y la SBOM, pero 0 avisos NO significa ausencia de vulnerabilidades.",
       warnFailed: "La consulta a OSV.dev falló. Se conservan el inventario y la SBOM, pero las vulnerabilidades NO fueron evaluadas.",
-      warnPartial: "Evaluación parcial: algunas consultas OSV.dev o KEV no se completaron. Se conservan el inventario y los hallazgos parciales, pero la cobertura es incompleta.",
+      warnPartial: "Evaluación parcial: no se ha podido comprobar todo con OSV.dev y KEV. Se conservan el inventario y los avisos encontrados, pero falta una parte del producto por comprobar.",
       stEval: { complete: "Completa", partial: "Parcial", failed: "Fallida", omitted_offline: "Omitida (Offline)" },
       stReq: { pending: "Pendiente", in_progress: "En curso", complete: "Completado", na: "N/A" },
-      ms1Date: "11 de septiembre de 2026 (ACTIVO):",
-      ms1Body: "Preaviso obligatorio en 24 h / notificación en 72 h / informe final (14 días para vulnerabilidades, 1 mes para incidentes graves) ante ENISA para vulnerabilidades explotadas activamente e incidentes graves (Artículo 14, aplicación retroactiva).",
-      ms2Date: "11 de diciembre de 2027 (APLICACIÓN PLENA):",
+      ms1Date: "11 de septiembre de 2026 (ya se aplica):",
+      ms1Body: "Avisos al portal de ENISA: aviso temprano en 24 h, notificación en 72 h e informe final (14 días desde que haya corrección o mitigación para vulnerabilidades explotadas activamente, un mes desde la notificación para incidentes graves). Artículo 14, también para productos ya en el mercado de la UE.",
+      ms2Date: "11 de diciembre de 2027 (aplicación plena):",
       ms2Body: "Requisitos esenciales de ciberseguridad (Anexo I), Expediente Técnico (Anexo VII), Declaración UE de Conformidad (Anexo V) y marcado CE.",
       discTitle: "Alcance y limitaciones:",
-      discBody: "Este informe es un documento interno de preparación técnica generado localmente por CRAComply Web UI v6. Los indicadores internos de preparación y las comprobaciones estructurales BSI TR-03183-2 no constituyen certificación legal formal ni presunción de conformidad conforme al Reglamento (UE) 2024/2847. Consulta asesoramiento jurídico cualificado en la UE para la evaluación formal de conformidad.",
-      ctxLogo: "Logotipo de empresa", ctxNoLogo: "Sin logotipo adjunto", ctxRemoveScan: "Quitar escaneo", ctxRemoveLogo: "Quitar logotipo", ctxNoScanProj: "Sin escaneo adjunto para este producto/versión.",
+      discBody: "Este informe es un documento interno de preparación técnica generado localmente por CRAComply. Los indicadores internos de preparación y las comprobaciones estructurales BSI TR-03183-2 no constituyen certificación legal formal ni presunción de conformidad conforme al Reglamento (UE) 2024/2847. Consulta asesoramiento jurídico cualificado en la UE para la evaluación formal de conformidad.",
+      ctxLogo: "Logotipo de empresa", ctxNoLogo: "Sin logotipo adjunto", ctxRemoveScan: "Quitar escaneo", ctxRemoveLogo: "Quitar logotipo", ctxNoScanProj: "Sin escaneo adjunto para este producto/versión.", ctxExample: "Este es un ejemplo ficticio. Crea tu producto para guardar su escaneo y su informe.", ctxCreate: "Crear mi producto",
       reqs: {
         ART14: "Art. 14 — Guía de notificación a ENISA en 24 h",
         ANNEX1_SBOM: "Anexo I.II — SBOM legible por máquina (CycloneDX 1.6)",
@@ -642,40 +949,40 @@
       docTitle: "EU-CRA-Bereitschaftsbericht",
       eyebrow: "EU Cyber Resilience Act — Verordnung (EU) 2024/2847 · Interner Bereitschaftsbericht",
       manufacturer: "Hersteller", owner: "Interner Verantwortlicher", reportDate: "Berichtsdatum", docCov: "Dokumentationsabdeckung",
-      sec1: "1. Zusammenfassung & Technische Telemetrie",
-      sec2: "2. Abdeckung der Nachweisdokumentation (Anhänge I, V, VII & Art. 14)",
+      sec1: "1. Zusammenfassung und Scan-Ergebnisse",
+      sec2: "2. Abdeckung der Nachweisdokumentation (Anhänge I, V, VII und Art. 14)",
       sec3: "3. Zentrale gesetzliche Fristen (Verordnung (EU) 2024/2847, Artikel 71)",
       thReq: "Anforderung", thStatus: "Status", thEv: "Nachweisreferenz", thNotes: "Notizen / Begründung",
       latestScan: "Angehängter technischer Scan", indicator: "Interner Bereitschaftsindikator", comps: "Komponenten", activeAdv: "Aktive Meldungen", kevMatches: "Art.-14-KEV-Treffer", bsiRules: "Automatisierte BSI-TR-03183-2-Regeln", evalStatus: "Prüfstatus",
-      noScan: "Diesem Produkt und dieser Version ist noch kein Abhängigkeits-Scan angehängt. Führen Sie einen Scan aus, während dieses Produkt aktiv ist, um SBOM- & OSV/KEV-Daten aufzunehmen.",
+      noScan: "Diesem Produkt und dieser Version ist noch kein Abhängigkeits-Scan angehängt. Führen Sie einen Scan aus, während dieses Produkt aktiv ist, um SBOM- und OSV/KEV-Daten aufzunehmen.",
       notEvalScore: "N/A (Nicht geprüft)", partialScore: "N/A (Teilweise Abdeckung)",
-      warnOffline: "Die Schwachstellenabfrage (OSV.dev & KEV) wurde im Nur-Lokal-Modus ausgelassen. Inventar und SBOM wurden erhalten; 0 Treffer bedeuten NICHT schwachstellenfrei.",
+      warnOffline: "Die Schwachstellenabfrage (OSV.dev and KEV) wurde im Nur-Lokal-Modus ausgelassen. Inventar und SBOM wurden erhalten; 0 Treffer bedeuten NICHT schwachstellenfrei.",
       warnFailed: "Die OSV.dev-Abfrage ist fehlgeschlagen. Inventar und SBOM wurden erhalten, aber Schwachstellen wurden NICHT geprüft.",
-      warnPartial: "Teilweise Prüfung: Einige OSV.dev- oder KEV-Abfragen wurden nicht abgeschlossen. Inventar und Teilergebnisse wurden erhalten, die Abdeckung ist unvollständig.",
+      warnPartial: "Teilweise Prüfung: Nicht alles konnte mit OSV.dev und KEV geprüft werden. Inventar und gefundene Meldungen bleiben erhalten, aber ein Teil des Produkts ist noch ungeprüft.",
       stEval: { complete: "Vollständig", partial: "Teilweise", failed: "Fehlgeschlagen", omitted_offline: "Ausgelassen (Offline)" },
       stReq: { pending: "Offen", in_progress: "In Arbeit", complete: "Abgeschlossen", na: "N/A" },
-      ms1Date: "11. September 2026 (AKTIV):",
-      ms1Body: "Verpflichtende 24-h-Frühwarnung / 72-h-Meldung / Abschlussbericht (14 Tage bei Schwachstellen, 1 Monat bei schwerwiegenden Vorfällen) an ENISA (Artikel 14, rückwirkend anwendbar).",
-      ms2Date: "11. Dezember 2027 (VOLLANWENDUNG):",
+      ms1Date: "11. September 2026 (gilt bereits):",
+      ms1Body: "Meldungen an das ENISA-Portal: Frühwarnung binnen 24 h, Meldung binnen 72 h und Abschlussbericht (bei aktiv ausgenutzten Schwachstellen 14 Tage nach Verfügbarkeit einer Korrektur oder Abhilfe, bei schwerwiegenden Vorfällen einen Monat nach der Meldung). Artikel 14, auch für Produkte, die bereits auf dem EU-Markt sind.",
+      ms2Date: "11. Dezember 2027 (vollständige Anwendung):",
       ms2Body: "Grundlegende Cybersicherheitsanforderungen (Anhang I), Technische Dokumentation (Anhang VII), EU-Konformitätserklärung (Anhang V) und CE-Kennzeichnung.",
-      discTitle: "Umfang & Einschränkungen:",
-      discBody: "Dieser Bericht ist ein internes technisches Vorbereitungsdokument, lokal erstellt mit CRAComply Web UI v6. Interne Bereitschaftsindikatoren und strukturelle BSI-TR-03183-2-Prüfungen stellen keine formelle rechtliche Zertifizierung oder Konformitätsvermutung nach Verordnung (EU) 2024/2847 dar.",
-      ctxLogo: "Firmenlogo", ctxNoLogo: "Kein Logo angehängt", ctxRemoveScan: "Scan entfernen", ctxRemoveLogo: "Logo entfernen", ctxNoScanProj: "Kein Scan für dieses Produkt/diese Version angehängt.",
+      discTitle: "Umfang und Einschränkungen:",
+      discBody: "Dieser Bericht ist ein internes technisches Vorbereitungsdokument, lokal erstellt mit CRAComply. Interne Bereitschaftsindikatoren und strukturelle BSI-TR-03183-2-Prüfungen stellen keine formelle rechtliche Zertifizierung oder Konformitätsvermutung nach Verordnung (EU) 2024/2847 dar.",
+      ctxLogo: "Firmenlogo", ctxNoLogo: "Kein Logo angehängt", ctxRemoveScan: "Scan entfernen", ctxRemoveLogo: "Logo entfernen", ctxNoScanProj: "Kein Scan für dieses Produkt/diese Version angehängt.", ctxExample: "Dies ist ein fiktives Beispiel. Legen Sie Ihr Produkt an, um dessen Scan und Bericht zu speichern.", ctxCreate: "Mein Produkt anlegen",
       reqs: {
         ART14: "Art. 14 — ENISA-24-h-Meldeleitfaden",
         ANNEX1_SBOM: "Anhang I.II — Maschinenlesbare SBOM (CycloneDX 1.6)",
         ANNEX1_RISK: "Anhang I.I — Cybersicherheits-Risikobewertungsmatrix",
-        ART13_SUP: "Art. 13(8) — Erklärung zum Support-Zeitraum (≥5 Jahre)",
+        ART13_SUP: "Art. 13(8) — Erklärung zum Unterstützungszeitraum (≥5 Jahre)",
         ANNEX1_CVD: "Anhang I.II(5) — Offenlegung von Schwachstellen (SECURITY.md)",
         ANNEX7_DOC: "Anhang VII — Technische Dokumentation (10 Jahre Aufbewahrung)",
-        ANNEX5_DOC: "Anhang V — EU-Konformitätserklärung & CE-Kennzeichnung",
+        ANNEX5_DOC: "Anhang V — EU-Konformitätserklärung und CE-Kennzeichnung",
       },
     },
     fr: {
       docTitle: "Rapport de préparation CRA de l'UE",
       eyebrow: "Cyber Resilience Act de l'UE — Règlement (UE) 2024/2847 · Rapport interne de préparation",
       manufacturer: "Fabricant", owner: "Responsable interne", reportDate: "Date du rapport", docCov: "Couverture documentaire",
-      sec1: "1. Synthèse exécutive et télémétrie technique",
+      sec1: "1. Synthèse et résultats de l'analyse",
       sec2: "2. Couverture des preuves documentaires (Annexes I, V, VII et Art. 14)",
       sec3: "3. Échéances juridiques clés (Règlement (UE) 2024/2847, Article 71)",
       thReq: "Exigence", thStatus: "Statut", thEv: "Référence de preuve", thNotes: "Notes / Justification",
@@ -684,21 +991,21 @@
       notEvalScore: "N/A (Non évalué)", partialScore: "N/A (Couverture partielle)",
       warnOffline: "La recherche de vulnérabilités (OSV.dev et KEV) a été omise en Mode strictement local. L'inventaire et le SBOM sont conservés, mais 0 résultat ne signifie PAS absence de vulnérabilités.",
       warnFailed: "La requête OSV.dev a échoué. L'inventaire et le SBOM sont conservés, mais les vulnérabilités n'ont PAS été évaluées.",
-      warnPartial: "Évaluation partielle : certaines requêtes OSV.dev ou KEV n'ont pas abouti. L'inventaire et les résultats partiels sont conservés, mais la couverture est incomplète.",
+      warnPartial: "Évaluation partielle : tout n'a pas pu être vérifié avec OSV.dev et KEV. L'inventaire et les avis trouvés sont conservés, mais une partie du produit reste à vérifier.",
       stEval: { complete: "Complète", partial: "Partielle", failed: "Échouée", omitted_offline: "Omise (Hors ligne)" },
       stReq: { pending: "En attente", in_progress: "En cours", complete: "Terminé", na: "N/A" },
-      ms1Date: "11 septembre 2026 (ACTIF) :",
-      ms1Body: "Alerte précoce 24 h / notification 72 h / rapport final (14 jours pour vulnérabilités, 1 mois pour incidents graves) à l'ENISA (Article 14, application rétroactive).",
-      ms2Date: "11 décembre 2027 (APPLICATION COMPLÈTE) :",
+      ms1Date: "11 septembre 2026 (déjà applicable) :",
+      ms1Body: "Signalements sur le portail de l'ENISA : alerte précoce sous 24 h, notification sous 72 h et rapport final (14 jours après la disponibilité d'un correctif ou d'une atténuation pour les vulnérabilités activement exploitées, un mois après la notification pour les incidents graves). Article 14, y compris pour les produits déjà sur le marché de l'UE.",
+      ms2Date: "11 décembre 2027 (application complète) :",
       ms2Body: "Exigences essentielles de cybersécurité (Annexe I), Dossier Technique (Annexe VII), Déclaration UE de Conformité (Annexe V) et marquage CE.",
-      discTitle: "Portée et limites :",
-      discBody: "Ce rapport est un document interne de préparation technique généré localement par CRAComply Web UI v6. Les indicateurs internes et les contrôles structurels BSI TR-03183-2 ne constituent pas une certification juridique formelle ni une présomption de conformité au Règlement (UE) 2024/2847.",
-      ctxLogo: "Logo d'entreprise", ctxNoLogo: "Aucun logo joint", ctxRemoveScan: "Retirer l'analyse", ctxRemoveLogo: "Retirer le logo", ctxNoScanProj: "Aucune analyse jointe à ce produit/version.",
+      discTitle: "Portée et limites :",
+      discBody: "Ce rapport est un document interne de préparation technique généré localement par CRAComply. Les indicateurs internes et les contrôles structurels BSI TR-03183-2 ne constituent pas une certification juridique formelle ni une présomption de conformité au Règlement (UE) 2024/2847.",
+      ctxLogo: "Logo d'entreprise", ctxNoLogo: "Aucun logo joint", ctxRemoveScan: "Retirer l'analyse", ctxRemoveLogo: "Retirer le logo", ctxNoScanProj: "Aucune analyse jointe à ce produit/version.", ctxExample: "Ceci est un exemple fictif. Créez votre produit pour conserver son analyse et son rapport.", ctxCreate: "Créer mon produit",
       reqs: {
         ART14: "Art. 14 — Guide de notification ENISA sous 24 h",
         ANNEX1_SBOM: "Annexe I.II — SBOM lisible par machine (CycloneDX 1.6)",
         ANNEX1_RISK: "Annexe I.I — Matrice d'évaluation des risques de cybersécurité",
-        ART13_SUP: "Art. 13(8) — Déclaration de la période de support (≥5 ans)",
+        ART13_SUP: "Art. 13(8) — Déclaration de la période d'assistance (≥5 ans)",
         ANNEX1_CVD: "Annexe I.II(5) — Divulgation des vulnérabilités (SECURITY.md)",
         ANNEX7_DOC: "Annexe VII — Dossier de documentation technique (conservation 10 ans)",
         ANNEX5_DOC: "Annexe V — Déclaration UE de conformité et marquage CE",
@@ -708,7 +1015,7 @@
       docTitle: "Report di preparazione CRA UE",
       eyebrow: "Cyber Resilience Act UE — Regolamento (UE) 2024/2847 · Report interno di preparazione",
       manufacturer: "Produttore", owner: "Responsabile interno", reportDate: "Data del report", docCov: "Copertura documentale",
-      sec1: "1. Sintesi esecutiva e telemetria tecnica",
+      sec1: "1. Sintesi e risultati della scansione",
       sec2: "2. Copertura delle evidenze documentali (Allegati I, V, VII e Art. 14)",
       sec3: "3. Scadenze legali chiave (Regolamento (UE) 2024/2847, Articolo 71)",
       thReq: "Requisito", thStatus: "Stato", thEv: "Riferimento evidenza", thNotes: "Note / Giustificazione",
@@ -717,21 +1024,21 @@
       notEvalScore: "N/A (Non valutato)", partialScore: "N/A (Copertura parziale)",
       warnOffline: "La ricerca di vulnerabilità (OSV.dev e KEV) è stata omessa in Modalità solo locale. Inventario e SBOM sono conservati, ma 0 risultati NON significa assenza di vulnerabilità.",
       warnFailed: "La ricerca su OSV.dev è fallita. Inventario e SBOM sono conservati, ma le vulnerabilità NON sono state valutate.",
-      warnPartial: "Valutazione parziale: alcune query OSV.dev o KEV non sono state completate. Inventario e risultati parziali sono conservati, ma la copertura è incompleta.",
+      warnPartial: "Valutazione parziale: non è stato possibile controllare tutto con OSV.dev e KEV. L'inventario e gli avvisi trovati sono conservati, ma una parte del prodotto resta da controllare.",
       stEval: { complete: "Completa", partial: "Parziale", failed: "Fallita", omitted_offline: "Omessa (Offline)" },
       stReq: { pending: "In sospeso", in_progress: "In corso", complete: "Completato", na: "N/A" },
-      ms1Date: "11 settembre 2026 (ATTIVO):",
-      ms1Body: "Preallarme obbligatorio 24 h / notifica 72 h / report finale (14 giorni per vulnerabilità, 1 mese per incidenti gravi) a ENISA (Articolo 14, applicazione retroattiva).",
-      ms2Date: "11 dicembre 2027 (APPLICAZIONE PIENA):",
+      ms1Date: "11 settembre 2026 (già applicabile):",
+      ms1Body: "Segnalazioni al portale dell'ENISA: preallarme entro 24 h, notifica entro 72 h e relazione finale (14 giorni dalla disponibilità di una correzione o mitigazione per le vulnerabilità attivamente sfruttate, un mese dopo la notifica per gli incidenti gravi). Articolo 14, anche per i prodotti già sul mercato UE.",
+      ms2Date: "11 dicembre 2027 (applicazione piena):",
       ms2Body: "Requisiti essenziali di cibersicurezza (Allegato I), Fascicolo Tecnico (Allegato VII), Dichiarazione UE di conformità (Allegato V) e marcatura CE.",
       discTitle: "Ambito e limiti:",
-      discBody: "Questo report è un documento interno di preparazione tecnica generato localmente da CRAComply Web UI v6. Gli indicatori interni e i controlli strutturali BSI TR-03183-2 non costituiscono certificazione legale formale né presunzione di conformità ai sensi del Regolamento (UE) 2024/2847.",
-      ctxLogo: "Logo aziendale", ctxNoLogo: "Nessun logo allegato", ctxRemoveScan: "Rimuovi scansione", ctxRemoveLogo: "Rimuovi logo", ctxNoScanProj: "Nessuna scansione allegata a questo prodotto/versione.",
+      discBody: "Questo report è un documento interno di preparazione tecnica generato localmente da CRAComply. Gli indicatori interni e i controlli strutturali BSI TR-03183-2 non costituiscono certificazione legale formale né presunzione di conformità ai sensi del Regolamento (UE) 2024/2847.",
+      ctxLogo: "Logo aziendale", ctxNoLogo: "Nessun logo allegato", ctxRemoveScan: "Rimuovi scansione", ctxRemoveLogo: "Rimuovi logo", ctxNoScanProj: "Nessuna scansione allegata a questo prodotto/versione.", ctxExample: "Questo è un esempio fittizio. Crea il tuo prodotto per conservarne la scansione e il report.", ctxCreate: "Crea il mio prodotto",
       reqs: {
         ART14: "Art. 14 — Procedura di notifica ENISA entro 24 h",
         ANNEX1_SBOM: "Allegato I.II — SBOM leggibile da macchina (CycloneDX 1.6)",
         ANNEX1_RISK: "Allegato I.I — Matrice di valutazione del rischio di cibersicurezza",
-        ART13_SUP: "Art. 13(8) — Dichiarazione del periodo di supporto (≥5 anni)",
+        ART13_SUP: "Art. 13(8) — Dichiarazione del periodo di assistenza (≥5 anni)",
         ANNEX1_CVD: "Allegato I.II(5) — Divulgazione delle vulnerabilità (SECURITY.md)",
         ANNEX7_DOC: "Allegato VII — Fascicolo di documentazione tecnica (conservazione 10 anni)",
         ANNEX5_DOC: "Allegato V — Dichiarazione UE di conformità e marcatura CE",
@@ -741,25 +1048,25 @@
       docTitle: "EU CRA-gereedheidsrapport",
       eyebrow: "EU Cyber Resilience Act — Verordening (EU) 2024/2847 · Intern gereedheidsrapport",
       manufacturer: "Fabrikant", owner: "Interne eigenaar", reportDate: "Rapportdatum", docCov: "Documentdekking",
-      sec1: "1. Samenvatting & Technische Telemetrie",
-      sec2: "2. Dekking van bewijsdocumentatie (Bijlagen I, V, VII & Art. 14)",
+      sec1: "1. Samenvatting en scanresultaten",
+      sec2: "2. Dekking van bewijsdocumentatie (Bijlagen I, V, VII en Art. 14)",
       sec3: "3. Belangrijkste wettelijke mijlpalen (Verordening (EU) 2024/2847, Artikel 71)",
       thReq: "Vereiste", thStatus: "Status", thEv: "Bewijsreferentie", thNotes: "Notities / Onderbouwing",
       latestScan: "Bijgevoegde technische scan", indicator: "Interne gereedheidsindicator", comps: "Componenten", activeAdv: "Actieve meldingen", kevMatches: "Art. 14 KEV-treffers", bsiRules: "Geautomatiseerde BSI TR-03183-2-regels", evalStatus: "Evaluatiestatus",
-      noScan: "Er is nog geen afhankelijkheidsscan bij dit product en deze versie gevoegd. Voer een scan uit terwijl dit product actief is om SBOM- & OSV/KEV-telemetrie op te nemen.",
+      noScan: "Er is nog geen afhankelijkheidsscan bij dit product en deze versie gevoegd. Voer een scan uit terwijl dit product actief is om SBOM- en OSV/KEV-telemetrie op te nemen.",
       notEvalScore: "N/A (Niet geëvalueerd)", partialScore: "N/A (Gedeeltelijke dekking)",
-      warnOffline: "Kwetsbaarheidscontrole (OSV.dev & KEV) is overgeslagen in de Alleen-lokaalmodus. Inventaris en SBOM zijn behouden; 0 meldingen betekent NIET kwetsbaarheidsvrij.",
+      warnOffline: "Kwetsbaarheidscontrole (OSV.dev and KEV) is overgeslagen in de Alleen-lokaalmodus. Inventaris en SBOM zijn behouden; 0 meldingen betekent NIET kwetsbaarheidsvrij.",
       warnFailed: "OSV.dev-opzoeking is mislukt. Inventaris en SBOM zijn behouden, maar kwetsbaarheden zijn NIET geëvalueerd.",
-      warnPartial: "Gedeeltelijke evaluatie: enkele OSV.dev- of KEV-aanvragen zijn niet voltooid. Inventaris en deelresultaten zijn behouden, maar de dekking is onvolledig.",
+      warnPartial: "Gedeeltelijke evaluatie: niet alles kon met OSV.dev en KEV worden gecontroleerd. De inventaris en de gevonden meldingen blijven bewaard, maar een deel van het product is nog niet gecontroleerd.",
       stEval: { complete: "Volledig", partial: "Gedeeltelijk", failed: "Mislukt", omitted_offline: "Overgeslagen (Offline)" },
       stReq: { pending: "Open", in_progress: "Bezig", complete: "Voltooid", na: "N/A" },
-      ms1Date: "11 september 2026 (ACTIEF):",
-      ms1Body: "Verplichte 24u-vroegtijdige waarschuwing / 72u-melding / eindrapportage (14 dagen bij kwetsbaarheden, 1 maand bij ernstige incidenten) aan ENISA (Artikel 14, met terugwerkende kracht).",
-      ms2Date: "11 december 2027 (VOLLEDIGE TOEPASSING):",
+      ms1Date: "11 september 2026 (al van toepassing):",
+      ms1Body: "Meldingen via het ENISA-portaal: vroegtijdige waarschuwing binnen 24 u, melding binnen 72 u en eindverslag (14 dagen nadat een oplossing of beperkende maatregel beschikbaar is bij actief uitgebuite kwetsbaarheden, een maand na de melding bij ernstige incidenten). Artikel 14, ook voor producten die al op de EU-markt zijn.",
+      ms2Date: "11 december 2027 (volledige toepassing):",
       ms2Body: "Essentiële cyberbeveiligingseisen (Bijlage I), Technisch Dossier (Bijlage VII), EU-conformiteitsverklaring (Bijlage V) en CE-markering.",
-      discTitle: "Reikwijdte & beperkingen:",
-      discBody: "Dit rapport is een intern technisch voorbereidingsdocument dat lokaal is gegenereerd door CRAComply Web UI v6. Interne indicatoren en structurele BSI TR-03183-2-controles vormen geen formele wettelijke certificering of vermoeden van conformiteit onder Verordening (EU) 2024/2847.",
-      ctxLogo: "Bedrijfslogo", ctxNoLogo: "Geen logo bijgevoegd", ctxRemoveScan: "Scan verwijderen", ctxRemoveLogo: "Logo verwijderen", ctxNoScanProj: "Geen scan bijgevoegd voor dit product/deze versie.",
+      discTitle: "Reikwijdte en beperkingen:",
+      discBody: "Dit rapport is een intern technisch voorbereidingsdocument dat lokaal is gegenereerd door CRAComply. Interne indicatoren en structurele BSI TR-03183-2-controles vormen geen formele wettelijke certificering of vermoeden van conformiteit onder Verordening (EU) 2024/2847.",
+      ctxLogo: "Bedrijfslogo", ctxNoLogo: "Geen logo bijgevoegd", ctxRemoveScan: "Scan verwijderen", ctxRemoveLogo: "Logo verwijderen", ctxNoScanProj: "Geen scan bijgevoegd voor dit product/deze versie.", ctxExample: "Dit is een fictief voorbeeld. Maak uw product aan om de scan en het rapport ervan te bewaren.", ctxCreate: "Mijn product aanmaken",
       reqs: {
         ART14: "Art. 14 — ENISA 24-uursmeldingsdraaiboek",
         ANNEX1_SBOM: "Bijlage I.II — Machineleesbare SBOM (CycloneDX 1.6)",
@@ -767,7 +1074,7 @@
         ART13_SUP: "Art. 13(8) — Verklaring ondersteuningsperiode (≥5 jaar)",
         ANNEX1_CVD: "Bijlage I.II(5) — Openbaarmaking van kwetsbaarheden (SECURITY.md)",
         ANNEX7_DOC: "Bijlage VII — Technisch dossier (10 jaar bewaring)",
-        ANNEX5_DOC: "Bijlage V — EU-conformiteitsverklaring & CE-markering",
+        ANNEX5_DOC: "Bijlage V — EU-conformiteitsverklaring en CE-markering",
       },
     },
   };
@@ -797,6 +1104,7 @@
       evaluation: ev,
       bsi: scan.bsi || { passed: 0, total: 0 },
       scannedAt: scan.scannedAt || new Date().toISOString(),
+      code: scan.codeUse && window.CRACOMPLY_SCAN_API && window.CRACOMPLY_SCAN_API.codeCounts ? window.CRACOMPLY_SCAN_API.codeCounts(scan) : null,
     };
   }
 
@@ -876,25 +1184,53 @@
         ? ` (${osvSrc.evaluatedDeps}/${osvSrc.totalDeps})`
         : "";
       const kevTxt = kevSt === "complete" && (osvSt === "complete" || osvSt === "partial") ? String(scan.kevCount) : "—";
-      scanTxt = `<strong>${esc(scan.filename)}</strong> · ${esc(scoreLabel)}${esc(covSuffix)} · ${scan.depsCount} · KEV: ${esc(kevTxt)} · <code>${esc(String(scan.digest || "").slice(0, 12))}</code> <button type="button" class="btn btn-ghost btn-sm" id="repRemoveScanBtn">${esc(R.ctxRemoveScan)}</button>`;
+      scanTxt = `<strong>${esc(scan.filename)}</strong> · ${esc(scoreLabel)}${esc(covSuffix)} · ${esc(R.comps)}: ${scan.depsCount} · KEV: ${esc(kevTxt)} · <code>${esc(String(scan.digest || "").slice(0, 12))}</code> <button type="button" class="btn btn-ghost btn-sm" id="repRemoveScanBtn">${esc(R.ctxRemoveScan)}</button>`;
+    } else if (proj.isFictional) {
+      scanTxt = `${esc(R.ctxExample)} <button type="button" class="btn btn-secondary btn-sm" id="repCreateProductBtn">${esc(R.ctxCreate)}</button>`;
     } else {
       scanTxt = `${esc(R.ctxNoScanProj)} <button type="button" class="btn btn-ghost btn-sm" id="repGotoScanBtn">${esc(L.repGoScan)}</button>`;
     }
     const logoTxt = logo
       ? `<strong>${esc(logo.filename)}</strong> <button type="button" class="btn btn-ghost btn-sm" id="repRemoveLogoBtn">${esc(R.ctxRemoveLogo)}</button>`
-      : `<span class="muted">${esc(R.ctxNoLogo)}</span>`;
+      : "";
     host.innerHTML = `
       <div class="rep-ctx-grid">
-        <div class="rep-ctx-item"><span class="rep-ctx-lbl">${esc(L.repProj)}</span> <strong>${esc(proj.name)} v${esc(proj.version)}</strong></div>
-        <div class="rep-ctx-item"><span class="rep-ctx-lbl">${esc(L.repCov)}</span> <strong>${done}/${proj.requirements.length} (${pct}%)</strong></div>
+        <div class="rep-ctx-item"><span class="rep-ctx-lbl">${esc(L.repProj)}</span> <strong>${esc(displayName(proj))} v${esc(proj.version)}</strong></div>
+        <div class="rep-ctx-item"><span class="rep-ctx-lbl">${esc(L.repCov)}</span> <strong>${done}/${proj.requirements.length} (${pct}%)</strong><span class="segs" aria-hidden="true">${proj.requirements.map((r) => `<i data-status="${esc(r.status)}"></i>`).join("")}</span></div>
         <div class="rep-ctx-item"><span class="rep-ctx-lbl">${esc(L.repScan)}</span> <div class="small">${scanTxt}</div></div>
-        <div class="rep-ctx-item"><span class="rep-ctx-lbl">${esc(R.ctxLogo)}</span> <div class="small">${logoTxt}</div></div>
+        ${logoTxt ? `<div class="rep-ctx-item"><span class="rep-ctx-lbl">${esc(R.ctxLogo)}</span> <div class="small">${logoTxt}</div></div>` : ""}
       </div>`;
     document.getElementById("repGotoScanBtn")?.addEventListener("click", () => {
       document.querySelector('.sb-item[data-view="view-scanner"]')?.click();
     });
+    document.getElementById("repCreateProductBtn")?.addEventListener("click", () => document.getElementById("evNewProjectBtn")?.click());
     document.getElementById("repRemoveScanBtn")?.addEventListener("click", () => removeScanFromProject(proj.id));
     document.getElementById("repRemoveLogoBtn")?.addEventListener("click", () => removeLogoFromProject(proj.id));
+  }
+
+  const evidenceStates = (L) => [["complete", L.stDone], ["in_progress", L.stProg], ["pending", L.stPending], ["na", L.stNa]];
+
+  // One piece per requirement, in the order of the list below it. Pressing one goes to that requirement.
+  function drawEvidenceProgress(proj) {
+    const L = wl(), titles = rl(getLang()).reqs || {}, reqs = proj.requirements;
+    const names = Object.fromEntries(evidenceStates(L));
+    const count = (st) => reqs.filter((r) => r.status === st).length;
+    const badge = document.getElementById("evCoverageBadge"), segs = document.getElementById("evSegs"), legend = document.getElementById("evLegend");
+    if (badge) badge.textContent = L.evCov.replace("{done}", String(count("complete"))).replace("{total}", String(reqs.length)).replace("{pct}", String(Math.round((count("complete") / reqs.length) * 100)));
+    if (legend) legend.innerHTML = evidenceStates(L).map(([st, name]) => `<span data-status="${st}"><b></b>${esc(name)} <strong>${count(st)}</strong></span>`).join("");
+    if (!segs) return;
+    const label = (r) => esc(`${titles[r.id] || r.title}: ${names[r.status]}`);
+    if (segs.children && segs.children.length === reqs.length) {
+      reqs.forEach((r, i) => { const s = segs.children[i]; s.dataset.status = r.status; s.title = `${titles[r.id] || r.title}: ${names[r.status]}`; s.setAttribute("aria-label", s.title); });
+      return;
+    }
+    segs.innerHTML = reqs.map((r, i) => `<button type="button" data-seg="${i}" data-status="${esc(r.status)}" title="${label(r)}" aria-label="${label(r)}"></button>`).join("");
+    segs.querySelectorAll("[data-seg]").forEach((b) => b.addEventListener("click", () => {
+      const field = document.querySelector(`[data-ev-status="${b.getAttribute("data-seg")}"]`);
+      if (!field) return;
+      field.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      field.focus({ preventScroll: true });
+    }));
   }
 
   function renderEvidenceCenter() {
@@ -902,28 +1238,25 @@
     const proj = getActiveProject(store);
     const sel = document.getElementById("evProjectSelect");
     const list = document.getElementById("evReqList");
-    const covEl = document.getElementById("evCoverageBadge");
     if (!sel || !list) return;
 
     const L = wl();
-    sel.innerHTML = store.items.map((p) => `<option value="${esc(p.id)}" ${p.id === proj.id ? "selected" : ""}>${esc(p.name)} v${esc(p.version)}</option>`).join("");
-    document.getElementById("evName").value = proj.name;
+    const reqTitles = rl(getLang()).reqs || {};
+    sel.innerHTML = store.items.map((p) => `<option value="${esc(p.id)}" ${p.id === proj.id ? "selected" : ""}>${esc(displayName(p))} v${esc(p.version)}</option>`).join("");
+    document.getElementById("evName").value = displayName(proj);
     document.getElementById("evVersion").value = proj.version;
-    document.getElementById("evManufacturer").value = proj.manufacturer;
+    document.getElementById("evManufacturer").value = displayName({ name: proj.manufacturer });
     document.getElementById("evOwner").value = proj.owner;
     document.getElementById("evReviewDate").value = proj.reviewDate || "";
 
-    const doneCount = proj.requirements.filter((r) => r.status === "complete").length;
-    const pct = Math.round((doneCount / proj.requirements.length) * 100);
-    if (covEl) covEl.textContent = L.evCov.replace("{done}", String(doneCount)).replace("{total}", String(proj.requirements.length)).replace("{pct}", String(pct));
-    const progFill = document.getElementById("evProgFill");
-    if (progFill) progFill.style.width = `${pct}%`;
+    document.getElementById("evDeleteProjectBtn")?.classList.toggle("hidden", onlyExample(store));
+    drawEvidenceProgress(proj);
 
     list.innerHTML = proj.requirements.map((r, i) => `
       <div class="ev-row" data-status="${esc(r.status)}">
         <div class="ev-row-top">
-          <strong>${esc(r.title)}</strong>
-          <select class="vex-select" data-ev-status="${i}">
+          <strong>${esc(reqTitles[r.id] || r.title)}</strong>
+          <select class="vex-select" data-ev-status="${i}" aria-label="${esc(reqTitles[r.id] || r.title)}">
             <option value="pending" ${r.status === "pending" ? "selected" : ""}>${esc(L.stPending)}</option>
             <option value="in_progress" ${r.status === "in_progress" ? "selected" : ""}>${esc(L.stProg)}</option>
             <option value="complete" ${r.status === "complete" ? "selected" : ""}>${esc(L.stDone)}</option>
@@ -931,8 +1264,8 @@
           </select>
         </div>
         <div class="ev-inputs">
-          <input class="input" data-ev-link="${i}" value="${esc(r.evidence)}" placeholder="${esc(L.evPhLink)}">
-          <input class="input" data-ev-note="${i}" value="${esc(r.notes)}" placeholder="${esc(L.evPhNote)}">
+          <input class="input" data-ev-link="${i}" aria-label="${esc(`${reqTitles[r.id] || r.title}: ${L.evPhLink}`)}" value="${esc(r.evidence)}" placeholder="${esc(L.evPhLink)}">
+          <input class="input" data-ev-note="${i}" aria-label="${esc(`${reqTitles[r.id] || r.title}: ${L.evPhNote}`)}" value="${esc(r.notes)}" placeholder="${esc(L.evPhNote)}">
         </div>
       </div>
     `).join("");
@@ -944,7 +1277,9 @@
         proj.history.unshift({ ts: new Date().toISOString(), action: `${proj.requirements[idx].id} -> ${e.target.value}` });
         proj.history = proj.history.slice(0, 25);
         saveProjects(store);
-        renderEvidenceCenter();
+        e.target.closest(".ev-row").dataset.status = e.target.value;
+        drawEvidenceProgress(proj);
+        renderReportContext();
       });
     });
     list.querySelectorAll("[data-ev-link]").forEach((el) => {
@@ -962,7 +1297,7 @@
     renderReportContext();
   }
 
-  // 5. Boardroom Executive Report Generator (Strictly Project-Isolated & 6-Language)
+  // 5. Management report generator (isolated per project, 6 languages)
   function buildBoardroomReportHtml(proj, langCode) {
     const lc = REPORT_I18N[langCode] ? langCode : getLang();
     const R = rl(lc);
@@ -1004,11 +1339,13 @@
             ? `<div class="warn-box">${esc(R.warnFailed)}</div>`
             : (ev.overallStatus === "partial" ? `<div class="warn-box">${esc(R.warnPartial)}</div>` : ""));
       scanBlock = `${warnNote}<p><strong>${esc(R.latestScan)} (${esc(scan.filename)}):</strong> ${esc(R.evalStatus)}: OSV=${esc(R.stEval[osvSt] || osvSt)}${esc(osvCov)}, KEV=${esc(R.stEval[kevSt] || kevSt)} · ${esc(R.indicator)}: ${esc(scoreTxt)} · ${esc(R.comps)}: ${scan.depsCount} · ${esc(R.activeAdv)}: ${esc(activeTxt)} · ${esc(R.kevMatches)}: ${esc(kevTxt)} · ${esc(R.bsiRules)}: ${scan.bsi ? scan.bsi.passed : 0}/${scan.bsi ? scan.bsi.total : 0} · SHA-256: <code>${esc(scan.digest)}</code></p>`;
+      const codeNote = scan.code && window.CRACOMPLY_SCAN_API && window.CRACOMPLY_SCAN_API.codeReport ? window.CRACOMPLY_SCAN_API.codeReport(scan.code, lc) : "";
+      if (codeNote) scanBlock += `<p>${esc(codeNote)}</p>`;
     } else {
       scanBlock = `<p><em>${esc(R.noScan)}</em></p>`;
     }
 
-    return `<!DOCTYPE html><html lang="${esc(lc)}"><head><meta charset="utf-8"><title>${esc(R.docTitle)} — ${esc(proj.name)} v${esc(proj.version)}</title>
+    return `<!DOCTYPE html><html lang="${esc(lc)}"><head><meta charset="utf-8"><title>${esc(R.docTitle)} — ${esc(displayName(proj, lc))} v${esc(proj.version)}</title>
       <style>
         @page { margin: 18mm; }
         body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color: #111827; max-width: 880px; margin: 0 auto; padding: 1.5rem; line-height: 1.55; }
@@ -1028,11 +1365,11 @@
       <div class="cover">
         ${logoHtml}
         <div class="eyebrow">${esc(R.eyebrow)}</div>
-        <h1>${esc(proj.name)} (v${esc(proj.version)})</h1>
+        <h1>${esc(displayName(proj, lc))} (v${esc(proj.version)})</h1>
         <div class="meta-grid">
           <div><strong>${esc(R.manufacturer)}:</strong> ${esc(proj.manufacturer)}</div>
           <div><strong>${esc(R.owner)}:</strong> ${esc(proj.owner)}</div>
-          <div><strong>${esc(R.reportDate)}:</strong> ${new Date().toISOString().slice(0, 10)}</div>
+          <div><strong>${esc(R.reportDate)}:</strong> ${esc(new Date().toLocaleDateString(lc === "en" ? "en-GB" : lc, { dateStyle: "long" }))}</div>
           <div><strong>${esc(R.docCov)}:</strong> ${done}/${proj.requirements.length} (${pct}%)</div>
         </div>
       </div>
@@ -1056,11 +1393,17 @@
     const store = loadProjects();
     const proj = getActiveProject(store);
     const html = buildBoardroomReportHtml(proj, getLang());
-    const win = window.open("", "_blank");
-    if (!win) return html;
-    win.document.write(html);
-    win.document.close();
     return html;
+  }
+
+  function bindScan(proj) {
+    const api = window.CRACOMPLY_SCAN_API;
+    if (api && api.bindLastScanToProject) api.bindLastScanToProject(proj);
+  }
+
+  // Same product, new name or manufacturer: whatever repeats those details is refreshed.
+  function notifyDetailsChanged() {
+    window.dispatchEvent(new CustomEvent("cracomply:project-details"));
   }
 
   function notifyProjectChanged(proj) {
@@ -1070,20 +1413,104 @@
     window.dispatchEvent(new CustomEvent("cracomply:project-changed", { detail: proj }));
   }
 
+  function activateProject(id) {
+    const store = loadProjects();
+    if (store.activeId === id || !store.items.some((p) => p.id === id)) return;
+    store.activeId = id;
+    saveProjects(store);
+    const proj = getActiveProject(store);
+    notifyProjectChanged(proj);
+    applyWizardInputsFromProject(proj);
+    renderEvidenceCenter();
+  }
+
+  function createProduct(name, version, loose) {
+    const store = loadProjects();
+    const id = "proj-" + Date.now();
+    const newProj = {
+      id,
+      isFictional: false,
+      name: name || UNTITLED[getLang()] || UNTITLED.en,
+      version: version || "0.1.0",
+      manufacturer: "",
+      owner: "",
+      reviewDate: "",
+      requirements: DEFAULT_REQS.map((r) => ({ ...r })),
+      checklist: {},
+      annexVPreview: { comp: "", prod: "", sup: "" },
+      versionSnapshots: {},
+      wizard: null,
+      history: [{ ts: new Date().toISOString(), action: "Created blank project" }],
+      attachedScan: null,
+      reportLogo: null,
+    };
+    store.items.push(newProj);
+    store.activeId = id;
+    saveProjects(store);
+    if (loose) bindScan(newProj);
+    notifyProjectChanged(newProj);
+    applyWizardInputsFromProject(newProj);
+    renderEvidenceCenter();
+    return newProj;
+  }
+
+  // The saved product with that name, or a new one
+  function openProduct(name, version) {
+    const wanted = String(name).trim().toLowerCase();
+    const hit = loadProjects().items.find((p) => !p.isFictional && String(p.name).trim().toLowerCase() === wanted);
+    if (hit) activateProject(hit.id);
+    else createProduct(name, version);
+  }
+
+  function restoreAttachedScan(projId, snapshot) {
+    const store = loadProjects(), proj = store.items.find((p) => p.id === projId);
+    if (!proj) return;
+    proj.attachedScan = snapshot;
+    saveProjects(store);
+    renderReportContext();
+  }
+
+  function onlyExample(store) {
+    return store.items.length === 1 && Boolean(store.items[0].isFictional);
+  }
+
+  // Deletes one product and its scans. The fictional example takes no scans with it: those on "proj-default" are the visitor's own.
+  function deleteActiveProject() {
+    const store = loadProjects();
+    if (onlyExample(store)) return null;
+    const at = store.items.findIndex((p) => p.id === store.activeId);
+    const gone = store.items[at];
+    const before = { projects: JSON.parse(JSON.stringify(store)), history: safeGet("cracomply_scan_history_v1") };
+    store.items.splice(at, 1);
+    const next = store.items[at] || store.items[at - 1];
+    const left = next ? { ...store, activeId: (next.isFictional && store.items.find((p) => !p.isFictional) || next).id } : exampleStore();
+    if (!saveProjects(left) && lastProjectsConflict) return null;
+    if (!gone.isFictional && before.history) {
+      try {
+        const kept = JSON.parse(before.history).filter((h) => !h || h.projectId !== gone.id);
+        safeSet("cracomply_scan_history_v1", JSON.stringify(kept));
+      } catch (_) {}
+    }
+    const proj = getActiveProject(left);
+    notifyProjectChanged(proj);
+    applyWizardInputsFromProject(proj);
+    renderEvidenceCenter();
+    preImportSnapshot = before;
+    return gone;
+  }
+
   function downloadSampleAnnexVII() {
-    const sample = `# FREE SAMPLE EXCERPT — EU CRA Technical Documentation (Annex VII)\n\nThis is a 1-page preview from CRAComply Pro Compliance Kit (€39 one-time).\n\n- [MANDATORY] Manufacturer Legal Name: NordicTelemetry AB (Fictional Example)\n- [MANDATORY] Product & Version: NordicEdge Collector v2.1.0\n- [MANDATORY] CRA Category: Default Category — Module A Internal Control (Art. 32(1))\n- [MANDATORY] Support Period End Date (Art. 13(8)): 2032-01-15 (5+ years)\n- [OPTIONAL] Reference Technical Guideline: BSI TR-03183-2 v2.1.0 (CycloneDX 1.6)\n\nFull 6-language templates (EN/ES/DE/FR/IT/NL), complete worked fictional example, Offline HTML Generator, Supplier Questionnaire, Risk Matrix CSV, ENISA Art. 14 JSON & CI/CD Pipeline available at:\nhttps://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ\n`;
-    const b = new Blob([sample], { type: "text/markdown;charset=utf-8" });
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(b);
-    a.download = "CRAComply-Free-Sample-Annex-VII.md";
+    a.href = window.CRACOMPLY_SAMPLE_URL();
+    a.download = a.href.split("/").pop();
     a.click();
   }
 
   function applyWizardInputsFromProject(proj) {
     const w = (proj && proj.wizard && typeof proj.wizard === "object") ? proj.wizard : {
-      companyType: "sme", country: "EU", prodType: "default", distModel: "commercial", euMarket: "yes", lifetime: 5, supportYears: 5, docStatus: "none",
+      companyType: "sme", prodType: "default", distModel: "commercial", euMarket: "yes", lifetime: 5, supportYears: 5, docStatus: "none",
     };
-    [["wizCompanyType", w.companyType], ["wizCountry", w.country], ["wizProdType", w.prodType], ["wizDistModel", w.distModel], ["wizEuMarket", w.euMarket], ["wizLifetime", w.lifetime], ["wizSupport", w.supportYears], ["wizDocStatus", w.docStatus]].forEach(([id, val]) => {
+    [["wizCompanyType", w.companyType], ["wizProdType", w.prodType], ["wizDistModel", w.distModel], ["wizEuMarket", w.euMarket], ["wizLifetime", w.lifetime], ["wizSupport", w.supportYears], ["wizDocStatus", w.docStatus]].forEach(([id, val]) => {
       if (val !== undefined && document.getElementById(id)) document.getElementById(id).value = val;
     });
     runReadinessWizard(false);
@@ -1102,12 +1529,12 @@
       if (idx >= 0) store.items[idx] = incoming;
       else store.items.push(incoming);
       store.activeId = incoming.id;
-      saveProjects(store);
+      const saved = saveProjects(store);
       const proj = getActiveProject(store);
       notifyProjectChanged(proj);
       applyWizardInputsFromProject(proj);
       renderEvidenceCenter();
-      return { ok: true, summary: check.summary };
+      return { ok: true, saved, summary: check.summary };
     }
     const nextStore = {
       activeId: check.projects.activeId,
@@ -1116,7 +1543,7 @@
     if (!nextStore.activeId || !nextStore.items.some((p) => p.id === nextStore.activeId)) {
       nextStore.activeId = nextStore.items[0].id;
     }
-    saveProjects(nextStore);
+    const saved = saveProjects(nextStore);
     if (Array.isArray(check.history)) {
       safeSet("cracomply_scan_history_v1", JSON.stringify(check.history));
     } else {
@@ -1127,7 +1554,7 @@
     notifyProjectChanged(proj);
     applyWizardInputsFromProject(proj);
     renderEvidenceCenter();
-    return { ok: true, summary: check.summary };
+    return { ok: true, saved, summary: check.summary };
   }
 
   function undoLastImport() {
@@ -1149,16 +1576,29 @@
 
   function initV5() {
     window.CRACOMPLY_IS_STRICT_LOCAL = isStrictlyLocal;
+    window.CRACOMPLY_PRIVACY_MODE = { isChosen: isModeChosen, set: setStrictlyLocal };
     window.CRACOMPLY_GET_ACTIVE_PROJECT_META = () => {
       const p = getActiveProject(loadProjects());
-      return p ? { id: p.id, name: p.name, version: p.version } : null;
+      // The fictional example is not a product: real scans must not take its name
+      return p && !p.isFictional ? { id: p.id, name: p.name, version: p.version } : null;
     };
     window.CRACOMPLY_WORKSPACE_API = {
+      refreshLanguage,
+      nameUntitledProject,
+      backupName,
+      localDay,
+      planText,
       loadProjects,
+      readSession,
       saveProjects,
       getLastProjectsConflict: () => lastProjectsConflict,
       getStorageDegraded: () => storageDegraded,
       getActiveProject,
+      activateProject,
+      openProduct,
+      restoreAttachedScan,
+      displayName,
+      isUntitled,
       getProjectAttachedScan,
       getProjectLogo,
       attachScanToProject,
@@ -1184,6 +1624,18 @@
       const proj = store.items.find((p) => p.id === scan.projectId && p.version === scan.projectVersion);
       if (!proj) return;
       proj.attachedScan = compactScanSnapshot(scan, proj);
+      saveProjects(store);
+      renderReportContext();
+    });
+
+    window.addEventListener("cracomply:code-read", (e) => {
+      const scan = e && e.detail;
+      if (!scan || !scan.projectId || scan.isDemo) return;
+      const store = loadProjects();
+      const proj = store.items.find((p) => p.id === scan.projectId && p.version === scan.projectVersion);
+      // The same rule as for decisions: a scan the user took out of the report stays out.
+      if (!proj || !proj.attachedScan || proj.attachedScan.digest !== scan.digest || proj.attachedScan.filename !== scan.filename) return;
+      proj.attachedScan.code = compactScanSnapshot(scan, proj).code;
       saveProjects(store);
       renderReportContext();
     });
@@ -1215,13 +1667,24 @@
       "view-workspace": "#workspace",
       "view-pricing": "#pro-kit",
     };
-    const activateView = (viewId, updateHash = true) => {
+    // A tool of the workspace has its own entry in the menu (data-tab): which one is open decides which entry is lit.
+    const openTool = () => (Array.from(document.querySelectorAll(".tab-panel")).find((x) => x.classList.contains("active")) || {}).id || "";
+    let routing = false; // following an address must not write another one, or "back" would never get past it
+    const activateView = (viewId, updateHash = true, tabId = "") => {
       if (!viewId || !document.getElementById(viewId)) return;
-      sbItems.forEach((b) => b.classList.toggle("active", b.getAttribute("data-view") === viewId));
+      const tool = tabId || openTool();
+      sbItems.forEach((b) => {
+        const tab = b.getAttribute("data-tab");
+        const on = b.getAttribute("data-view") === viewId && (!tab || tab === tool);
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-current", String(on));
+      });
+      document.getElementById("proKitBtn")?.setAttribute("aria-current", String(viewId === "view-pricing"));
       views.forEach((v) => v.classList.toggle("active", v.id === viewId));
       if (viewId === "view-workspace") renderReportContext();
-      if (updateHash && VIEW_TO_HASH[viewId] && window.location && window.location.hash !== VIEW_TO_HASH[viewId]) {
-        try { history.pushState(null, "", VIEW_TO_HASH[viewId]); } catch (_) {}
+      const address = tabId ? `#${tabId}` : VIEW_TO_HASH[viewId];
+      if (updateHash && !routing && address && window.location && window.location.hash !== address) {
+        try { history.pushState(null, "", address); } catch (_) {}
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     };
@@ -1241,7 +1704,7 @@
         btn.click();
       }
     };
-    const routeFromHash = () => {
+    const followHash = () => {
       const h = (window.location && window.location.hash) || "";
       if (!h) return;
       if (HASH_TO_VIEW[h]) {
@@ -1254,17 +1717,18 @@
         activateWorkspaceTab(h.slice(1));
       }
     };
+    const routeFromHash = () => { routing = true; try { followHash(); } finally { routing = false; } };
     window.addEventListener("hashchange", routeFromHash);
     window.addEventListener("popstate", routeFromHash);
     window.addEventListener("load", routeFromHash);
-    sbItems.forEach((b) => b.addEventListener("click", () => activateView(b.getAttribute("data-view"))));
+    sbItems.forEach((b) => b.addEventListener("click", () => activateView(b.getAttribute("data-view"), true, b.getAttribute("data-tab") || "")));
     document.querySelectorAll("[data-goto-view]").forEach((el) => {
       el.addEventListener("click", (e) => {
         e.preventDefault();
         activateView(el.getAttribute("data-goto-view"));
       });
     });
-    document.querySelectorAll('a[href^="#"]').forEach((a) => {
+    document.querySelectorAll('a[href^="#"]:not(.skip-link)').forEach((a) => {
       const href = a.getAttribute("href");
       if (href && HASH_TO_VIEW[href] && !a.hasAttribute("data-goto-view")) {
         a.addEventListener("click", (e) => {
@@ -1282,12 +1746,7 @@
     });
 
     updateModeUi();
-    document.getElementById("privacyModeBtn")?.addEventListener("click", () => {
-      const nextStrict = !isStrictlyLocal();
-      safeSet(MODE_KEY, nextStrict ? "1" : "0");
-      updateModeUi();
-      window.dispatchEvent(new CustomEvent("cracomply:privacy-mode-changed", { detail: { strictLocal: nextStrict } }));
-    });
+    document.getElementById("privacyModeBtn")?.addEventListener("click", () => setStrictlyLocal(!isStrictlyLocal()));
 
     document.getElementById("exportAllLocalBtn")?.addEventListener("click", () => {
       const dump = {
@@ -1299,7 +1758,7 @@
       const b = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(b);
-      a.download = "cracomply-workspace-backup-v2.json";
+      a.download = backupName(null);
       a.click();
     });
     document.getElementById("eraseAllLocalBtn")?.addEventListener("click", () => {
@@ -1308,20 +1767,21 @@
           en: "Erase all locally stored projects, scan history, checklists, and wizard answers from this browser? This cannot be undone unless you exported a JSON backup.",
           es: "¿Borrar todos los proyectos locales, historial de escaneos, listas de verificación y respuestas del asistente de este navegador? No se puede deshacer salvo que hayas exportado una copia JSON.",
           de: "Alle lokal gespeicherten Projekte, Scan-Verläufe, Checklisten und Assistenten-Antworten aus diesem Browser löschen? Dies kann ohne JSON-Backup nicht rückgängig gemacht werden.",
-          fr: "Effacer tous les projets locaux, l'historique des analyses, les listes de contrôle et les réponses de l'assistant ? Action irréversible sans sauvegarde JSON.",
+          fr: "Effacer tous les projets locaux, l'historique des analyses, les listes de contrôle et les réponses de l'assistant ? Action irréversible sans sauvegarde JSON.",
           it: "Cancellare tutti i progetti locali, la cronologia scansioni, le checklist e le risposte della procedura guidata? Azione irreversibile senza backup JSON.",
           nl: "Alle lokaal opgeslagen projecten, scangeschiedenis, checklists en wizard-antwoorden uit deze browser wissen? Dit kan zonder JSON-back-up niet ongedaan worden gemaakt.",
         };
         const ok = window.confirm(eraseMsg[getLang()] || eraseMsg.en);
         if (!ok) return;
       }
-      ["cracomply_scan_history_v1", "cracomply_annexv_preview_v1", "cracomply_annex1_checklist_v1", "cracomply_legacy_unassigned_v1", PROJECTS_KEY, WIZARD_KEY].forEach((k) => safeRemove(k));
+      ["cracomply_scan_history_v1", "cracomply_v5_has_kit", "cracomply_private_names_v1", "cracomply_annexv_preview_v1", "cracomply_annex1_checklist_v1", "cracomply_legacy_unassigned_v1", PROJECTS_KEY, WIZARD_KEY].forEach((k) => safeRemove(k));
       notifyProjectChanged(null);
       renderEvidenceCenter();
       // Do NOT re-persist wizard state after erasing!
       runReadinessWizard(false);
-      const notice = document.getElementById("privacyModeNotice");
-      if (notice) notice.textContent = wl().erasedMsg;
+      const privateNames = document.getElementById("privateNames");
+      if (privateNames) privateNames.value = "";
+      showNotice("erased");
     });
 
     // Migrate legacy global wizard into legacy unassigned bag without auto-assigning
@@ -1342,44 +1802,21 @@
 
     renderEvidenceCenter();
     document.getElementById("evProjectSelect")?.addEventListener("change", (e) => {
-      const store = loadProjects();
-      store.activeId = e.target.value;
-      saveProjects(store);
-      const proj = getActiveProject(store);
-      notifyProjectChanged(proj);
-      applyWizardInputsFromProject(proj);
-      renderEvidenceCenter();
+      activateProject(e.target.value);
     });
     document.getElementById("evNewProjectBtn")?.addEventListener("click", () => {
-      const store = loadProjects();
-      const id = "proj-" + Date.now();
-      const untitledMap = {
-        en: "Untitled Product", es: "Producto sin título", de: "Unbenanntes Produkt",
-        fr: "Produit sans titre", it: "Prodotto senza titolo", nl: "Naamloos product",
-      };
-      const newProj = {
-        id,
-        isFictional: false,
-        name: untitledMap[getLang()] || "Untitled Product",
-        version: "0.1.0",
-        manufacturer: "",
-        owner: "",
-        reviewDate: "",
-        requirements: DEFAULT_REQS.map((r) => ({ ...r })),
-        checklist: {},
-        annexVPreview: { comp: "", prod: "", sup: "" },
-        versionSnapshots: {},
-        wizard: null,
-        history: [{ ts: new Date().toISOString(), action: "Created blank project" }],
-        attachedScan: null,
-        reportLogo: null,
-      };
-      store.items.push(newProj);
-      store.activeId = id;
-      saveProjects(store);
-      notifyProjectChanged(newProj);
-      applyWizardInputsFromProject(newProj);
-      renderEvidenceCenter();
+      // A scan made before any product existed becomes this product's first scan
+      const last = window.CRACOMPLY_LAST_SCAN && window.CRACOMPLY_LAST_SCAN();
+      const loose = last && !last.isDemo && !last.projectId ? last : null;
+      createProduct(loose && loose.namedByManifest && loose.productName, loose && loose.productVersion, loose);
+    });
+    document.getElementById("evDeleteProjectBtn")?.addEventListener("click", () => {
+      const vars = { name: displayName(getActiveProject(loadProjects())) };
+      if (typeof window.confirm === "function" && !window.confirm(noticeText("askDelete", vars))) return;
+      if (!deleteActiveProject()) return;
+      showNotice("deleted", vars, true);
+      // The delete button may be gone with the product: the keyboard goes on from "Undo"
+      document.getElementById("wsNoticeUndo")?.focus();
     });
     document.getElementById("evSaveMetaBtn")?.addEventListener("click", () => {
       const store = loadProjects();
@@ -1387,9 +1824,10 @@
       const idx = store.items.findIndex((p) => p.id === proj.id);
       if (idx >= 0) store.items[idx] = proj;
       const prevVersion = proj.version;
-      proj.name = document.getElementById("evName").value.trim() || proj.name;
+      proj.name = storedName(document.getElementById("evName").value) || proj.name;
       proj.version = document.getElementById("evVersion").value.trim() || proj.version;
-      proj.manufacturer = document.getElementById("evManufacturer").value.trim();
+      dropExampleFlagIfRenamed(proj);
+      proj.manufacturer = storedName(document.getElementById("evManufacturer").value);
       proj.owner = document.getElementById("evOwner").value.trim();
       proj.reviewDate = document.getElementById("evReviewDate").value;
       if (proj.version !== prevVersion) {
@@ -1406,20 +1844,25 @@
           proj.annexVPreview = { ...(restored.annexVPreview || {}) };
           proj.attachedScan = restored.attachedScan ? { ...restored.attachedScan } : null;
         } else {
-          // New version starts clean for version-specific checks & Annex V draft
+          // New version starts clean for version-specific checks and Annex V draft
           proj.checklist = {};
           proj.attachedScan = null;
-          proj.annexVPreview = { comp: proj.manufacturer || "", prod: `${proj.name} v${proj.version}`, sup: "" };
+          proj.annexVPreview = { comp: "", prod: "", sup: "" };
         }
         proj.history.unshift({ ts: new Date().toISOString(), action: `Version changed ${prevVersion} -> ${proj.version} (previous version state archived)` });
-        saveProjects(store);
+        const stored = saveProjects(store);
+        bindScan(proj);
         notifyProjectChanged(proj);
         renderEvidenceCenter();
+        if (stored) showNotice("saved", { name: proj.name, version: proj.version });
         return;
       }
       proj.history.unshift({ ts: new Date().toISOString(), action: `Updated metadata (${proj.name} v${proj.version})` });
-      saveProjects(store);
+      const stored = saveProjects(store);
+      bindScan(proj);
       renderEvidenceCenter();
+      notifyDetailsChanged();
+      if (stored) showNotice("saved", { name: proj.name, version: proj.version });
     });
     document.getElementById("evExportBtn")?.addEventListener("click", () => {
       const store = loadProjects();
@@ -1432,37 +1875,39 @@
       const b = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(b);
-      a.download = `cracomply-project-${String(proj.id || "export").replace(/[^a-z0-9_-]/gi, "_")}.json`;
+      a.download = backupName(proj);
       a.click();
     });
+    document.getElementById("wsNoticeClose")?.addEventListener("click", hideNotice);
+    document.getElementById("wsNoticeUndo")?.addEventListener("click", () => {
+      const n = currentNotice;
+      if (!undoLastImport()) return;
+      const wasDelete = !!n && n.key === "deleted";
+      showNotice(wasDelete ? "restored" : "undone", n && n.vars);
+      if (wasDelete) document.getElementById("evProjectSelect")?.focus();
+    });
+    // A plain confirmation goes away with the next click; errors and undo stay until closed
+    document.addEventListener("click", () => {
+      if (currentNotice && !currentNotice.undo && !NOTICE_ERRORS.has(currentNotice.key)) hideNotice();
+    }, true);
     document.getElementById("evImportFile")?.addEventListener("change", async (e) => {
       const f = e.target.files?.[0];
       if (!f) return;
-      const notice = document.getElementById("privacyModeNotice");
       try {
-        if (f.size > 5 * 1024 * 1024) throw new Error("Backup file exceeds 5 MB limit.");
-        const parsed = JSON.parse(await f.text());
+        if (f.size > 5 * 1024 * 1024) { showNotice("tooBig"); return; }
+        let parsed;
+        try { parsed = JSON.parse(await f.text()); } catch (_) { showNotice("badJson"); return; }
         const check = validateWebBackupPayload(parsed);
-        if (!check.ok) {
-          if (notice) notice.textContent = `Import rejected: ${check.error}`;
-          return;
-        }
-        if (typeof window.confirm === "function") {
-          const impConfirm = {
-            en: `Import ${check.summary}? Existing data can be restored via Undo if needed.`,
-            es: `¿Importar ${check.summary}? Los datos anteriores pueden restaurarse mediante Deshacer si lo necesitas.`,
-            de: `${check.summary} importieren? Bestehende Daten können bei Bedarf über Rückgängig wiederhergestellt werden.`,
-            fr: `Importer ${check.summary} ? Les données existantes peuvent être restaurées via Annuler si nécessaire.`,
-            it: `Importare ${check.summary}? I dati esistenti possono essere ripristinati tramite Annulla se necessario.`,
-            nl: `${check.summary} importeren? Bestaande gegevens kunnen indien nodig via Ongedaan maken worden hersteld.`,
-          };
-          const ok = window.confirm(impConfirm[getLang()] || impConfirm.en);
-          if (!ok) return;
-        }
+        if (!check.ok) { showNotice(check.notBackup ? "notBackup" : "badData"); return; }
+        const single = check.mode === "single";
+        const vars = single ? { name: check.project.name || check.project.id } : { n: check.projects.items.length };
+        const exists = single && loadProjects().items.some((p) => p.id === check.project.id);
+        if (typeof window.confirm === "function" && !window.confirm(noticeText(!single ? "askAll" : exists ? "askReplace" : "askAdd", vars))) return;
         const applied = applyValidatedBackup(check);
-        if (notice) notice.textContent = applied.ok ? `Imported ${applied.summary}.` : `Import failed: ${applied.error}`;
-      } catch (err) {
-        if (notice) notice.textContent = `Import rejected: ${err.message}`;
+        // A failed save has already shown its own warning
+        if (applied.saved) showNotice(single ? "importedOne" : "importedAll", vars, true);
+      } catch (_) {
+        showNotice("badData");
       } finally {
         e.target.value = "";
       }
@@ -1484,22 +1929,22 @@
         if (curStore.activeId !== targetId) return;
         const ok = attachLogoToProject(targetId, String(reader.result || ""), targetName);
         if (!ok) {
-          const notice = document.getElementById("privacyModeNotice");
-          if (notice) notice.textContent = "Logo rejected: use a safe PNG, JPEG, WebP, or script-free SVG under 1.5 MB.";
+          showNotice("badLogo");
         }
       };
       reader.readAsDataURL(f);
     });
-    document.getElementById("generateBoardReportBtn")?.addEventListener("click", generateBoardroomReport);
     document.getElementById("freeSampleBtn")?.addEventListener("click", downloadSampleAnnexVII);
 
-    // Re-render dynamic workspace panels cleanly when user changes language
-    document.getElementById("langSelect")?.addEventListener("change", () => {
-      runReadinessWizard(false);
-      renderEvidenceCenter();
-      renderReportContext();
-    });
     document.querySelector('.tab-btn[data-tab="tab-report"]')?.addEventListener("click", renderReportContext);
+  }
+
+  // Called by app.js once the language is applied: on load with a saved language and on every change.
+  function refreshLanguage() {
+    runReadinessWizard(false);
+    renderEvidenceCenter();
+    renderReportContext();
+    renderNotice();
   }
 
   document.addEventListener("DOMContentLoaded", initV5);

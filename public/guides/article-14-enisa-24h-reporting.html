@@ -1,77 +1,102 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EU CRA Article 14: 24-Hour ENISA Vulnerability Reporting Playbook (Active Since Sept 2026) | CRAComply</title>
-  <meta name="description" content="Mandatory EU Cyber Resilience Act reporting deadlines: 24h early warning, 72h notification, and 14-day final report to ENISA Single Reporting Platform.">
-  <link rel="canonical" href="https://cracomply.pages.dev/guides/article-14-enisa-24h-reporting.html">
+  <title>CRA Article 14: how to report within 24 hours, 72 hours and 14 days | CRAComply</title>
+  <meta name="description" content="What starts the clock, what each notification has to contain, where it is sent and what to tell your users.">
+  <link rel="canonical" href="https://cracomply.pages.dev/guides/article-14-enisa-24h-reporting">
+  <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/guides/article-14-enisa-24h-reporting">
+  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/articulo-14-notificar-enisa-24-horas-cra">
+  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/artikel-14-enisa-meldung-24-stunden-cra">
+  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/article-14-notification-enisa-24-heures-cra">
+  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/articolo-14-notifica-enisa-24-ore-cra">
+  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/artikel-14-melden-enisa-24-uur-cra">
+  <link rel="alternate" hreflang="x-default" href="https://cracomply.pages.dev/guides/article-14-enisa-24h-reporting">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "CRA Article 14: how to report within 24 hours, 72 hours and 14 days", "description": "What starts the clock, what each notification has to contain, where it is sent and what to tell your users.", "dateModified": "2026-12-24", "inLanguage": "en", "image": "https://cracomply.pages.dev/og.png", "url": "https://cracomply.pages.dev/guides/article-14-enisa-24h-reporting", "author": {"@type": "Organization", "name": "CRAComply", "url": "https://cracomply.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/article-14-enisa-24h-reporting"}}</script>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CRAComply">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:url" content="https://cracomply.pages.dev/guides/article-14-enisa-24h-reporting.html">
-  <meta property="og:title" content="EU CRA Article 14: 24-Hour ENISA Vulnerability Reporting Playbook (Active Since Sept 2026)">
-  <meta property="og:description" content="Mandatory EU Cyber Resilience Act reporting deadlines: 24h early warning, 72h notification, and 14-day final report to ENISA Single Reporting Platform.">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="EU CRA Article 14: 24-Hour ENISA Vulnerability Reporting Playbook (Active Since Sept 2026)">
-  <meta name="twitter:description" content="Mandatory EU Cyber Resilience Act reporting deadlines: 24h early warning, 72h notification, and 14-day final report to ENISA Single Reporting Platform.">
-  <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "EU CRA Article 14: 24-Hour ENISA Vulnerability Reporting Playbook (Active Since Sept 2026)", "description": "Mandatory EU Cyber Resilience Act reporting deadlines: 24h early warning, 72h notification, and 14-day final report to ENISA Single Reporting Platform.", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@type": "Organization", "name": "CRAComply"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/article-14-enisa-24h-reporting.html"}, "url": "https://cracomply.pages.dev/guides/article-14-enisa-24h-reporting.html"}</script>
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://cracomply.pages.dev/guides/article-14-enisa-24h-reporting">
+  <meta property="og:title" content="CRA Article 14: how to report within 24 hours, 72 hours and 14 days">
+  <meta property="og:description" content="What starts the clock, what each notification has to contain, where it is sent and what to tell your users.">
+  <meta property="og:image" content="https://cracomply.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("cracomply_v5_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="/pages.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="../index.html">CRAComply<span>EU 2024/2847</span></a>
-      <nav class="nav">
-        <a href="../index.html#scanner">Free SBOM Scanner</a>
-        <a href="../index.html#classifier">CRA Classifier</a>
-        <a href="../index.html#kev-tracker">Art. 14 KEV Tracker</a>
-        <a class="btn btn-sm btn-primary" href="../index.html#pro-kit">Pro Kit — €39</a>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.5 8.6v6.1c0 5.6-3.9 9.6-9.5 11.5-5.6-1.9-9.5-5.9-9.5-11.5V6.3L14 2.6l5.1 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M9.6 13.6l3.5 3.5L24 5.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CRA</b>Comply</span></a>
+      <nav>
+        <a href="/#scanner">Scanner</a>
+        <a href="/guides/#en">Guides</a>
+        <a href="/#pro-kit">Pricing</a>
       </nav>
     </div>
   </header>
-  <main class="container guide-article">
-    <p class="eyebrow">Ecosystem: All Software &amp; IoT · Lockfile: <code>CycloneDX / Lockfiles</code> · Catalog: 2026-12-23</p>
-    <h1>EU CRA Article 14: 24-Hour ENISA Vulnerability Reporting Playbook (Active Since Sept 2026)</h1>
-    <p class="lead">Mandatory EU Cyber Resilience Act reporting deadlines: 24h early warning, 72h notification, and 14-day final report to ENISA Single Reporting Platform.</p>
-    <div class="card">
-      <h2>Actionable CRA Compliance Steps</h2>
-      <ol class="guide-steps"><li>24-Hour Early Warning: Submit initial alert to ENISA SRP and national CSIRT within 24 hours of becoming aware of an actively exploited vulnerability.</li>
-<li>72-Hour Vulnerability Notification: Provide general information about the product, nature of the exploit, and initial corrective/mitigating measures.</li>
-<li>14-Day Final Report: Deliver root-cause analysis, severity assessment, and remediation details once a security patch is available.</li>
-<li>User Notification: Inform impacted users without undue delay with clear remediation steps and workarounds.</li></ol>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="../index.html#scanner">Run Free Client-Side SBOM Scan</a>
-        <a class="btn btn-outline" href="../index.html#pro-kit">Compare Free vs. Pro Kit (€39)</a>
-        <a class="btn btn-outline" href="https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ" target="_blank" rel="noopener noreferrer">Pro Kit Checkout via Polar.sh (€39)</a>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Latest Actively Exploited CVEs (CRA Art. 14 24h ENISA Watchlist)</h2>
-      <p class="muted">Refreshed from CISA KEV (1867 tracked vulnerabilities, catalog 2026.12.23).</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>CVE ID</th><th>Vendor &amp; Product</th><th>Date Added</th></tr></thead>
-          <tbody><tr><td><code>CVE-2026-156442</code></td><td>Quantum — CatDV</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-156441</code></td><td>Quantum — CatDV</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-144980</code></td><td>Six Apart — Movable Type</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-125615</code></td><td>Six Apart — Movable Type</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-145459</code></td><td>Apple — iOS and iPadOS</td><td>2026-12-22</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Related EU CRA Guides</h2>
-      <ul class="guide-steps"><li><a href="npm-cra-sbom-compliance.html">EU CRA Compliance &amp; CycloneDX SBOM Guide for Node.js / npm Projects (2026–2027)</a></li>
-<li><a href="python-pypi-cra-sbom-compliance.html">EU Cyber Resilience Act (CRA) SBOM &amp; Vulnerability Guide for Python / PyPI Teams</a></li>
-<li><a href="go-rust-php-cra-compliance.html">EU CRA Compliance for Go (go.mod), Rust (Cargo.lock) &amp; PHP (composer.lock)</a></li>
-<li><a href="java-maven-pom-xml-cra-sbom.html">EU CRA Compliance &amp; CycloneDX SBOM Guide for Java / Maven (pom.xml) Projects</a></li></ul>
-    </div>
+  <main id="content" class="wrap doc">
+    <aside><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#scope">What has to be reported</a></li><li><a href="#deadlines">The three deadlines</a></li><li><a href="#contents">What each notification contains</a></li><li><a href="#where">Where it is sent</a></li><li><a href="#outage">If the platform is not working</a></li><li><a href="#users">Telling your users</a></li><li><a href="#prepare">What to have ready beforehand</a></li><li><a href="#small">Small companies</a></li><li><a href="#sources">Sources</a></li></ol></nav></aside>
+    <article>
+      <h1>CRA Article 14: how to report within 24 hours, 72 hours and 14 days</h1>
+      <p class="lead">What starts the clock, what each notification has to contain, where it is sent and what to tell your users.</p>
+      <p class="meta">Revised <time datetime="2026-12-24">24 December 2026</time> <a href="/guides/articulo-14-notificar-enisa-24-horas-cra" hreflang="es" lang="es">Español</a> <a href="/guides/artikel-14-enisa-meldung-24-stunden-cra" hreflang="de" lang="de">Deutsch</a> <a href="/guides/article-14-notification-enisa-24-heures-cra" hreflang="fr" lang="fr">Français</a> <a href="/guides/articolo-14-notifica-enisa-24-ore-cra" hreflang="it" lang="it">Italiano</a> <a href="/guides/artikel-14-melden-enisa-24-uur-cra" hreflang="nl" lang="nl">Nederlands</a></p>
+<p>Article 14 is the part of the Cyber Resilience Act that already applies. Since 11 September 2026, a manufacturer has to report two things: a vulnerability in its product that is being actively exploited, and a severe incident that affects the security of the product.</p>
+<p>This also covers products placed on the market before 11 December 2027. Older versions that are still out there are not exempt from reporting, even if the rest of the Regulation does not apply to them (Article 69(3)).</p>
+<h2 id="scope">What has to be reported</h2>
+<p><strong>An actively exploited vulnerability</strong> is one for which there is reliable evidence that somebody malicious has used it in a system without permission. A published CVE is not enough on its own, and neither is a proof of concept. A high CVSS score does not start the clock.</p>
+<p><strong>A severe incident</strong> is one that affects, or could affect, the ability of the product to protect sensitive or important data or functions, or one that has led, or could lead, to malicious code running in the product or in the systems of its users. A compromised build server or a stolen signing key are typical examples. In the free tool, choose Severe incident in the <a href="/#kev-tracker">Article 14 calculator</a>: "Is it a severe incident?" goes through both cases.</p>
+<p>If a component you ship appears in the CISA catalogue of exploited vulnerabilities, treat it as a reason to investigate the same day. You still have to establish whether your product contains the affected version and whether the vulnerability can be exploited in it.</p>
+<p>The Commission's guidance of November 2026 settles the most common doubt. Reporting is not mandatory when the vulnerability cannot be exploited in your product, for example because the vulnerable code is never reached, or when it has not been exploited in your product. You still have to handle it, and tell the person or organisation that maintains the component unless they already know. The free tool asks these questions one by one under <a href="/#kev-tracker">"Do you have to report?"</a> in its Article 14 tab.</p>
+<p>Two more points from the same guidance:</p>
+<ul><li>If you already knew before 11 September 2026 that a vulnerability was being exploited, you do not have to report it afterwards. If you learn of the exploitation after that date, you do, even if the vulnerability itself is old.</li><li>The duty covers products sold before December 2027 and continues after the support period has ended.</li></ul>
+<h2 id="deadlines">The three deadlines</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>Step</th><th>Exploited vulnerability</th><th>Severe incident</th></tr></thead><tbody><tr><td>Early warning</td><td>24 hours after becoming aware</td><td>24 hours after becoming aware</td></tr><tr><td>Notification</td><td>72 hours after becoming aware</td><td>72 hours after becoming aware</td></tr><tr><td>Final report</td><td>14 days after a fix or mitigation is available</td><td>One month after the 72-hour notification</td></tr></tbody></table></div>
+<p>The first two run from the same moment: when you become aware. According to the Commission's guidance, that is when, after an immediate first assessment, you have a reasonable degree of certainty that a vulnerability in your product is being exploited, or that a severe incident has compromised it. Leaving a suspicion unexamined does not delay the start. They are hours, not working hours, so a Friday evening finding is due on Saturday evening. The 14 days do not run from the discovery. They run from the day a corrective or mitigating measure is available.</p>
+<h2 id="contents">What each notification contains</h2>
+<ol><li><strong>Early warning.</strong> The portal requires a title, a summary, the product name and version, the date you became aware and the Member States where the product is available. For an incident, also whether you suspect an unlawful or malicious act.</li><li><strong>72-hour notification.</strong> General information about the product, the general nature of the exploit and of the vulnerability, the measures you have taken, and the measures users can take. Say how sensitive you consider the information.</li><li><strong>Final report.</strong> A description with severity and impact, what is known about whoever exploited it, and the details of the security update or other corrective measure.</li></ol>
+<p>The early warning does not need the cause or the fix. Send what the portal requires and complete the rest in the next steps. These fields follow version 1.8 of ENISA's glossary, dated 21 December 2026; if the portal asks for something else, follow the portal.</p>
+<h2 id="where">Where it is sent</h2>
+<p>Notifications go through the Single Reporting Platform run by ENISA, which opened on 11 September 2026. You report once. The notification reaches ENISA and the CSIRT designated as coordinator in the country of your main establishment, which is where the decisions on the cybersecurity of your products are mostly taken.</p>
+<p>If you have no main establishment in the Union, the country follows from your authorised representative, then from the importer, then from the distributor, and finally from where most of your users are.</p>
+<p>ENISA publishes the <a href="https://www.enisa.europa.eu/topics/product-security/single-reporting-platform-srp/list-of-csirts-designated-as-coordinators" target="_blank" rel="noopener">list of the 27 coordinating CSIRTs</a> with their contact pages. The Article 14 screen of CRAComply opens the one for the country you choose.</p>
+<p>The portal is at <a href="https://portal.cra-srp.enisa.europa.eu" target="_blank" rel="noopener">portal.cra-srp.enisa.europa.eu</a>. You sign in with an EU Login account with two-step verification, and you write the notification in English. Voluntary reports are not accepted yet.</p>
+<p>Each manufacturer has one primary representative on the platform, who can add up to 20 secondary ones once the CSIRT has validated them. While that validation is pending, up to 20 notifications can already be sent. There is no API: notifications are sent by hand.</p>
+<p>A mistake is corrected in the next stage: the 72-hour notification completes the early warning, and the final report completes both. Only the CSIRT that received a notification can close or invalidate it, so contact that CSIRT if it should not have been sent.</p>
+<p>CRAComply does not send anything to the platform. The Article 14 calculator works out the deadlines and lists the portal's questions for each step, so you can prepare the answers and copy them.</p>
+<h2 id="outage">If the platform is not working</h2>
+<p>ENISA's <a href="https://www.enisa.europa.eu/topics/product-security/single-reporting-platform-srp/frequently-asked-questions" target="_blank" rel="noopener">frequently asked questions</a> (updated 17 November 2026) give this order:</p>
+<ol><li>Wait until the platform is available again and submit the notification then.</li><li>If the case cannot wait, contact your designated CSIRT directly.</li><li>Submit the notification on the platform afterwards in any case. Contacting the CSIRT does not replace it.</li></ol>
+<p>ENISA does not say that an outage extends the deadlines. Keep proof of the outage, such as a screenshot with the date and time, write down when you tried, and have the text ready to paste. Some countries add their own route: <a href="https://ncsc.gov.ie/cra/" target="_blank" rel="noopener">Ireland</a> accepts an email alert, only once ENISA has declared the platform offline.</p>
+<h2 id="users">Telling your users</h2>
+<p>Article 14(8) asks you to inform the affected users, and all users where appropriate, about the vulnerability or incident and about what they can do to reduce the risk. If you do not do it in time, the CSIRT may do it for you. Prepare the notice at the same time as the 72-hour notification, because much of the content is the same. In the free tool, each fix in the plan has a "Copy a notice for customers" button that gives you a first draft to complete.</p>
+<h2 id="prepare">What to have ready beforehand</h2>
+<ul><li>A person and a deputy who can decide to report, reachable at weekends.</li><li>An EU Login account with two-step verification. ENISA advises registering on the portal itself only when you have something to report.</li><li>An SBOM for every version still in use, so you can tell within minutes whether you ship a component.</li><li>A written record of when you became aware and who decided what.</li><li>A public contact address for vulnerability reports.</li></ul>
+<h2 id="small">Small companies</h2>
+<p>Micro and small enterprises have the same reporting duties. The difference is that they cannot be fined for missing the 24-hour early warning (Article 64(10)(a)). The 72-hour notification and the final report are not covered by that exception.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">Regulation (EU) 2024/2847, Articles 3, 14, 64, 69 and 71</a></li><li><a href="https://eur-lex.europa.eu/eli/C/2026/6013/oj" target="_blank" rel="noopener">European Commission: guidance on applying the Cyber Resilience Act, C/2026/6013, points 210 to 229</a></li><li><a href="https://www.enisa.europa.eu/news/the-cra-single-reporting-platform-is-launched" target="_blank" rel="noopener">ENISA: launch of the Single Reporting Platform</a></li><li><a href="https://www.enisa.europa.eu/topics/product-security/single-reporting-platform-srp/frequently-asked-questions" target="_blank" rel="noopener">ENISA: questions and answers about the platform</a></li><li><a href="https://www.enisa.europa.eu/topics/product-security/single-reporting-platform-srp/cra-srp-glossary2" target="_blank" rel="noopener">ENISA: glossary of the portal's fields</a></li><li><a href="https://digital-strategy.ec.europa.eu/en/policies/cra-reporting" target="_blank" rel="noopener">European Commission: CRA reporting obligations</a></li></ul>
+    </article>
+    <section class="next">
+      <h2>Check your own product</h2>
+      <p>The scanner reads your lockfile or SBOM in the browser and lists known and exploited vulnerabilities. It is free and needs no account.</p>
+      <p class="actions"><a class="btn main" href="/#scanner">Open the scanner</a><a class="btn" href="/#pro-kit">See what the Pro Kit adds</a></p>
+      <h2>Related guides</h2>
+      <ul><li><a href="/guides/cra-annex-vii-technical-documentation-checklist">CRA Annex VII checklist: technical documentation for software</a></li><li><a href="/guides/cra-annex-v-eu-declaration-of-conformity">CRA Annex V: how to write the EU declaration of conformity</a></li><li><a href="/guides/eu-cra-deadlines-penalties-2026-2027">CRA dates and fines: what applies now and what applies in December 2027</a></li><li><a href="/guides/sbom-generation-by-ecosystem">How to generate an SBOM for the CRA, by language</a></li><li><a href="/guides/#en">All guides</a></li></ul>
+    </section>
   </main>
-  <footer class="footer">
-    <div class="container">
-      <p>CRAComply · EU 2024/2847 · <a href="../index.html#scanner">Back to Scanner</a> · <a href="../feed.xml">RSS Feed</a> · <a href="../sitemap.xml">Sitemap</a></p>
-      <p class="muted small">Technical preparation toolkit — not formal legal counsel; does not certify compliance or submit Art. 14 notifications automatically.</p>
+  <footer class="foot">
+    <div class="wrap">
+      <p>Practical guidance, not legal advice. The text of the Regulation prevails.</p>
+      <nav>
+        <a href="/legal">Legal notice</a>
+        <a href="/privacy">Privacy</a>
+        <a href="https://github.com/cracomply-eu/cracomply" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
     </div>
   </footer>
 </body>

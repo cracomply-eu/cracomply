@@ -1,8 +1,8 @@
-name: Daily KEV Intelligence & Programmatic SEO Update
+name: Daily vulnerability data
 
 on:
   schedule:
-    - cron: '0 6 * * *' # Daily at 06:00 UTC (runs with PC off once activated)
+    - cron: '0 6 * * *' # every day at 06:00 UTC
   workflow_dispatch:
 
 concurrency:
@@ -12,19 +12,24 @@ concurrency:
 permissions:
   contents: write
 
-jobs:
-  update-data-and-seo:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+env:
+  BOT_NAME: github-actions[bot]
+  BOT_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
 
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
 
-      - name: Refresh & strictly validate CISA KEV dataset, SEO guides, sitemap & RSS
+      - name: Download the CISA KEV catalogue and rebuild the pages
         id: kev_update
         continue-on-error: true
         run: |
@@ -34,7 +39,7 @@ jobs:
           echo "rc=$RC" >> "$GITHUB_OUTPUT"
           exit $RC
 
-      - name: Run standalone public verification tests (network-isolated)
+      - name: Test the result without network access
         id: pub_tests
         if: steps.kev_update.outputs.rc == '0'
         continue-on-error: true
@@ -45,54 +50,57 @@ jobs:
           echo "rc=$TRC" >> "$GITHUB_OUTPUT"
           exit $TRC
 
-      - name: Persist public content (only if changed & tests passed) and operational sync status
+      - name: Publish the refreshed pages
         if: steps.kev_update.outputs.rc == '0' && steps.pub_tests.outputs.rc == '0'
         run: |
           rm -f reports/ops/.kev-sync-pre-run.json
-          git config user.name "cracomply-bot"
-          git config user.email "bot@cracomply.local"
-          git add public/data/kev-cra.json public/guides/ public/sitemap.xml public/robots.txt public/feed.xml
+          git config user.name "$BOT_NAME"
+          git config user.email "$BOT_EMAIL"
+          git add -A public/
           if ! git diff --cached --quiet; then
-            git add reports/ops/kev-sync-status.json
-            git commit -m "chore(auto): daily KEV & SEO content refresh [$(date -u +%Y-%m-%d)] [skip ci]"
+            if [ -f reports/ops/kev-sync-status.json ]; then git add reports/ops/kev-sync-status.json; fi
+            # No CI-skip marker here: Cloudflare Pages would not deploy the refreshed data
+            git commit -m "data: refresh CISA KEV catalogue ($(date -u +%Y-%m-%d))"
             git push
           elif [ -f reports/ops/kev-sync-status.json ]; then
-            # Public content unchanged: persist ONLY operational status outside public/ so recovery & latest check survive across clean runners
+            # Same pages as yesterday: keep only the record of the last check
             git add reports/ops/kev-sync-status.json
             if ! git diff --cached --quiet; then
-              git commit -m "chore(ops): persist KEV sync check/recovery status [$(date -u +%Y-%m-%d)] [skip ci]"
+              git commit -m "data: record last KEV check ($(date -u +%Y-%m-%d)) [skip ci]"
               git push
             fi
           fi
 
-      - name: Discard public changes & persist failure diagnostics when public tests fail
+      - name: Undo the changes when the tests failed
         if: steps.kev_update.outputs.rc == '0' && steps.pub_tests.outputs.rc != '0'
         run: |
           git checkout -- public/
+          git clean -fdq public/
           python -B scripts/update_kev_and_seo.py --record-test-failure "Public verification tests failed (rc=${{ steps.pub_tests.outputs.rc }})"
-          git config user.name "cracomply-bot"
-          git config user.email "bot@cracomply.local"
+          git config user.name "$BOT_NAME"
+          git config user.email "$BOT_EMAIL"
           if [ -f reports/ops/kev-sync-status.json ]; then
             git add reports/ops/kev-sync-status.json
             if ! git diff --cached --quiet; then
-              git commit -m "chore(ops): record public test failure diagnostics [$(date -u +%Y-%m-%d)] [skip ci]"
+              git commit -m "data: record failed page tests ($(date -u +%Y-%m-%d)) [skip ci]"
               git push
             fi
           fi
           exit 1
 
-      - name: Persist operational failure diagnostics outside public/ when KEV updater fails
+      - name: Keep the previous data when the update failed
         if: steps.kev_update.outputs.rc != '0'
         run: |
           git checkout -- public/
-          git config user.name "cracomply-bot"
-          git config user.email "bot@cracomply.local"
+          git clean -fdq public/
+          git config user.name "$BOT_NAME"
+          git config user.email "$BOT_EMAIL"
           if [ -f reports/ops/kev-sync-status.json ]; then
             git add reports/ops/kev-sync-status.json
             if ! git diff --cached --quiet; then
-              git commit -m "chore(ops): record KEV sync failure diagnostics [$(date -u +%Y-%m-%d)] [skip ci]"
+              git commit -m "data: record failed KEV update ($(date -u +%Y-%m-%d)) [skip ci]"
               git push
             fi
           fi
-          echo "KEV update failed with rc=${{ steps.kev_update.outputs.rc }}; last valid public/ preserved."
+          echo "The update ended with code ${{ steps.kev_update.outputs.rc }}. The site keeps the last valid data."
           exit ${{ steps.kev_update.outputs.rc }}

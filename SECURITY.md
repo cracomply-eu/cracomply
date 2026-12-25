@@ -1,25 +1,23 @@
-# Security Policy
+# Security policy
 
-## Supported Versions
+## Reporting a vulnerability
 
-| Version | Status |
+Please report security problems in private through [GitHub Security Advisories](https://github.com/cracomply-eu/cracomply/security/advisories/new). Do not put exploit details in a public issue.
+
+Include the steps to reproduce the problem, the file or page affected and what you expected to happen. There is no bug bounty and no guaranteed response time.
+
+## Supported versions
+
+| Version | Security fixes |
 |---|---|
-| `v5.24` (current `main`) | Supported |
-| Older versions | Unsupported |
+| `v5.25`, the one on the live site | Yes |
+| Earlier versions | No |
 
-## Privacy & Data-Handling Guarantees
+## What the tool does with your data
 
-CRAComply is designed as a client-side static web application with no backend server and no user accounts:
+CRAComply is a static site. It has no server of its own and no user accounts.
 
-- **Strictly Local Mode (default):** Zero outbound network requests are made from your manifest or SBOM data. Parsing, SHA-256 hashing, license inspection, and CycloneDX 1.6 generation run locally in the browser.
-- **Connected Mode (explicit opt-in):** Only package ecosystems, names, and pinned versions from your manifests are queried against `https://api.osv.dev`. Source code and proprietary files are never uploaded to CRAComply infrastructure.
-- **Content Security Policy:** Deployed on Cloudflare Pages with strict CSP (`public/_headers`), `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, and zero third-party ad trackers or external font hosts.
+- **Connected Mode (default):** package ecosystems, names and versions are sent to `https://api.osv.dev`, and the CVE identifiers found to `https://api.first.org`. The optional maintenance check, only when pressed, sends package names to `https://api.deps.dev`. Your files are not uploaded. Names listed under “Private packages” are not sent and the scan reports them as not checked.
+- **Strictly Local Mode:** nothing from your files leaves the browser. Reading, hashing and the CycloneDX export work locally, and vulnerabilities are shown as not evaluated. The switch is in the scanner and the browser remembers it.
 
-## Reporting a Vulnerability
-
-If you discover a security issue in the public web application, parser logic, or repository workflows:
-
-1. **Preferred:** Open a private report via [GitHub Security Advisories](https://github.com/Chausillo/cracomply/security/advisories/new).
-2. **Alternative:** Open an issue in this repository without disclosing sensitive exploit details until confirmed.
-
-Please include reproduction steps, affected file/version, and expected vs. observed behavior. Reports are reviewed on a best-effort basis and verified with regression tests before deployment.
+The site is served with a Content Security Policy, `X-Frame-Options: DENY` and `X-Content-Type-Options: nosniff`. It loads no advertising and no external fonts. See `public/_headers`.

@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """
 Automated Daily Pipeline for CRAComply (Hardened Phase 2.1):
 1. Strict temporal & structural validation of CISA KEV:
@@ -10,7 +10,7 @@ Automated Daily Pipeline for CRAComply (Hardened Phase 2.1):
 2. Operational vs. Public separation:
    - Operational status & lock live in reports/ops/ (OUTSIDE public/, never served by Cloudflare).
 3. Self-healing artifact integrity on unchanged catalog:
-   - Verifies exact 13 guides, sitemap.xml, robots.txt, feed.xml against rendered expected content,
+   - Verifies the guides, fixed pages, sitemap.xml, robots.txt and feed.xml against rendered expected content,
      repairs ONLY missing/corrupt/outdated/rogue files without rewriting already-valid files.
 4. Monotonic operational sync history:
    - Tracks catalogDateReleased, lastDownloadSuccessUtc, lastSuccessfulCheckUtc (lastSuccessfulSyncUtc),
@@ -37,12 +37,17 @@ import json
 import os
 import re
 import socket
+import sys
 import tempfile
 import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import site_pages  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ROOT / "public"
@@ -52,10 +57,6 @@ OPS_DIR = ROOT / "reports" / "ops"
 
 CISA_KEV_URL = "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
 SITE_URL = os.environ.get("CRACOMPLY_SITE_URL", "https://cracomply.pages.dev").rstrip("/")
-PRO_CHECKOUT_URL = os.environ.get(
-    "CRACOMPLY_CHECKOUT_URL",
-    "https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ",
-)
 
 CVE_RE = re.compile(r"^CVE-\d{4}-\d{4,}$")
 DATE_YMD_RE = re.compile(r"^(\d{4})-(\d{2})-(\d{2})$")
@@ -70,442 +71,7 @@ STALE_CRITICAL_HOURS = 168.0         # > 7 days -> stale_critical (exit 6)
 MAX_ALLOWED_DROP_RATIO = 0.20        # Reject >20% sudden drop when prev >= 10 entries
 STALE_CROSS_HOST_LOCK_SECONDS = 3600.0
 
-GUIDES = [
-    {
-        "slug": "npm-cra-sbom-compliance",
-        "lang": "en",
-        "title": "EU CRA Compliance & CycloneDX SBOM Guide for Node.js / npm Projects (2026–2027)",
-        "description": "How Node.js and npm software teams generate CRA-compliant CycloneDX 1.6 SBOMs, monitor OSV vulnerabilities, and meet EU Article 14 24-hour ENISA reporting.",
-        "ecosystem": "npm",
-        "lockfile": "package-lock.json",
-        "steps": [
-            "Commit a deterministic lockfile (package-lock.json) to every release branch so transitive dependencies are reproducible.",
-            "Generate a machine-readable CycloneDX 1.6 SBOM on every release tag and archive it with your CRA Annex VII Technical File.",
-            "Cross-check all npm advisories from OSV.dev against actively exploited CVEs (CISA KEV) to trigger CRA Article 14 24h ENISA alerts.",
-            "Document your minimum 5-year security support period and maintain a public SECURITY.md vulnerability disclosure channel.",
-        ],
-    },
-    {
-        "slug": "python-pypi-cra-sbom-compliance",
-        "lang": "en",
-        "title": "EU Cyber Resilience Act (CRA) SBOM & Vulnerability Guide for Python / PyPI Teams",
-        "description": "Free checklist and automated workflow to scan requirements.txt, generate CycloneDX 1.6 SBOMs, and prepare CRA Annex VII technical files for Python apps.",
-        "ecosystem": "PyPI",
-        "lockfile": "requirements.txt",
-        "steps": [
-            "Pin exact package versions in requirements.txt (e.g. requests==2.32.3) so vulnerability scans are auditable.",
-            "Run automated OSV.dev batch queries on every CI build to identify known CVEs across transitive Python packages.",
-            "Export a CycloneDX 1.6 SBOM JSON artifact per release for EU market surveillance authorities upon reasoned request.",
-            "Prepare your Article 14 24h/72h/14d ENISA incident reporting templates before an actively exploited vulnerability hits.",
-        ],
-    },
-    {
-        "slug": "go-rust-php-cra-compliance",
-        "lang": "en",
-        "title": "EU CRA Compliance for Go (go.mod), Rust (Cargo.lock) & PHP (composer.lock)",
-        "description": "Generate machine-readable SBOMs and automate EU Cyber Resilience Act vulnerability monitoring for Go, Rust, and PHP software products.",
-        "ecosystem": "Go / Rust / PHP",
-        "lockfile": "go.mod / Cargo.lock / composer.lock",
-        "steps": [
-            "Keep go.mod, Cargo.lock, or composer.lock under version control for every shipped release.",
-            "Use CRAComply's browser-based scanner or zero-dependency Python CLI to inspect dependencies against OSV.dev + CISA KEV.",
-            "Classify your product under CRA Annex III/IV (Default vs Important Class I/II vs Critical) to confirm whether self-assessment applies.",
-            "Bundle your Risk Assessment Matrix, EU Declaration of Conformity (Annex V), and SBOM into a versioned Technical Documentation folder.",
-        ],
-    },
-    {
-        "slug": "article-14-enisa-24h-reporting",
-        "lang": "en",
-        "title": "EU CRA Article 14: 24-Hour ENISA Vulnerability Reporting Playbook (Active Since Sept 2026)",
-        "description": "Mandatory EU Cyber Resilience Act reporting deadlines: 24h early warning, 72h notification, and 14-day final report to ENISA Single Reporting Platform.",
-        "ecosystem": "All Software & IoT",
-        "lockfile": "CycloneDX / Lockfiles",
-        "steps": [
-            "24-Hour Early Warning: Submit initial alert to ENISA SRP and national CSIRT within 24 hours of becoming aware of an actively exploited vulnerability.",
-            "72-Hour Vulnerability Notification: Provide general information about the product, nature of the exploit, and initial corrective/mitigating measures.",
-            "14-Day Final Report: Deliver root-cause analysis, severity assessment, and remediation details once a security patch is available.",
-            "User Notification: Inform impacted users without undue delay with clear remediation steps and workarounds.",
-        ],
-    },
-    {
-        "slug": "guia-cra-espana-pymes-software",
-        "lang": "es",
-        "title": "Guía EU Cyber Resilience Act (CRA) para Pymes de Software en España (2026–2027)",
-        "description": "Todo lo que las pymes de software, agencias y desarrolladores independientes deben cumplir bajo el Reglamento (UE) 2024/2847: SBOM, Anexo VII y reporte ENISA 24h.",
-        "ecosystem": "Todos los ecosistemas",
-        "lockfile": "package-lock.json / requirements.txt / composer.lock",
-        "steps": [
-            "Verifica que NO existe exención para microempresas en el CRA: cualquier software comercializado en la UE está sujeto a la norma.",
-            "Desde el 11 de septiembre de 2026 es obligatorio reportar vulnerabilidades explotadas activamente a ENISA/INCIBE-CERT en menos de 24 horas.",
-            "Antes del 11 de diciembre de 2027 debes disponer de SBOM legible por máquina (CycloneDX/SPDX), Expediente Técnico (Anexo VII) y Declaración UE de Conformidad (Anexo V).",
-            "Automatiza el escaneo de dependencias con el escáner privado gratuito en el navegador, exporta el traspaso JSON y prepara los borradores del expediente técnico en el Kit Pro offline (39 €).",
-        ],
-    },
-    {
-        "slug": "cra-leitfaden-kmu-deutschland",
-        "lang": "de",
-        "title": "EU Cyber Resilience Act (CRA) Leitfaden für Software-KMU & Entwickler (2026–2027)",
-        "description": "Praktischer CRA-Compliance-Leitfaden: CycloneDX SBOM, ENISA 24h-Meldepflicht seit Sept. 2026 und Technische Dokumentation (Anhang VII) bis Dez. 2027.",
-        "ecosystem": "Alle Ökosysteme",
-        "lockfile": "package-lock.json / requirements.txt / go.mod",
-        "steps": [
-            "Keine KMU-Ausnahme: Auch Kleinstunternehmen müssen den CRA für kommerzielle Softwareprodukte in der EU erfüllen.",
-            "Seit dem 11. September 2026 gilt die 24-Stunden-Meldepflicht für aktiv ausgenutzte Schwachstellen über das ENISA-Meldeportal.",
-            "Bis zum 11. Dezember 2027 sind maschinenlesbare SBOMs (CycloneDX 1.6), Risikoanalyse und EU-Konformitätserklärung (Anhang V) verpflichtend.",
-            "Prüfen Sie Ihre Abhängigkeiten kostenlos im Browser und automatisieren Sie den Nachweis mit dem CRAComply Pro Kit.",
-        ],
-    },
-    {
-        "slug": "guide-cra-pme-logiciel-france",
-        "lang": "fr",
-        "title": "Guide EU Cyber Resilience Act (CRA) pour PME & Éditeurs de Logiciels (2026–2027)",
-        "description": "Conformité CRA (Règlement UE 2024/2847) : génération SBOM CycloneDX, notification ENISA 24h et dossier technique Annexe VII sans budget conseil.",
-        "ecosystem": "Tous écosystèmes",
-        "lockfile": "package-lock.json / requirements.txt / composer.lock",
-        "steps": [
-            "Aucune exemption TPE/PME : tout logiciel ou produit numérique commercialisé dans l'UE est concerné par le CRA.",
-            "Depuis le 11 septembre 2026, les vulnérabilités activement exploitées doivent être signalées à l'ENISA sous 24 heures.",
-            "Avant le 11 décembre 2027, préparez votre SBOM CycloneDX 1.6, l'évaluation des risques et la déclaration UE de conformité (Annexe V).",
-            "Scannez vos dépendances gratuitement côté client et accélérez votre dossier technique avec le Kit Pro CRAComply.",
-        ],
-    },
-    {
-        "slug": "guida-cra-pmi-software-italia",
-        "lang": "it",
-        "title": "Guida EU Cyber Resilience Act (CRA) per PMI Software e Sviluppatori in Italia (2026–2027)",
-        "description": "Conformità CRA (Regolamento UE 2024/2847): SBOM CycloneDX 1.6, notifica ENISA/ACN entro 24 ore e Fascicolo Tecnico Allegato VII.",
-        "ecosystem": "Tutti gli ecosistemi",
-        "lockfile": "package-lock.json / pom.xml / composer.lock",
-        "steps": [
-            "Nessuna esenzione per microimprese: qualsiasi software commerciale venduto nell'UE rientra nel CRA.",
-            "Dal 11 settembre 2026 è obbligatoria la notifica entro 24 ore a ENISA/CSIRT per vulnerabilità sfruttate attivamente.",
-            "Entro l'11 dicembre 2027 servono SBOM CycloneDX/SPDX, valutazione del rischio (Allegato I) e Dichiarazione UE di Conformità (Allegato V).",
-            "Usa lo scanner gratuito lato client di CRAComply, esporta il passaggio JSON e prepara le bozze del fascicolo tecnico nel Kit Pro offline (39 €).",
-        ],
-    },
-    {
-        "slug": "cra-gids-mkb-software-nederland",
-        "lang": "nl",
-        "title": "EU Cyber Resilience Act (CRA) Gids voor MKB Softwarebedrijven (2026–2027)",
-        "description": "Praktische CRA-compliance voor software-MKB: CycloneDX 1.6 SBOM, 24-uurs ENISA-meldplicht en Bijlage VII Technische Documentatie.",
-        "ecosystem": "Alle ecosystemen",
-        "lockfile": "package-lock.json / requirements.txt / go.mod",
-        "steps": [
-            "Geen vrijstelling voor micro-ondernemingen onder Verordening (EU) 2024/2847.",
-            "Sinds 11 september 2026 geldt de 24-uurs meldplicht aan ENISA voor actief uitgebuite kwetsbaarheden (Artikel 14).",
-            "Voor 11 december 2027 zijn een machineleesbare SBOM, risicobeoordeling en EU-conformiteitsverklaring verplicht.",
-            "Scan uw lockfiles gratis en volledig privé in de browser met CRAComply.",
-        ],
-    },
-    {
-        "slug": "java-maven-pom-xml-cra-sbom",
-        "lang": "en",
-        "title": "EU CRA Compliance & CycloneDX SBOM Guide for Java / Maven (pom.xml) Projects",
-        "description": "Scan Maven pom.xml dependencies against OSV.dev and CISA KEV, generate CycloneDX 1.6 SBOMs, and prepare EU CRA Annex VII compliance evidence.",
-        "ecosystem": "Java / Maven",
-        "lockfile": "pom.xml",
-        "steps": [
-            "Maintain explicit pinned versions in pom.xml so security audits and SBOM generation remain deterministic.",
-            "Drop pom.xml into CRAComply's zero-knowledge browser scanner to detect CVSS Critical/High CVEs and candidate patched Maven coordinates.",
-            "Export a free CycloneDX 1.6 SBOM + diagnostic handoff JSON, then generate full OpenVEX v0.2 statements in the offline Pro Kit.",
-            "Automate CI checks with CRAComply GitHub Action to block releases containing actively exploited KEV vulnerabilities.",
-        ],
-    },
-    {
-        "slug": "openvex-eu-cra-vulnerability-evidence",
-        "lang": "en",
-        "title": "OpenVEX & EU Cyber Resilience Act: Proving Non-Exploitable CVEs in Your Technical File",
-        "description": "How software SMEs pair CycloneDX 1.6 SBOMs with OpenVEX v0.2 JSON statements to document vulnerability triage for EU CRA Annex I & Annex VII.",
-        "ecosystem": "All Software & Containers",
-        "lockfile": "CycloneDX / SPDX / Lockfiles",
-        "steps": [
-            "Generate a machine-readable CycloneDX 1.6 SBOM for every shipped product version.",
-            "Export an OpenVEX v0.2 JSON document listing each detected CVE and its exploitability status (affected, not_affected, fixed, under_investigation).",
-            "Archive both the SBOM and OpenVEX files together with SHA-256 manifest hashes inside your Annex VII Technical File.",
-            "Use CRAComply Pro Kit's offline generator to bundle Annex V, Annex VII, SECURITY.md, and OpenVEX consistently.",
-        ],
-    },
-    {
-        "slug": "wordpress-shopify-plugin-cra-compliance",
-        "lang": "en",
-        "title": "EU Cyber Resilience Act (CRA) for WordPress, Shopify & SaaS Plugin Makers (2026–2027)",
-        "description": "Do commercial plugins need EU CRA compliance? Yes — there is no micro-enterprise exemption. Practical CycloneDX 1.6 SBOM & Annex VII preparation workflow.",
-        "ecosystem": "PHP / JS Plugins",
-        "lockfile": "composer.lock / package-lock.json",
-        "steps": [
-            "Commercial plugins, themes, and extensions sold to EU customers fall under Regulation (EU) 2024/2847.",
-            "Scan composer.lock and package-lock.json locally with CRAComply to produce your required CycloneDX 1.6 SBOM.",
-            "Publish a SECURITY.md disclosure policy and declare your support period clearly on your product documentation.",
-            "Keep your Article 14 24-hour ENISA reporting playbook ready for any actively exploited vulnerability.",
-        ],
-    },
-    {
-        "slug": "eu-cra-deadlines-penalties-2026-2027",
-        "lang": "en",
-        "title": "EU Cyber Resilience Act (CRA) Deadlines & Penalties: 2026–2027 Compliance Calendar",
-        "description": "Key dates for Regulation (EU) 2024/2847: Sept 11, 2026 (24h ENISA reporting) and Dec 11, 2027 (full CE marking & SBOM), plus fines up to €15M or 2.5% turnover.",
-        "ecosystem": "All Digital Products",
-        "lockfile": "All 10 supported manifests",
-        "steps": [
-            "September 11, 2026 (ACTIVE): Mandatory 24h early warning to ENISA for actively exploited vulnerabilities and severe incidents.",
-            "December 11, 2027 (FULL ENFORCEMENT): Mandatory Annex I security-by-design, machine-readable SBOM, Annex VII Technical File, and CE marking.",
-            "Penalties: Up to €15,000,000 or 2.5% of total worldwide annual turnover for essential cybersecurity non-compliance.",
-            "Start today at €0 with CRAComply's browser scanner, then complete your Annex VII file with the €39 Pro Kit.",
-        ],
-    },
-    {
-        "slug": "cra-annex-vii-technical-documentation-checklist",
-        "lang": "en",
-        "title": "EU CRA Annex VII Technical Documentation Checklist & Template Guide (2026–2027)",
-        "description": "What must be inside your EU Cyber Resilience Act Annex VII Technical File: product architecture, risk assessment, SBOM, support period, and 10-year retention.",
-        "ecosystem": "All Digital Products",
-        "lockfile": "CycloneDX 1.6 / Lockfiles",
-        "steps": [
-            "Document the product's intended purpose, software versions affecting compliance, and architecture data flows (Annex VII point 1).",
-            "Maintain a documented Cybersecurity Risk Assessment mapping threats to Annex I essential requirements (Annex VII point 3).",
-            "Record your declared security support period (minimum 5 years under Art. 13(8), unless expected product lifetime is shorter) and 10-year update retention.",
-            "Archive your machine-readable CycloneDX 1.6 SBOM and vulnerability handling evidence alongside the technical file for market surveillance authorities.",
-        ],
-    },
-    {
-        "slug": "anexo-vii-documentacion-tecnica-cra-guia",
-        "lang": "es",
-        "title": "Anexo VII del CRA: Guía y Plantilla de Documentación Técnica de Software (UE 2024/2847)",
-        "description": "Contenido obligatorio del Expediente Técnico del Anexo VII del Cyber Resilience Act: arquitectura, evaluación de riesgos, SBOM CycloneDX, soporte y retención de 10 años.",
-        "ecosystem": "Todos los ecosistemas",
-        "lockfile": "CycloneDX 1.6 / Manifiestos",
-        "steps": [
-            "Describe la finalidad prevista del producto, las versiones de software que afectan a la conformidad y el diseño técnico (Anexo VII punto 1).",
-            "Incluye la evaluación de riesgos de ciberseguridad vinculada a los requisitos esenciales del Anexo I (Anexo VII punto 3).",
-            "Documenta el periodo de soporte de seguridad declarado (mínimo 5 años según Art. 13(8), salvo vida útil esperada inferior) y conserva la documentación 10 años.",
-            "Adjunta el inventario SBOM legible por máquina (CycloneDX 1.6) generado en local y el registro de decisiones de cumplimiento.",
-        ],
-    },
-    {
-        "slug": "anhang-vii-technische-dokumentation-cra",
-        "lang": "de",
-        "title": "EU CRA Anhang VII: Technische Dokumentation für Software-Produkte (2026–2027)",
-        "description": "Pflichtinhalte der Technischen Dokumentation nach Anhang VII der EU-Verordnung 2024/2847: Risikoanalyse, CycloneDX-SBOM, Support-Zeitraum und 10-Jahres-Aufbewahrung.",
-        "ecosystem": "Alle Ökosysteme",
-        "lockfile": "CycloneDX 1.6 / Lockfiles",
-        "steps": [
-            "Dokumentieren Sie Zweckbestimmung, sicherheitsrelevante Softwareversionen und Systemarchitektur (Anhang VII Punkt 1).",
-            "Erstellen Sie eine Cybersicherheits-Risikobewertung mit Bezug auf die grundlegenden Anforderungen in Anhang I (Anhang VII Punkt 3).",
-            "Legen Sie den Unterstützungszeitraum fest (mindestens 5 Jahre nach Art. 13(8), sofern die erwartete Lebensdauer nicht kürzer ist) und bewahren Sie Nachweise 10 Jahre auf.",
-            "Archivieren Sie Ihre maschinenlesbare CycloneDX-1.6-SBOM lokal zusammen mit den technischen Nachweisen.",
-        ],
-    },
-    {
-        "slug": "annexe-vii-documentation-technique-cra",
-        "lang": "fr",
-        "title": "Annexe VII du CRA : Guide du Dossier Technique Logiciel (Règlement UE 2024/2847)",
-        "description": "Contenu requis du dossier technique Annexe VII du Cyber Resilience Act : architecture, analyse de risques, SBOM CycloneDX 1.6, période de support et conservation 10 ans.",
-        "ecosystem": "Tous écosystèmes",
-        "lockfile": "CycloneDX 1.6 / Lockfiles",
-        "steps": [
-            "Décrivez la finalité prévue du produit, les versions logicielles impactant la conformité et l'architecture technique (Annexe VII point 1).",
-            "Formalisez l'évaluation des risques de cybersécurité en lien avec les exigences essentielles de l'Annexe I (Annexe VII point 3).",
-            "Déclarez la période de support de sécurité (minimum 5 ans selon l'Art. 13(8), sauf durée de vie attendue plus courte) et conservez le dossier 10 ans.",
-            "Archivez votre SBOM CycloneDX 1.6 lisible par machine et vos preuves de gestion des vulnérabilités.",
-        ],
-    },
-    {
-        "slug": "allegato-vii-documentazione-tecnica-cra",
-        "lang": "it",
-        "title": "Allegato VII CRA: Guida al Fascicolo Tecnico Software (Regolamento UE 2024/2847)",
-        "description": "Cosa includere nel Fascicolo Tecnico Allegato VII del Cyber Resilience Act: architettura, valutazione dei rischi, SBOM CycloneDX 1.6 e conservazione per 10 anni.",
-        "ecosystem": "Tutti gli ecosistemi",
-        "lockfile": "CycloneDX 1.6 / Lockfile",
-        "steps": [
-            "Documenta finalità prevista, versioni software rilevanti per la conformità e architettura del prodotto (Allegato VII punto 1).",
-            "Prepara la valutazione dei rischi di cibersicurezza mappata sui requisiti essenziali dell'Allegato I (Allegato VII punto 3).",
-            "Dichiara il periodo di supporto di sicurezza (minimo 5 anni ai sensi dell'Art. 13(8), salvo durata attesa inferiore) e conserva il fascicolo 10 anni.",
-            "Archivia lo SBOM CycloneDX 1.6 leggibile da macchina insieme alle evidenze di gestione delle vulnerabilità.",
-        ],
-    },
-    {
-        "slug": "bijlage-vii-technische-documentatie-cra",
-        "lang": "nl",
-        "title": "EU CRA Bijlage VII: Gids voor Technische Documentatie van Software (2026–2027)",
-        "description": "Verplichte onderdelen van het Bijlage VII technisch dossier onder de EU Cyber Resilience Act: risicobeoordeling, CycloneDX 1.6 SBOM, ondersteuningsperiode en 10 jaar bewaarplicht.",
-        "ecosystem": "Alle ecosystemen",
-        "lockfile": "CycloneDX 1.6 / Lockfiles",
-        "steps": [
-            "Beschrijf het beoogde doel, softwareversies die de conformiteit beïnvloeden en de architectuur (Bijlage VII punt 1).",
-            "Leg een cyberbeveiligingsrisicobeoordeling vast gekoppeld aan de essentiële eisen van Bijlage I (Bijlage VII punt 3).",
-            "Documenteer de verklaarde ondersteuningsperiode (minimaal 5 jaar volgens Art. 13(8), tenzij de verwachte levensduur korter is) en bewaar het dossier 10 jaar.",
-            "Archiveer uw machineleesbare CycloneDX 1.6 SBOM lokaal samen met uw kwetsbaarheidsbeheer.",
-        ],
-    },
-    {
-        "slug": "cra-annex-v-eu-declaration-of-conformity",
-        "lang": "en",
-        "title": "EU CRA Annex V: 8-Point EU Declaration of Conformity & CE Marking Guide",
-        "description": "How to prepare the 8 mandatory elements of the EU Declaration of Conformity under CRA Annex V and Article 28 before affixing the CE mark.",
-        "ecosystem": "All Digital Products",
-        "lockfile": "Annex V / Technical File",
-        "steps": [
-            "Identify the exact product name, version/type, and manufacturer legal name and full registered address (Annex V points 1–2).",
-            "Include the mandatory sole-responsibility statement and clear object identification for traceability (Annex V points 3–4).",
-            "Reference Regulation (EU) 2024/2847 and list any harmonised standards, common specifications, or Notified Body details where applicable (Annex V points 5–7).",
-            "Keep draft declarations clearly marked pending until formally approved and externally signed with place and date by an authorized representative (Annex V point 8).",
-        ],
-    },
-    {
-        "slug": "anexo-v-declaracion-conformidad-ue-cra",
-        "lang": "es",
-        "title": "Anexo V del CRA: Declaración UE de Conformidad (8 Puntos) y Marcado CE",
-        "description": "Guía práctica sobre los 8 puntos obligatorios de la Declaración UE de Conformidad del Anexo V y Artículo 28 del Reglamento (UE) 2024/2847.",
-        "ecosystem": "Todos los ecosistemas",
-        "lockfile": "Anexo V / Expediente Técnico",
-        "steps": [
-            "Identifica con precisión el producto, versión y razón social más dirección postal completa del fabricante (Anexo V puntos 1–2).",
-            "Incluye la declaración de responsabilidad exclusiva del fabricante y la descripción del objeto para trazabilidad (Anexo V puntos 3–4).",
-            "Cita el Reglamento (UE) 2024/2847, las normas armonizadas aplicables y los datos del Organismo Notificado solo cuando proceda (Anexo V puntos 5–7).",
-            "Mantén el documento como borrador pendiente hasta su firma externa efectiva con lugar, fecha y cargo autorizado (Anexo V punto 8).",
-        ],
-    },
-    {
-        "slug": "anhang-v-eu-konformitaetserklaerung-cra",
-        "lang": "de",
-        "title": "EU CRA Anhang V: EU-Konformitätserklärung (8 Punkte) & CE-Kennzeichnung",
-        "description": "Die 8 Pflichtangaben der EU-Konformitätserklärung nach Anhang V und Artikel 28 der EU-Verordnung 2024/2847 verständlich erklärt.",
-        "ecosystem": "Alle Ökosysteme",
-        "lockfile": "Anhang V / Technische Doku",
-        "steps": [
-            "Geben Sie Produktbezeichnung, Version sowie vollständigen Namen und Anschrift des Herstellers an (Anhang V Punkte 1–2).",
-            "Nehmen Sie die Erklärung über die alleinige Verantwortung des Herstellers und die eindeutige Produktidentifikation auf (Anhang V Punkte 3–4).",
-            "Verweisen Sie auf Verordnung (EU) 2024/2847, angewandte harmonisierte Normen und ggf. die notifizierte Stelle (Anhang V Punkte 5–7).",
-            "Kennzeichnen Sie Entwürfe eindeutig als ausstehend bis zur formalen externen Unterzeichnung mit Ort und Datum (Anhang V Punkt 8).",
-        ],
-    },
-    {
-        "slug": "annexe-v-declaration-ue-conformite-cra",
-        "lang": "fr",
-        "title": "Annexe V du CRA : Déclaration UE de Conformité (8 Points) et Marquage CE",
-        "description": "Les 8 mentions obligatoires de la Déclaration UE de Conformité au titre de l'Annexe V et de l'Article 28 du Règlement (UE) 2024/2847.",
-        "ecosystem": "Tous écosystèmes",
-        "lockfile": "Annexe V / Dossier Technique",
-        "steps": [
-            "Indiquez le produit, la version ainsi que la raison sociale et l'adresse complète du fabricant (Annexe V points 1–2).",
-            "Incluez la mention de responsabilité exclusive du fabricant et l'identification précise de l'objet (Annexe V points 3–4).",
-            "Référencez le Règlement (UE) 2024/2847, les normes harmonisées pertinentes et l'organisme notifié le cas échéant (Annexe V points 5–7).",
-            "Conservez le document en brouillon en attente jusqu'à signature externe formelle avec lieu et date (Annexe V point 8).",
-        ],
-    },
-    {
-        "slug": "allegato-v-dichiarazione-conformita-ue-cra",
-        "lang": "it",
-        "title": "Allegato V CRA: Dichiarazione UE di Conformità (8 Punti) e Marcatura CE",
-        "description": "Guida agli 8 punti obbligatori della Dichiarazione UE di Conformità ai sensi dell'Allegato V e dell'Articolo 28 del Regolamento (UE) 2024/2847.",
-        "ecosystem": "Tutti gli ecosistemi",
-        "lockfile": "Allegato V / Fascicolo Tecnico",
-        "steps": [
-            "Indica nome del prodotto, versione, ragione sociale e indirizzo completo del produttore (Allegato V punti 1–2).",
-            "Inserisci la dichiarazione di responsabilità esclusiva del produttore e l'identificazione dell'oggetto (Allegato V punti 3–4).",
-            "Cita il Regolamento (UE) 2024/2847, le norme armonizzate applicate e l'eventuale organismo notificato (Allegato V punti 5–7).",
-            "Mantieni la bozza chiaramente in sospeso fino alla firma esterna effettiva con luogo e data (Allegato V punto 8).",
-        ],
-    },
-    {
-        "slug": "bijlage-v-eu-conformiteitsverklaring-cra",
-        "lang": "nl",
-        "title": "EU CRA Bijlage V: EU-Conformiteitsverklaring (8 Punten) & CE-Markering",
-        "description": "Overzicht van de 8 verplichte onderdelen van de EU-conformiteitsverklaring onder CRA Bijlage V en Artikel 28 (Verordening EU 2024/2847).",
-        "ecosystem": "Alle ecosystemen",
-        "lockfile": "Bijlage V / Technisch Dossier",
-        "steps": [
-            "Vermeld productnaam, versie en de volledige naam en vestigingsadres van de fabrikant (Bijlage V punten 1–2).",
-            "Neem de verklaring van uitsluitende verantwoordelijkheid van de fabrikant en eenduidige productidentificatie op (Bijlage V punten 3–4).",
-            "Verwijs naar Verordening (EU) 2024/2847, toegepaste geharmoniseerde normen en eventueel de aangemelde instantie (Bijlage V punten 5–7).",
-            "Markeer concepten duidelijk als openstaand tot formele externe ondertekening met plaats en datum (Bijlage V punt 8).",
-        ],
-    },
-    {
-        "slug": "nextjs-react-typescript-cra-sbom",
-        "lang": "en",
-        "title": "EU CRA SBOM & Vulnerability Guide for Next.js, React & TypeScript Apps",
-        "description": "Generate CycloneDX 1.6 SBOMs from package-lock.json for Next.js, React, and TypeScript products and monitor OSV.dev + CISA KEV Art. 14 alerts locally.",
-        "ecosystem": "npm (Next.js / React)",
-        "lockfile": "package-lock.json",
-        "steps": [
-            "Always scan package-lock.json rather than package.json alone so transitive React/Next.js dependencies have exact pinned SemVer versions.",
-            "Run CRAComply in Strictly Local mode if your lockfile contains private scoped packages, or exclude internal scopes in the Pro CLI.",
-            "Export a CycloneDX 1.6 SBOM per production release and verify any CVSS Critical/High advisories with OSV.dev.",
-            "Track actively exploited CVEs against CISA KEV to prepare your Article 14 24-hour ENISA response workflow.",
-        ],
-    },
-    {
-        "slug": "django-fastapi-python-cra-compliance",
-        "lang": "en",
-        "title": "EU CRA Compliance for Django & FastAPI Python Applications (requirements.txt / poetry.lock)",
-        "description": "Practical CRA workflow for Python web teams using Django or FastAPI: pin exact versions, export CycloneDX 1.6 SBOMs, and prepare Annex VII documentation.",
-        "ecosystem": "PyPI (Django / FastAPI)",
-        "lockfile": "requirements.txt / poetry.lock",
-        "steps": [
-            "Export pinned requirements.txt (exact == versions) or commit poetry.lock so unpinned ranges do not leave coverage gaps.",
-            "Scan your lockfile client-side in CRAComply to produce a CycloneDX 1.6 SBOM and SHA-256 manifest fingerprint.",
-            "Review license flags and OSV.dev fixed versions before tagging a release.",
-            "Hand off your free diagnostic JSON into the offline Pro Workstation to maintain Annex VII, Annex V, and remediation records.",
-        ],
-    },
-    {
-        "slug": "spring-boot-java-cra-sbom-guide",
-        "lang": "en",
-        "title": "EU CRA CycloneDX SBOM & OSV Guide for Java Spring Boot Teams (pom.xml)",
-        "description": "How Java and Spring Boot teams audit Maven pom.xml dependencies, handle property versions, export CycloneDX 1.6 SBOMs, and monitor CRA Art. 14 KEV alerts.",
-        "ecosystem": "Maven (Spring Boot)",
-        "lockfile": "pom.xml",
-        "steps": [
-            "Resolve Maven <properties> and verify BOM-managed dependencies so no component version remains unresolved.",
-            "Inspect pom.xml locally in CRAComply to generate a CycloneDX 1.6 SBOM and check OSV.dev + CISA KEV advisories.",
-            "Document non-exploitable transitive CVEs with explicit justification and evidence in OpenVEX v0.2.",
-            "Archive release SBOMs and technical documentation for at least 10 years per CRA Article 13(13).",
-        ],
-    },
-    {
-        "slug": "laravel-symfony-php-cra-compliance",
-        "lang": "en",
-        "title": "EU CRA Compliance & composer.lock SBOM Guide for Laravel & Symfony Teams",
-        "description": "Scan PHP composer.lock dependencies locally, export CycloneDX 1.6 SBOMs, and prepare EU Cyber Resilience Act Annex VII files for Laravel and Symfony apps.",
-        "ecosystem": "Packagist (Laravel / Symfony)",
-        "lockfile": "composer.lock",
-        "steps": [
-            "Commit composer.lock for every release so exact Packagist versions (not dev branches) are inventoried.",
-            "Drop composer.lock into CRAComply's browser scanner for CycloneDX 1.6 SBOM export and OSV.dev + CISA KEV screening.",
-            "Document your minimum 5-year security support policy and publish a SECURITY.md disclosure contact.",
-            "Export your Free diagnostic JSON handoff to assemble multilingual Annex VII/V records offline.",
-        ],
-    },
-    {
-        "slug": "ruby-rails-gemfile-lock-cra-sbom",
-        "lang": "en",
-        "title": "EU CRA SBOM & Vulnerability Scanning for Ruby on Rails (Gemfile.lock)",
-        "description": "How Ruby on Rails engineering teams parse Gemfile.lock locally, generate CycloneDX 1.6 SBOMs, and track CRA Article 14 KEV vulnerabilities.",
-        "ecosystem": "RubyGems (Rails)",
-        "lockfile": "Gemfile.lock",
-        "steps": [
-            "Use Gemfile.lock (not Gemfile) so every transitive RubyGem is captured with its exact installed version.",
-            "Generate a CycloneDX 1.6 SBOM in your browser with CRAComply without uploading source code.",
-            "Cross-check OSV.dev RubyGems advisories and flag any CISA KEV actively exploited vulnerability for 24h Art. 14 triage.",
-            "Maintain versioned release diffs and supplier records inside your Annex VII Technical Documentation.",
-        ],
-    },
-    {
-        "slug": "cyclonedx-vs-spdx-eu-cra-sbom",
-        "lang": "en",
-        "title": "CycloneDX 1.6 vs. SPDX 2.3 for EU Cyber Resilience Act SBOM Compliance",
-        "description": "Practical comparison of CycloneDX 1.6 and SPDX 2.3 JSON under Regulation (EU) 2024/2847, BSI TR-03183-2, and OpenVEX vulnerability triage.",
-        "ecosystem": "SBOM Standards",
-        "lockfile": "CycloneDX 1.6 / SPDX 2.3 JSON",
-        "steps": [
-            "Both CycloneDX and SPDX are widely recognized machine-readable SBOM formats aligned with CRA Annex I Part II(1).",
-            "Ensure every SBOM component carries an exact pinned version (ranges such as ^2.0.0 or >=1.2 cannot be reliably evaluated against vulnerability feeds).",
-            "CRAComply reads both CycloneDX 1.6 JSON and SPDX 2.3 JSON for diagnostics and exports CycloneDX 1.6 JSON free in the browser.",
-            "Pair your release SBOM with OpenVEX v0.2 statements when documenting why a reported CVE is not exploitable in your product.",
-        ],
-    },
-]
+GUIDES = site_pages.load_guides()
 
 
 def utc_now() -> datetime.datetime:
@@ -793,7 +359,14 @@ def catalogs_logically_equal(a: dict[str, Any], b: dict[str, Any]) -> bool:
     )
 
 
-def atomic_write_text(dest: Path, text: str) -> None:
+def write_check_stamp(catalog: dict[str, Any], checked_at: str) -> None:
+    """Public proof of the last successful comparison with CISA, also written when nothing changed."""
+    stamp = {"checkedAtUtc": checked_at, "catalogVersion": catalog["catalogVersion"], "dateReleased": catalog["dateReleased"]}
+    atomic_write_text(PUBLIC / "data" / "kev-check.json", json.dumps(stamp, separators=(",", ":")) + "\n")
+
+
+def stage_text(dest: Path, text: str) -> Path:
+    """Write text, flushed to disk, to a temporary file next to dest and return its path."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     fd, tmp_name = tempfile.mkstemp(prefix=".tmp_", suffix=".part", dir=str(dest.parent))
     tmp_path = Path(tmp_name)
@@ -802,12 +375,26 @@ def atomic_write_text(dest: Path, text: str) -> None:
             fh.write(text)
             fh.flush()
             os.fsync(fh.fileno())
-        os.replace(str(tmp_path), str(dest))
     except Exception:
+        discard_staged([tmp_path])
+        raise
+    return tmp_path
+
+
+def discard_staged(paths: list[Path]) -> None:
+    for path in paths:
         try:
-            tmp_path.unlink(missing_ok=True)
+            path.unlink(missing_ok=True)
         except OSError:
             pass
+
+
+def atomic_write_text(dest: Path, text: str) -> None:
+    tmp_path = stage_text(dest, text)
+    try:
+        os.replace(str(tmp_path), str(dest))
+    except Exception:
+        discard_staged([tmp_path])
         raise
 
 
@@ -905,313 +492,9 @@ def acquire_lock(lock_path: Path, now_dt: datetime.datetime) -> tuple[bool, str 
     return False, f"Failed to acquire lock {lock_path.name}", False
 
 
-GUIDE_UI: dict[str, dict[str, str]] = {
-    "en": {
-        "og_locale": "en_US",
-        "nav_scanner": "Free SBOM Scanner",
-        "nav_classifier": "CRA Classifier",
-        "nav_kev": "Art. 14 KEV Tracker",
-        "nav_pro": "Pro Kit — €39",
-        "lbl_eco": "Ecosystem",
-        "lbl_lock": "Lockfile",
-        "lbl_cat": "Catalog",
-        "h2_steps": "Actionable CRA Compliance Steps",
-        "cta_free": "Run Free Client-Side SBOM Scan",
-        "cta_compare": "Compare Free vs. Pro Kit (€39)",
-        "cta_checkout": "Pro Kit Checkout via Polar.sh (€39)",
-        "h2_kev": "Latest Actively Exploited CVEs (CRA Art. 14 24h ENISA Watchlist)",
-        "kev_note": "Refreshed from CISA KEV ({count} tracked vulnerabilities, catalog {ver}).",
-        "th_cve": "CVE ID",
-        "th_vp": "Vendor & Product",
-        "th_date": "Date Added",
-        "h2_related": "Related EU CRA Guides",
-        "foot_back": "Back to Scanner",
-        "foot_rss": "RSS Feed",
-        "foot_disc": "Technical preparation toolkit — not formal legal counsel; does not certify compliance or submit Art. 14 notifications automatically.",
-    },
-    "es": {
-        "og_locale": "es_ES",
-        "nav_scanner": "Escáner SBOM Gratis",
-        "nav_classifier": "Clasificador CRA",
-        "nav_kev": "Monitor KEV Art. 14",
-        "nav_pro": "Kit Pro — 39 €",
-        "lbl_eco": "Ecosistema",
-        "lbl_lock": "Manifiesto",
-        "lbl_cat": "Catálogo",
-        "h2_steps": "Pasos Prácticos de Preparación CRA",
-        "cta_free": "Abrir Escáner SBOM Gratuito (Local)",
-        "cta_compare": "Comparar Gratis vs. Kit Pro (39 €)",
-        "cta_checkout": "Adquirir Kit Pro vía Polar.sh (39 €)",
-        "h2_kev": "Últimos CVE Explotados Activamente (Vigilancia Art. 14 ENISA 24h)",
-        "kev_note": "Actualizado desde CISA KEV ({count} vulnerabilidades en seguimiento, catálogo {ver}).",
-        "th_cve": "ID CVE",
-        "th_vp": "Fabricante y Producto",
-        "th_date": "Fecha de alta",
-        "h2_related": "Guías CRA Relacionadas",
-        "foot_back": "Volver al Escáner",
-        "foot_rss": "Feed RSS",
-        "foot_disc": "Herramienta técnica auxiliar — no constituye asesoramiento legal ni certifica conformidad ni envía notificaciones Art. 14 automáticamente.",
-    },
-    "de": {
-        "og_locale": "de_DE",
-        "nav_scanner": "Gratis SBOM-Scanner",
-        "nav_classifier": "CRA-Klassifizierer",
-        "nav_kev": "Art.-14 KEV-Tracker",
-        "nav_pro": "Pro Kit — 39 €",
-        "lbl_eco": "Ökosystem",
-        "lbl_lock": "Lockfile",
-        "lbl_cat": "Katalog",
-        "h2_steps": "Praktische CRA-Vorbereitungsschritte",
-        "cta_free": "Kostenlosen Browser-SBOM-Scan starten",
-        "cta_compare": "Gratis vs. Pro Kit vergleichen (39 €)",
-        "cta_checkout": "Pro Kit über Polar.sh (39 €)",
-        "h2_kev": "Aktuell aktiv ausgenutzte CVEs (CRA Art. 14 24h-ENISA-Watchlist)",
-        "kev_note": "Aktualisiert aus CISA KEV ({count} erfasste Schwachstellen, Katalog {ver}).",
-        "th_cve": "CVE-ID",
-        "th_vp": "Hersteller & Produkt",
-        "th_date": "Hinzugefügt",
-        "h2_related": "Weitere EU-CRA-Leitfäden",
-        "foot_back": "Zurück zum Scanner",
-        "foot_rss": "RSS-Feed",
-        "foot_disc": "Technisches Hilfswerkzeug — keine Rechtsberatung, keine Konformitätszertifizierung und keine automatische Art.-14-Meldung.",
-    },
-    "fr": {
-        "og_locale": "fr_FR",
-        "nav_scanner": "Scanner SBOM Gratuit",
-        "nav_classifier": "Classificateur CRA",
-        "nav_kev": "Suivi KEV Art. 14",
-        "nav_pro": "Kit Pro — 39 €",
-        "lbl_eco": "Écosystème",
-        "lbl_lock": "Fichier lock",
-        "lbl_cat": "Catalogue",
-        "h2_steps": "Étapes Pratiques de Préparation CRA",
-        "cta_free": "Lancer le Scanner SBOM Gratuit (Local)",
-        "cta_compare": "Comparer Gratuit vs. Kit Pro (39 €)",
-        "cta_checkout": "Commander le Kit Pro via Polar.sh (39 €)",
-        "h2_kev": "Dernières CVE Activement Exploitées (Veille Art. 14 ENISA 24h)",
-        "kev_note": "Mis à jour depuis CISA KEV ({count} vulnérabilités suivies, catalogue {ver}).",
-        "th_cve": "ID CVE",
-        "th_vp": "Éditeur et Produit",
-        "th_date": "Date d'ajout",
-        "h2_related": "Guides CRA Associés",
-        "foot_back": "Retour au Scanner",
-        "foot_rss": "Flux RSS",
-        "foot_disc": "Outil technique d'aide à la préparation — ne constitue pas un conseil juridique, ne certifie pas la conformité et n'envoie pas de notifications Art. 14 automatiquement.",
-    },
-    "it": {
-        "og_locale": "it_IT",
-        "nav_scanner": "Scanner SBOM Gratuito",
-        "nav_classifier": "Classificatore CRA",
-        "nav_kev": "Tracker KEV Art. 14",
-        "nav_pro": "Kit Pro — 39 €",
-        "lbl_eco": "Ecosistema",
-        "lbl_lock": "Lockfile",
-        "lbl_cat": "Catalogo",
-        "h2_steps": "Passaggi Pratici di Preparazione CRA",
-        "cta_free": "Avvia Scanner SBOM Gratuito (Locale)",
-        "cta_compare": "Confronta Gratis vs. Kit Pro (39 €)",
-        "cta_checkout": "Acquista Kit Pro via Polar.sh (39 €)",
-        "h2_kev": "Ultime CVE Sfruttate Attivamente (Monitoraggio Art. 14 ENISA 24h)",
-        "kev_note": "Aggiornato da CISA KEV ({count} vulnerabilità monitorate, catalogo {ver}).",
-        "th_cve": "ID CVE",
-        "th_vp": "Fornitore e Prodotto",
-        "th_date": "Data aggiunta",
-        "h2_related": "Guide CRA Correlate",
-        "foot_back": "Torna allo Scanner",
-        "foot_rss": "Feed RSS",
-        "foot_disc": "Strumento tecnico di supporto — non costituisce consulenza legale, non certifica conformità e non invia notifiche Art. 14 automaticamente.",
-    },
-    "nl": {
-        "og_locale": "nl_NL",
-        "nav_scanner": "Gratis SBOM-scanner",
-        "nav_classifier": "CRA-classificator",
-        "nav_kev": "Art. 14 KEV-tracker",
-        "nav_pro": "Pro Kit — €39",
-        "lbl_eco": "Ecosysteem",
-        "lbl_lock": "Lockfile",
-        "lbl_cat": "Catalogus",
-        "h2_steps": "Praktische CRA-voorbereidingsstappen",
-        "cta_free": "Start Gratis Browser-SBOM-scan",
-        "cta_compare": "Vergelijk Gratis vs. Pro Kit (€39)",
-        "cta_checkout": "Pro Kit via Polar.sh (€39)",
-        "h2_kev": "Recent Actief Uitgebuite CVE's (CRA Art. 14 24u ENISA-watchlist)",
-        "kev_note": "Bijgewerkt vanuit CISA KEV ({count} gevolgde kwetsbaarheden, catalogus {ver}).",
-        "th_cve": "CVE-ID",
-        "th_vp": "Leverancier & Product",
-        "th_date": "Datum toegevoegd",
-        "h2_related": "Gerelateerde EU CRA-gidsen",
-        "foot_back": "Terug naar Scanner",
-        "foot_rss": "RSS-feed",
-        "foot_disc": "Technisch hulpmiddel — geen juridisch advies, geen conformiteitscertificering en geen automatische Art. 14-meldingen.",
-    },
-}
-
-# Only genuinely equivalent regional/topical guides carry reciprocal hreflang annotations
-HREFLANG_CLUSTERS: list[dict[str, str]] = [
-    {
-        "es": "guia-cra-espana-pymes-software",
-        "de": "cra-leitfaden-kmu-deutschland",
-        "fr": "guide-cra-pme-logiciel-france",
-        "it": "guida-cra-pmi-software-italia",
-        "nl": "cra-gids-mkb-software-nederland",
-    },
-    {
-        "en": "cra-annex-vii-technical-documentation-checklist",
-        "es": "anexo-vii-documentacion-tecnica-cra-guia",
-        "de": "anhang-vii-technische-dokumentation-cra",
-        "fr": "annexe-vii-documentation-technique-cra",
-        "it": "allegato-vii-documentazione-tecnica-cra",
-        "nl": "bijlage-vii-technische-documentatie-cra",
-    },
-    {
-        "en": "cra-annex-v-eu-declaration-of-conformity",
-        "es": "anexo-v-declaracion-conformidad-ue-cra",
-        "de": "anhang-v-eu-konformitaetserklaerung-cra",
-        "fr": "annexe-v-declaration-ue-conformite-cra",
-        "it": "allegato-v-dichiarazione-conformita-ue-cra",
-        "nl": "bijlage-v-eu-conformiteitsverklaring-cra",
-    },
-]
-SME_HREFLANG_SLUGS: dict[str, str] = HREFLANG_CLUSTERS[0]
-
-
 def render_guides_and_feeds(kev_data: dict[str, Any], now_dt: datetime.datetime | None = None) -> dict[str, str]:
-    outputs: dict[str, str] = {}
-    urls: list[str] = [f"{SITE_URL}/"]
-    latest_cves = kev_data.get("recent", [])[:5]
+    outputs = site_pages.render_site(GUIDES)
     ref_now = now_dt or utc_now()
-    catalog_date = str(kev_data.get("dateReleased") or kev_data.get("updatedAtUtc") or "")[:10] or ref_now.strftime("%Y-%m-%d")
-
-    for g in GUIDES:
-        lc = g["lang"]
-        ui = GUIDE_UI.get(lc, GUIDE_UI["en"])
-        app_base = f"../index.html?lang={lc}" if lc != "en" else "../index.html"
-        steps_html = "\n".join(f"<li>{html.escape(s)}</li>" for s in g["steps"])
-        kev_rows = "\n".join(
-            f"<tr><td><code>{html.escape(c['cveID'])}</code></td><td>{html.escape(c['vendorProject'])} — {html.escape(c['product'])}</td><td>{html.escape(c['dateAdded'])}</td></tr>"
-            for c in latest_cves
-        )
-        page_url = f"{SITE_URL}/guides/{g['slug']}.html"
-        urls.append(page_url)
-
-        hreflang_links = ""
-        for cluster in HREFLANG_CLUSTERS:
-            if g["slug"] in cluster.values():
-                hl_lines = [
-                    f'  <link rel="alternate" hreflang="{hl}" href="{SITE_URL}/guides/{slug}.html">'
-                    for hl, slug in cluster.items()
-                ]
-                hreflang_links = "\n" + "\n".join(hl_lines)
-                break
-
-        related_candidates = [
-            og for og in GUIDES
-            if og["slug"] != g["slug"] and (og["lang"] == lc or og["slug"] in ("article-14-enisa-24h-reporting", "eu-cra-deadlines-penalties-2026-2027", "openvex-eu-cra-vulnerability-evidence"))
-        ][:4]
-        related_html = "\n".join(
-            f'<li><a href="{og["slug"]}.html">{html.escape(og["title"])}</a></li>'
-            for og in related_candidates
-        )
-
-        json_ld = json.dumps(
-            {
-                "@context": "https://schema.org",
-                "@type": "TechArticle",
-                "headline": g["title"],
-                "description": g["description"],
-                "dateModified": catalog_date,
-                "inLanguage": lc,
-                "author": {"@type": "Organization", "name": "CRAComply"},
-                "mainEntityOfPage": {"@type": "WebPage", "@id": page_url},
-                "url": page_url,
-            },
-            ensure_ascii=False,
-        )
-        kev_note_txt = ui["kev_note"].format(
-            count=kev_data.get("totalCount", 0),
-            ver=str(kev_data.get("catalogVersion", "")),
-        )
-        content = f"""<!DOCTYPE html>
-<html lang="{lc}">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{html.escape(g['title'])} | CRAComply</title>
-  <meta name="description" content="{html.escape(g['description'])}">
-  <link rel="canonical" href="{page_url}">{hreflang_links}
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="CRAComply">
-  <meta property="og:locale" content="{ui['og_locale']}">
-  <meta property="og:url" content="{page_url}">
-  <meta property="og:title" content="{html.escape(g['title'])}">
-  <meta property="og:description" content="{html.escape(g['description'])}">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="{html.escape(g['title'])}">
-  <meta name="twitter:description" content="{html.escape(g['description'])}">
-  <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">{json_ld}</script>
-</head>
-<body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="{app_base}">CRAComply<span>EU 2024/2847</span></a>
-      <nav class="nav">
-        <a href="{app_base}#scanner">{html.escape(ui['nav_scanner'])}</a>
-        <a href="{app_base}#classifier">{html.escape(ui['nav_classifier'])}</a>
-        <a href="{app_base}#kev-tracker">{html.escape(ui['nav_kev'])}</a>
-        <a class="btn btn-sm btn-primary" href="{app_base}#pro-kit">{html.escape(ui['nav_pro'])}</a>
-      </nav>
-    </div>
-  </header>
-  <main class="container guide-article">
-    <p class="eyebrow">{html.escape(ui['lbl_eco'])}: {html.escape(g['ecosystem'])} · {html.escape(ui['lbl_lock'])}: <code>{html.escape(g['lockfile'])}</code> · {html.escape(ui['lbl_cat'])}: {html.escape(catalog_date)}</p>
-    <h1>{html.escape(g['title'])}</h1>
-    <p class="lead">{html.escape(g['description'])}</p>
-    <div class="card">
-      <h2>{html.escape(ui['h2_steps'])}</h2>
-      <ol class="guide-steps">{steps_html}</ol>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="{app_base}#scanner">{html.escape(ui['cta_free'])}</a>
-        <a class="btn btn-outline" href="{app_base}#pro-kit">{html.escape(ui['cta_compare'])}</a>
-        <a class="btn btn-outline" href="{PRO_CHECKOUT_URL}" target="_blank" rel="noopener noreferrer">{html.escape(ui['cta_checkout'])}</a>
-      </div>
-    </div>
-    <div class="card">
-      <h2>{html.escape(ui['h2_kev'])}</h2>
-      <p class="muted">{html.escape(kev_note_txt)}</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>{html.escape(ui['th_cve'])}</th><th>{html.escape(ui['th_vp'])}</th><th>{html.escape(ui['th_date'])}</th></tr></thead>
-          <tbody>{kev_rows}</tbody>
-        </table>
-      </div>
-    </div>
-    <div class="card">
-      <h2>{html.escape(ui['h2_related'])}</h2>
-      <ul class="guide-steps">{related_html}</ul>
-    </div>
-  </main>
-  <footer class="footer">
-    <div class="container">
-      <p>CRAComply · EU 2024/2847 · <a href="{app_base}#scanner">{html.escape(ui['foot_back'])}</a> · <a href="../feed.xml">{html.escape(ui['foot_rss'])}</a> · <a href="../sitemap.xml">Sitemap</a></p>
-      <p class="muted small">{html.escape(ui['foot_disc'])}</p>
-    </div>
-  </footer>
-</body>
-</html>
-"""
-        outputs[f"guides/{g['slug']}.html"] = content
-
-    url_entries = "\n".join(
-        f"  <url><loc>{html.escape(u)}</loc><lastmod>{html.escape(catalog_date)}</lastmod></url>"
-        for u in urls
-    )
-    outputs["sitemap.xml"] = f"""<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-{url_entries}
-</urlset>
-"""
-    outputs["robots.txt"] = f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}/sitemap.xml\n"
 
     items = []
     for c in kev_data.get("recent", [])[:25]:
@@ -1239,7 +522,7 @@ def render_guides_and_feeds(kev_data: dict[str, Any], now_dt: datetime.datetime 
 
 def validate_generated_outputs(outputs: dict[str, str]) -> list[str]:
     errs: list[str] = []
-    if len([k for k in outputs if k.startswith("guides/")]) != len(GUIDES):
+    if len([k for k in outputs if k.startswith("guides/")]) != len(GUIDES) + 1:  # + index
         errs.append("Guide count mismatch")
     for rel, txt in outputs.items():
         if not txt or not txt.strip():
@@ -1261,20 +544,20 @@ def compute_artifact_diff(public_dir: Path, expected_outputs: dict[str, str]) ->
     Only includes files that are missing, corrupt, or differ from expected UTF-8 bytes!
     """
     to_write: dict[str, str] = {}
-    for rel, expected_txt in expected_outputs.items():
-        dest = public_dir / rel
-        if not dest.is_file():
-            to_write[rel] = expected_txt
-            continue
+
+    def read_current(rel: str) -> str | None:
         try:
-            cur_txt = dest.read_text(encoding="utf-8")
-        except Exception:
-            to_write[rel] = expected_txt
-            continue
-        if cur_txt.replace("\r\n", "\n") != expected_txt.replace("\r\n", "\n"):
+            return (public_dir / rel).read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            return None
+
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        current = list(pool.map(read_current, expected_outputs))
+    for (rel, expected_txt), cur_txt in zip(expected_outputs.items(), current):
+        if cur_txt is None or cur_txt.replace("\r\n", "\n") != expected_txt.replace("\r\n", "\n"):
             to_write[rel] = expected_txt
 
-    expected_guide_names = {f"{g['slug']}.html" for g in GUIDES}
+    expected_guide_names = {f"{g['slug']}.html" for g in GUIDES} | {"index.html"}
     rogue_guides: list[Path] = []
     guides_dir = public_dir / "guides"
     if guides_dir.is_dir():
@@ -1290,31 +573,39 @@ def commit_staged_outputs(
     outputs: dict[str, str],
     rogue_guides: list[Path] | None = None,
 ) -> None:
-    backups: dict[Path, bytes | None] = {}
     targets: list[tuple[Path, str]] = []
     if kev_json_text is not None:
         targets.append((public_dir / "data" / "kev-cra.json", kev_json_text))
     for rel, txt in outputs.items():
         targets.append((public_dir / rel, txt))
 
-    for dest, _ in targets:
-        backups[dest] = dest.read_bytes() if dest.is_file() else None
     rogue_backups: dict[Path, bytes] = {}
     for rp in (rogue_guides or []):
         if rp.is_file():
             rogue_backups[rp] = rp.read_bytes()
 
+    # Prepare every file first: nothing public changes unless all of them were written.
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        backups = dict(zip((dest for dest, _ in targets), pool.map(lambda t: t[0].read_bytes() if t[0].is_file() else None, targets)))
+        futures = [(dest, pool.submit(stage_text, dest, txt)) for dest, txt in targets]
+    staged = [(dest, fut.result()) for dest, fut in futures if fut.exception() is None]
+    failure = next((fut.exception() for _, fut in futures if fut.exception() is not None), None)
+    if failure is not None:
+        discard_staged([tmp for _, tmp in staged])
+        raise failure
+
     written: list[Path] = []
     removed: list[Path] = []
     try:
-        for dest, txt in targets:
-            atomic_write_text(dest, txt)
+        for dest, tmp in staged:
+            os.replace(str(tmp), str(dest))
             written.append(dest)
         for rp in (rogue_guides or []):
             if rp.is_file():
                 rp.unlink()
                 removed.append(rp)
     except Exception:
+        discard_staged([tmp for _, tmp in staged])
         for dest in reversed(written):
             prev_bytes = backups.get(dest)
             try:
@@ -1484,9 +775,12 @@ def run_update(now: datetime.datetime | None = None) -> tuple[int, dict[str, Any
             } if prev_data is not None else None,
             "createdFiles": [],
         }
+        new_stamp = [] if (PUBLIC / "data" / "kev-check.json").is_file() else ["data/kev-check.json"]
 
         if catalog_same and not to_write and not rogue_guides:
+            pre_run_base_meta["createdFiles"] = new_stamp
             write_sync_status(pre_run_path, pre_run_base_meta)
+            write_check_stamp(compact, now_iso)
             st = {
                 "status": "unchanged",
                 "lastResult": "unchanged",
@@ -1517,7 +811,7 @@ def run_update(now: datetime.datetime | None = None) -> tuple[int, dict[str, Any
 
         # Record exact files that did NOT exist on disk before this run (for non-destructive rollback on test failure)
         kev_json_text = None if catalog_same else json.dumps(compact, ensure_ascii=False, separators=(",", ":"))
-        created_files: list[str] = []
+        created_files: list[str] = list(new_stamp)
         if kev_json_text is not None and not target.is_file():
             created_files.append("data/kev-cra.json")
         for rel in sorted(to_write.keys()):
@@ -1535,6 +829,7 @@ def run_update(now: datetime.datetime | None = None) -> tuple[int, dict[str, Any
             return 5, st
 
         write_sync_status(pre_run_path, pre_run_base_meta)
+        write_check_stamp(compact, now_iso)
         result_status = "repaired" if catalog_same else "updated"
         repaired_list = sorted(list(to_write.keys()) + [f"removed:{p.name}" for p in rogue_guides]) if catalog_same else []
         st = {

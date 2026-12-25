@@ -1,0 +1,47 @@
+name: Law watch
+
+on:
+  schedule:
+    - cron: '30 7 * * 1' # every Monday at 07:30 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: law-watch
+
+jobs:
+  law:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      # One issue per new act. An act that already has an issue, open or closed, is not repeated.
+      # If the official database gives no reliable answer, the run fails, so silence always means "nothing new".
+      - name: Look for new acts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          code=0
+          python -B scripts/watch_law_changes.py --out notices || code=$?
+          if [ "$code" -eq 0 ]; then exit 0; fi
+          if [ "$code" -ne 5 ]; then exit "$code"; fi
+          gh issue list --state all --limit 1000 --json title --jq '.[].title' > titles.txt
+          for file in notices/*.md; do
+            title=$(head -n 1 "$file" | cut -c 3-)
+            if grep -Fxq -- "$title" titles.txt; then continue; fi
+            tail -n +3 "$file" > body.md
+            gh issue create --title "$title" --body-file body.md
+          done

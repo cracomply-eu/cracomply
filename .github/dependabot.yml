@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # Proposes a change when an action used by the scheduled jobs has a newer version. Nothing is merged by itself.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ['*']

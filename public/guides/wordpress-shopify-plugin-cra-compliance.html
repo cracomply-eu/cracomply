@@ -1,77 +1,89 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EU Cyber Resilience Act (CRA) for WordPress, Shopify &amp; SaaS Plugin Makers (2026–2027) | CRAComply</title>
-  <meta name="description" content="Do commercial plugins need EU CRA compliance? Yes — there is no micro-enterprise exemption. Practical CycloneDX 1.6 SBOM &amp; Annex VII preparation workflow.">
-  <link rel="canonical" href="https://cracomply.pages.dev/guides/wordpress-shopify-plugin-cra-compliance.html">
+  <title>Are plugins, apps and SaaS covered by the CRA? | CRAComply</title>
+  <meta name="description" content="How the Regulation applies to WordPress plugins, shop apps, mobile apps, open-source projects and cloud services, with the questions that decide each case.">
+  <link rel="canonical" href="https://cracomply.pages.dev/guides/wordpress-shopify-plugin-cra-compliance">
+  <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/guides/wordpress-shopify-plugin-cra-compliance">
+  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/guides/plugins-apps-saas-cra">
+  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/guides/plugins-apps-saas-cra-pflicht">
+  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/guides/plugins-applications-saas-cra">
+  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/guides/plugin-app-saas-cra">
+  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/guides/plugins-apps-saas-cra-regels">
+  <link rel="alternate" hreflang="x-default" href="https://cracomply.pages.dev/guides/wordpress-shopify-plugin-cra-compliance">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Are plugins, apps and SaaS covered by the CRA?", "description": "How the Regulation applies to WordPress plugins, shop apps, mobile apps, open-source projects and cloud services, with the questions that decide each case.", "dateModified": "2026-12-23", "inLanguage": "en", "image": "https://cracomply.pages.dev/og.png", "url": "https://cracomply.pages.dev/guides/wordpress-shopify-plugin-cra-compliance", "author": {"@type": "Organization", "name": "CRAComply", "url": "https://cracomply.pages.dev/"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/wordpress-shopify-plugin-cra-compliance"}}</script>
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="CRAComply">
-  <meta property="og:locale" content="en_US">
-  <meta property="og:url" content="https://cracomply.pages.dev/guides/wordpress-shopify-plugin-cra-compliance.html">
-  <meta property="og:title" content="EU Cyber Resilience Act (CRA) for WordPress, Shopify &amp; SaaS Plugin Makers (2026–2027)">
-  <meta property="og:description" content="Do commercial plugins need EU CRA compliance? Yes — there is no micro-enterprise exemption. Practical CycloneDX 1.6 SBOM &amp; Annex VII preparation workflow.">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="EU Cyber Resilience Act (CRA) for WordPress, Shopify &amp; SaaS Plugin Makers (2026–2027)">
-  <meta name="twitter:description" content="Do commercial plugins need EU CRA compliance? Yes — there is no micro-enterprise exemption. Practical CycloneDX 1.6 SBOM &amp; Annex VII preparation workflow.">
-  <link rel="stylesheet" href="../styles.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "EU Cyber Resilience Act (CRA) for WordPress, Shopify & SaaS Plugin Makers (2026–2027)", "description": "Do commercial plugins need EU CRA compliance? Yes — there is no micro-enterprise exemption. Practical CycloneDX 1.6 SBOM & Annex VII preparation workflow.", "dateModified": "2026-12-23", "inLanguage": "en", "author": {"@type": "Organization", "name": "CRAComply"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://cracomply.pages.dev/guides/wordpress-shopify-plugin-cra-compliance.html"}, "url": "https://cracomply.pages.dev/guides/wordpress-shopify-plugin-cra-compliance.html"}</script>
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:url" content="https://cracomply.pages.dev/guides/wordpress-shopify-plugin-cra-compliance">
+  <meta property="og:title" content="Are plugins, apps and SaaS covered by the CRA?">
+  <meta property="og:description" content="How the Regulation applies to WordPress plugins, shop apps, mobile apps, open-source projects and cloud services, with the questions that decide each case.">
+  <meta property="og:image" content="https://cracomply.pages.dev/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("cracomply_v5_theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="stylesheet" href="/pages.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <a class="brand" href="../index.html">CRAComply<span>EU 2024/2847</span></a>
-      <nav class="nav">
-        <a href="../index.html#scanner">Free SBOM Scanner</a>
-        <a href="../index.html#classifier">CRA Classifier</a>
-        <a href="../index.html#kev-tracker">Art. 14 KEV Tracker</a>
-        <a class="btn btn-sm btn-primary" href="../index.html#pro-kit">Pro Kit — €39</a>
+  <a class="skip" href="#content">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.5 8.6v6.1c0 5.6-3.9 9.6-9.5 11.5-5.6-1.9-9.5-5.9-9.5-11.5V6.3L14 2.6l5.1 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M9.6 13.6l3.5 3.5L24 5.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CRA</b>Comply</span></a>
+      <nav>
+        <a href="/#scanner">Scanner</a>
+        <a href="/guides/#en">Guides</a>
+        <a href="/#pro-kit">Pricing</a>
       </nav>
     </div>
   </header>
-  <main class="container guide-article">
-    <p class="eyebrow">Ecosystem: PHP / JS Plugins · Lockfile: <code>composer.lock / package-lock.json</code> · Catalog: 2026-12-23</p>
-    <h1>EU Cyber Resilience Act (CRA) for WordPress, Shopify &amp; SaaS Plugin Makers (2026–2027)</h1>
-    <p class="lead">Do commercial plugins need EU CRA compliance? Yes — there is no micro-enterprise exemption. Practical CycloneDX 1.6 SBOM &amp; Annex VII preparation workflow.</p>
-    <div class="card">
-      <h2>Actionable CRA Compliance Steps</h2>
-      <ol class="guide-steps"><li>Commercial plugins, themes, and extensions sold to EU customers fall under Regulation (EU) 2024/2847.</li>
-<li>Scan composer.lock and package-lock.json locally with CRAComply to produce your required CycloneDX 1.6 SBOM.</li>
-<li>Publish a SECURITY.md disclosure policy and declare your support period clearly on your product documentation.</li>
-<li>Keep your Article 14 24-hour ENISA reporting playbook ready for any actively exploited vulnerability.</li></ol>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="../index.html#scanner">Run Free Client-Side SBOM Scan</a>
-        <a class="btn btn-outline" href="../index.html#pro-kit">Compare Free vs. Pro Kit (€39)</a>
-        <a class="btn btn-outline" href="https://buy.polar.sh/polar_cl_HVaVOdWroJ53R4YvIbep2XioAocwDIyXGFNAI49lPSZ" target="_blank" rel="noopener noreferrer">Pro Kit Checkout via Polar.sh (€39)</a>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Latest Actively Exploited CVEs (CRA Art. 14 24h ENISA Watchlist)</h2>
-      <p class="muted">Refreshed from CISA KEV (1867 tracked vulnerabilities, catalog 2026.12.23).</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>CVE ID</th><th>Vendor &amp; Product</th><th>Date Added</th></tr></thead>
-          <tbody><tr><td><code>CVE-2026-156442</code></td><td>Quantum — CatDV</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-156441</code></td><td>Quantum — CatDV</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-144980</code></td><td>Six Apart — Movable Type</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-125615</code></td><td>Six Apart — Movable Type</td><td>2026-12-23</td></tr>
-<tr><td><code>CVE-2026-145459</code></td><td>Apple — iOS and iPadOS</td><td>2026-12-22</td></tr></tbody>
-        </table>
-      </div>
-    </div>
-    <div class="card">
-      <h2>Related EU CRA Guides</h2>
-      <ul class="guide-steps"><li><a href="npm-cra-sbom-compliance.html">EU CRA Compliance &amp; CycloneDX SBOM Guide for Node.js / npm Projects (2026–2027)</a></li>
-<li><a href="python-pypi-cra-sbom-compliance.html">EU Cyber Resilience Act (CRA) SBOM &amp; Vulnerability Guide for Python / PyPI Teams</a></li>
-<li><a href="go-rust-php-cra-compliance.html">EU CRA Compliance for Go (go.mod), Rust (Cargo.lock) &amp; PHP (composer.lock)</a></li>
-<li><a href="article-14-enisa-24h-reporting.html">EU CRA Article 14: 24-Hour ENISA Vulnerability Reporting Playbook (Active Since Sept 2026)</a></li></ul>
-    </div>
+  <main id="content" class="wrap doc">
+    <aside><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#quick">Quick answers</a></li><li><a href="#plugins">Plugins and themes</a></li><li><a href="#saas">Shop apps and SaaS</a></li><li><a href="#open-source">Free and open source</a></li><li><a href="#steps">What to do if you are covered</a></li><li><a href="#outside">Selling from outside the Union</a></li><li><a href="#sources">Sources</a></li></ol></nav></aside>
+    <article>
+      <h1>Are plugins, apps and SaaS covered by the CRA?</h1>
+      <p class="lead">How the Regulation applies to WordPress plugins, shop apps, mobile apps, open-source projects and cloud services, with the questions that decide each case.</p>
+      <p class="meta">Revised <time datetime="2026-12-23">23 December 2026</time> <a href="/guides/plugins-apps-saas-cra" hreflang="es" lang="es">Español</a> <a href="/guides/plugins-apps-saas-cra-pflicht" hreflang="de" lang="de">Deutsch</a> <a href="/guides/plugins-applications-saas-cra" hreflang="fr" lang="fr">Français</a> <a href="/guides/plugin-app-saas-cra" hreflang="it" lang="it">Italiano</a> <a href="/guides/plugins-apps-saas-cra-regels" hreflang="nl" lang="nl">Nederlands</a></p>
+<p>The Cyber Resilience Act covers products with digital elements: software and hardware made available on the EU market in the course of a commercial activity, whose use involves a connection to a device or a network. Whether you are inside depends on two questions: is it a product, and is there a commercial activity?</p>
+<h2 id="quick">Quick answers</h2>
+<div class="table" tabindex="0"><table><thead><tr><th>What you offer</th><th>Usually covered?</th></tr></thead><tbody><tr><td>Paid plugin or theme that customers install</td><td>Yes</td></tr><tr><td>Free plugin with a paid version</td><td>Yes, there is a commercial activity</td></tr><tr><td>Free open-source plugin with no monetisation</td><td>No</td></tr><tr><td>Mobile or desktop app that uses your own server</td><td>Yes, and the server part too</td></tr><tr><td>App that runs only on your servers and is used in a browser</td><td>Usually not as a product. NIS2 may apply</td></tr><tr><td>Website for a client</td><td>Usually not</td></tr><tr><td>Plugin written for one client</td><td>Possibly. It depends on how it is supplied</td></tr></tbody></table></div>
+<p>The rest of the guide explains why. In borderline cases, get legal advice.</p>
+<h2 id="plugins">Plugins and themes</h2>
+<p>A WordPress plugin is software supplied to be installed on somebody else's system. If you sell it, you are its manufacturer. This is also true if you distribute it under your name and someone else wrote the code.</p>
+<p>The marketplace where you sell it does not take over your obligations. A review by the store is not a conformity assessment.</p>
+<p>Most plugins are not in the lists of important or critical products, so self-assessment is allowed. There are exceptions: a plugin whose main function is managing passwords, identities or access, or detecting malicious software, may be an important product of class I.</p>
+<h2 id="saas">Shop apps and SaaS</h2>
+<p>An application that runs entirely on your servers and is used through a browser is a service. The recitals of the Regulation refer to NIS2 for cloud services, which mainly concerns medium-sized and large companies.</p>
+<p>This changes if you also deliver something that the customer installs. A theme extension, a connector, a mobile app or an agent are products. The server they depend on is then <strong>remote data processing</strong>: if you designed it, or someone did so under your responsibility, and the product loses one of its functions without it, it belongs to the product and has to meet the requirements (Article 3(2)).</p>
+<p>So a shop app with an embedded script needs a closer look than a pure web dashboard.</p>
+<h2 id="open-source">Free and open source</h2>
+<p>Publishing code does not make you a manufacturer. According to the recitals, these are signs of a commercial activity:</p>
+<ul><li>Charging a price for the software.</li><li>Charging for support beyond what it costs you.</li><li>Using it to monetise another service or platform.</li><li>Requiring personal data for reasons other than security, compatibility or interoperability.</li><li>Accepting donations that exceed the costs, with the intention of making a profit.</li></ul>
+<p>Contributing to a project that somebody else sells does not make you responsible for their product. The company that integrates your component has to carry out its own checks (Article 13(5)).</p>
+<h2 id="steps">What to do if you are covered</h2>
+<ol><li>Publish a contact address for vulnerabilities and a short disclosure policy.</li><li>Generate an <a href="/guides/sbom-generation-by-ecosystem">SBOM</a> for each release. A plugin often contains both PHP and JavaScript libraries, so include both.</li><li>Offer security updates through a secure channel, automatic by default where that makes sense, and separate from new features where technically possible.</li><li>State until when you will provide security updates. The minimum is five years unless the product is expected to be used for less time.</li><li>Prepare to <a href="/guides/article-14-enisa-24h-reporting">report within 24 and 72 hours</a>. This already applies.</li><li>Before 11 December 2027, complete the <a href="/guides/cra-annex-vii-technical-documentation-checklist">technical documentation</a> and the <a href="/guides/cra-annex-v-eu-declaration-of-conformity">declaration</a>.</li></ol>
+<h2 id="outside">Selling from outside the Union</h2>
+<p>The Regulation looks at where the product is made available, not at where you are based. A developer in another country who sells a plugin to customers in the Union is subject to the same obligations.</p>
+<h2 id="sources">Sources</h2>
+<ul><li><a href="https://eur-lex.europa.eu/eli/reg/2024/2847/oj" target="_blank" rel="noopener">Regulation (EU) 2024/2847, Articles 2, 3 and 13, recitals 11, 12, 15 and 18, Annex III</a></li></ul>
+    </article>
+    <section class="next">
+      <h2>Check your own product</h2>
+      <p>The scanner reads your lockfile or SBOM in the browser and lists known and exploited vulnerabilities. It is free and needs no account.</p>
+      <p class="actions"><a class="btn main" href="/#scanner">Open the scanner</a><a class="btn" href="/#pro-kit">See what the Pro Kit adds</a></p>
+      <h2>Related guides</h2>
+      <ul><li><a href="/guides/article-14-enisa-24h-reporting">CRA Article 14: how to report within 24 hours, 72 hours and 14 days</a></li><li><a href="/guides/cra-annex-vii-technical-documentation-checklist">CRA Annex VII checklist: technical documentation for software</a></li><li><a href="/guides/cra-annex-v-eu-declaration-of-conformity">CRA Annex V: how to write the EU declaration of conformity</a></li><li><a href="/guides/eu-cra-deadlines-penalties-2026-2027">CRA dates and fines: what applies now and what applies in December 2027</a></li><li><a href="/guides/#en">All guides</a></li></ul>
+    </section>
   </main>
-  <footer class="footer">
-    <div class="container">
-      <p>CRAComply · EU 2024/2847 · <a href="../index.html#scanner">Back to Scanner</a> · <a href="../feed.xml">RSS Feed</a> · <a href="../sitemap.xml">Sitemap</a></p>
-      <p class="muted small">Technical preparation toolkit — not formal legal counsel; does not certify compliance or submit Art. 14 notifications automatically.</p>
+  <footer class="foot">
+    <div class="wrap">
+      <p>Practical guidance, not legal advice. The text of the Regulation prevails.</p>
+      <nav>
+        <a href="/legal">Legal notice</a>
+        <a href="/privacy">Privacy</a>
+        <a href="https://github.com/cracomply-eu/cracomply" target="_blank" rel="noopener">GitHub</a>
+        <a href="/feed.xml">RSS</a>
+      </nav>
     </div>
   </footer>
 </body>
