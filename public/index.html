@@ -344,7 +344,7 @@
               <div class="pro-block-samples">
                 <button type="button" class="btn btn-secondary btn-sm" id="downloadVexBtn" data-i18n="btn_dl_vex">OpenVEX Preview (Pro)</button>
                 <button type="button" class="btn btn-secondary btn-sm" id="downloadCsvBtn">CSV Preview (Pro)</button>
-                <button type="button" class="btn btn-secondary btn-sm" id="printReportBtn" data-i18n="btn_dl_pdf">Sample PDF (Pro)</button>
+                <a class="btn btn-secondary btn-sm" id="printReportBtn" href="samples/cracomply-kit-sample-en.pdf" data-lang-href="samples/cracomply-kit-sample-{lc}.pdf" target="_blank" rel="noopener" data-i18n="btn_dl_pdf">Sample PDF (Pro)</a>
               </div>
               <div id="freeProPreviewBox" class="hidden" tabindex="-1"></div>
             </div>
@@ -450,7 +450,7 @@
           <p class="muted small">This is the PDF report the Pro Kit (€39) produces. The kit also creates, offline, a Word file (.docx) with Annexes VII and V and an Excel file (.xlsx) with 4 sheets.</p>
           <div id="repContextPreview" class="rep-ctx-card"></div>
           <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.75rem">
-            <button type="button" class="btn btn-white btn-sm" id="generateBoardReportBtn" data-i18n="btn_sample_pdf">Open the sample PDF (fictional data)</button>
+            <a class="btn btn-white btn-sm" id="generateBoardReportBtn" href="samples/cracomply-kit-sample-en.pdf" data-lang-href="samples/cracomply-kit-sample-{lc}.pdf" target="_blank" rel="noopener" data-i18n="btn_sample_pdf">Open the sample PDF (fictional data)</a>
             <a class="btn btn-secondary btn-sm" href="#pro-kit" data-goto-view="view-pricing" data-i18n="btn_buy_pro">Buy Pro Kit — €39</a>
           </div>
         </div>
@@ -787,7 +787,7 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div class="muted small">
-        <strong>CRAComply</strong>. <span data-i18n="footer_note">Tool for Regulation (EU) 2024/2847. No cookies. Files are read in your browser. Not legal advice.</span>
+        <strong>CRAComply.</strong> <span data-i18n="footer_note">Tool for Regulation (EU) 2024/2847. No cookies. Files are read in your browser. Not legal advice.</span>
       </div>
       <div class="footer-links">
         <a href="/guides/" data-lang-href="/guides/#{lc}">Guides</a>
@@ -810,9 +810,9 @@
   <script src="i18n-assistant.js?v=a239f507"></script>
   <script src="assistant-kb.js?v=f4096bc2"></script>
   <script src="v5-workspace.js?v=ccfe9598"></script>
-  <script src="app.js?v=7e55b55d"></script>
+  <script src="app.js?v=8cff3dd7"></script>
   <script src="charts.js?v=0a6aec3d"></script>
   <script src="ui-v6.js?v=af1b3d29"></script>
-  <script src="i18n-extra.js?v=5fc81eaa"></script>
+  <script src="i18n-extra.js?v=e76b47a6"></script>
 </body>
 </html>

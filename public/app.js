@@ -950,9 +950,8 @@
     }
     renderKevStats();
     const msgs = document.getElementById("assistantMessages");
-    if (msgs && msgs.children && msgs.children.length <= 1) {
-      msgs.innerHTML = `<div class="msg bot">${escapeHtml(t("ast_welcome"))}</div>`;
-    }
+    const hello = msgs && msgs.querySelector(".ast-welcome");
+    if (hello) hello.textContent = t("ast_welcome");
   }
 
   function escapeHtml(s) {
@@ -6296,7 +6295,7 @@ yapf yarl zipp zstandard".split(" "),
     const msgs = document.getElementById("assistantMessages");
     const brain = window.CRACOMPLY_ASSISTANT;
     if (!fab || !panel || !form || !msgs || !brain) return;
-    msgs.innerHTML = `<div class="msg bot">${escapeHtml(t("ast_welcome"))}</div>`;
+    msgs.innerHTML = `<div class="msg bot ast-welcome">${escapeHtml(t("ast_welcome"))}</div>`;
     fab.setAttribute("aria-expanded", "false");
     fab.setAttribute("aria-controls", "assistantPanel");
 
@@ -6498,10 +6497,6 @@ yapf yarl zipp zstandard".split(" "),
   // First pages of the Word file the Kit exports for its fictional example.
   window.CRACOMPLY_SAMPLE_URL = () => `samples/cracomply-kit-sample-${currentLang}.pdf`;
 
-  function openFreeSamplePdfPreview() {
-    if (!window.open(window.CRACOMPLY_SAMPLE_URL(), "_blank")) window.location.href = window.CRACOMPLY_SAMPLE_URL();
-  }
-
   function init() {
     updateCountdown();
     try {
@@ -6527,7 +6522,14 @@ yapf yarl zipp zstandard".split(" "),
     const checkoutBtn = document.getElementById("checkoutBtn");
     if (checkoutBtn) checkoutBtn.href = CHECKOUT_URL;
 
-    document.getElementById("langSelect").addEventListener("change", (e) => applyLang(e.target.value));
+    document.getElementById("langSelect").addEventListener("change", (e) => {
+      applyLang(e.target.value);
+      try { // reloading or sharing the address keeps the language chosen here
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", currentLang);
+        window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+      } catch (_) {}
+    });
     document.getElementById("kevSearch").addEventListener("input", renderKevTable);
     document.getElementById("kevRansomOnly").addEventListener("change", renderKevTable);
     document.getElementById("prodType").addEventListener("change", updateClassifier);
@@ -6976,8 +6978,6 @@ yapf yarl zipp zstandard".split(" "),
       showFreeProPreviewBox(ut("pvCsv"), preview, showCsvPreview);
     };
     document.getElementById("downloadCsvBtn")?.addEventListener("click", showCsvPreview);
-    document.getElementById("printReportBtn").addEventListener("click", openFreeSamplePdfPreview);
-    document.getElementById("generateBoardReportBtn")?.addEventListener("click", openFreeSamplePdfPreview);
 
     const copyBtn = document.getElementById("copyFixCmdBtn");
     if (copyBtn) {

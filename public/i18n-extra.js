@@ -228,7 +228,7 @@
   function init() {
     apply();
     var sel = document.getElementById("langSelect");
-    if (sel) sel.addEventListener("change", function () { setTimeout(apply, 80); });
+    if (sel) sel.addEventListener("change", function () { setTimeout(apply, 0); });
     if (window.MutationObserver) new MutationObserver(schedule).observe(document.body, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ATTRS });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
