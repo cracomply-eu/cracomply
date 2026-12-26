@@ -7012,6 +7012,11 @@ yapf yarl zipp zstandard".split(" "),
     const ghBtn = document.getElementById("ghScanBtn");
     const ghInput = document.getElementById("ghRepoInput");
     if (ghBtn && ghInput) {
+      ghInput.addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" || e.isComposing) return;
+        e.preventDefault();
+        ghBtn.click();
+      });
       const scanRepo = async () => {
         if (scanInFlight) return;
         // Pin project, version, and privacy mode BEFORE any await
