@@ -1,7 +1,7 @@
 ---
 title: Confidentialité
 description: Ce qui reste dans votre navigateur, les services interrogés pendant une analyse et la mesure des visites.
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 CRAComply n'a ni comptes, ni publicité, ni cookies propres. Vos fichiers sont lus dans votre navigateur et ne sont pas envoyés vers un serveur de CRAComply. Si vous cliquez sur « Regarder dans mon code », les fichiers de code du dossier choisi y sont lus aussi, sans être envoyés ni enregistrés. Le responsable du traitement est l'éditeur indiqué dans les [mentions légales](/legal-fr).
 
@@ -36,7 +36,7 @@ Lors du paiement, le vendeur est Polar Software, Inc., qui agit comme revendeur.
 
 ## Si vous nous écrivez {#messages}
 
-Si vous envoyez un e-mail, votre adresse et vos informations servent uniquement à vous répondre. La base légale est l'intérêt légitime à traiter votre message ou, s'il concerne un achat, le contrat (article 6, paragraphe 1, points f et b, du RGPD). N'envoyez pas de mots de passe, de clés d'accès ni de détails de vulnérabilités par e-mail. Vos données ne sont pas vendues et ne servent ni à la publicité ni à des décisions automatisées à votre sujet.
+Si vous envoyez un e-mail, votre adresse et vos informations servent uniquement à vous répondre. La base légale est l'intérêt légitime à traiter votre message ou, s'il concerne un achat, le contrat (article 6, paragraphe 1, points f et b, du RGPD). La boîte aux lettres est hébergée par Proton AG en Suisse, un pays dont la Commission européenne reconnaît la protection des données comme adéquate. N'envoyez pas de mots de passe, de clés d'accès ni de détails de vulnérabilités par e-mail. Vos données ne sont pas vendues et ne servent ni à la publicité ni à des décisions automatisées à votre sujet.
 
 ## Durée de conservation des données {#retention}
 

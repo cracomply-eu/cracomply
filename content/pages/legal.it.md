@@ -1,7 +1,7 @@
 ---
 title: Note legali e condizioni
 description: Chi gestisce CRAComply, come contattarci e a quali condizioni si usano lo strumento gratuito e il Kit Pro.
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 ## Titolare del sito {#owner}
 
@@ -21,7 +21,7 @@ Il sito può non essere disponibile in alcuni momenti. Conserva le tue copie di 
 
 ## Kit Pro {#pro-kit}
 
-- **Prezzo:** 39 €, un solo pagamento per azienda. Non c'è abbonamento.
+- **Prezzo:** 39 €, IVA inclusa nell'UE, un solo pagamento per azienda. Non c'è abbonamento. Fuori dall'UE, la pagina di pagamento mostra le eventuali imposte prima di pagare.
 - **Licenza:** una persona giuridica, per tutti i propri prodotti. Agenzie e società di consulenza hanno bisogno di una licenza per ogni azienda cliente.
 - **Aggiornamenti:** il prezzo copre la versione che scarichi. Le versioni future e un tempo di risposta garantito non sono inclusi.
 - **Pagamento e rimborsi:** Polar Software, Inc. (Polar.sh) vende il kit come rivenditore e gestisce pagamento, IVA, fattura e download. I rimborsi seguono le sue condizioni e i diritti previsti dalla legge.

@@ -1,7 +1,7 @@
 ---
 title: Datenschutz
 description: Was in Ihrem Browser bleibt, welche Dienste beim Scannen eine Anfrage erhalten und wie Besuche gezählt werden.
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 CRAComply hat keine Konten, keine Werbung und keine eigenen Cookies. Ihre Dateien werden in Ihrem Browser gelesen und nicht auf einen Server von CRAComply hochgeladen. Wenn Sie auf „In meinem Code nachsehen“ klicken, werden dort auch die Codedateien des gewählten Ordners gelesen, aber weder gesendet noch gespeichert. Verantwortlich ist der im [Impressum](/legal-de) genannte Anbieter.
 
@@ -36,7 +36,7 @@ Verkäufer im Bezahlvorgang ist Polar Software, Inc. als Wiederverkäufer. Recht
 
 ## Wenn Sie uns schreiben {#messages}
 
-Wenn Sie eine E-Mail senden, werden Ihre Adresse und Ihre Angaben nur für die Antwort genutzt. Rechtsgrundlage ist das berechtigte Interesse, Ihre Nachricht zu bearbeiten, oder bei Fragen zu einem Kauf der Vertrag (Artikel 6 Absatz 1 Buchstaben f und b DSGVO). Senden Sie keine Passwörter, Zugangsschlüssel oder Einzelheiten zu Schwachstellen per E-Mail. Ihre Daten werden nicht verkauft und weder für Werbung noch für automatisierte Entscheidungen über Sie genutzt.
+Wenn Sie eine E-Mail senden, werden Ihre Adresse und Ihre Angaben nur für die Antwort genutzt. Rechtsgrundlage ist das berechtigte Interesse, Ihre Nachricht zu bearbeiten, oder bei Fragen zu einem Kauf der Vertrag (Artikel 6 Absatz 1 Buchstaben f und b DSGVO). Das Postfach liegt bei der Proton AG in der Schweiz, deren Datenschutz die Europäische Kommission als angemessen anerkennt. Senden Sie keine Passwörter, Zugangsschlüssel oder Einzelheiten zu Schwachstellen per E-Mail. Ihre Daten werden nicht verkauft und weder für Werbung noch für automatisierte Entscheidungen über Sie genutzt.
 
 ## Wie lange Daten gespeichert werden {#retention}
 

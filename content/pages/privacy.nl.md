@@ -1,7 +1,7 @@
 ---
 title: Privacy
 description: Wat in je browser blijft, welke diensten een verzoek krijgen bij een scan en hoe bezoeken worden geteld.
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 CRAComply heeft geen accounts, geen reclame en geen eigen cookies. Je bestanden worden in je browser gelezen en niet naar een server van CRAComply geüpload. Als je op “In mijn code kijken” klikt, worden daar ook de codebestanden van de gekozen map gelezen; ze worden niet verstuurd en niet bewaard. De verwerkingsverantwoordelijke is de aanbieder in de [juridische informatie](/legal-nl).
 
@@ -36,7 +36,7 @@ In het betaalproces is Polar Software, Inc. de verkoper, als wederverkoper. De r
 
 ## Als je ons schrijft {#messages}
 
-Als je een e-mail stuurt, gebruiken we je adres en wat je vertelt alleen om je te antwoorden. De rechtsgrond is het gerechtvaardigde belang om je bericht te behandelen of, als het over een aankoop gaat, de overeenkomst (artikel 6, lid 1, onder f en b, AVG). Stuur geen wachtwoorden, toegangssleutels of details van kwetsbaarheden per e-mail. Je gegevens worden niet verkocht en niet gebruikt voor reclame of geautomatiseerde besluiten over jou.
+Als je een e-mail stuurt, gebruiken we je adres en wat je vertelt alleen om je te antwoorden. De rechtsgrond is het gerechtvaardigde belang om je bericht te behandelen of, als het over een aankoop gaat, de overeenkomst (artikel 6, lid 1, onder f en b, AVG). De mailbox staat bij Proton AG in Zwitserland, een land waarvan de Europese Commissie de gegevensbescherming als passend erkent. Stuur geen wachtwoorden, toegangssleutels of details van kwetsbaarheden per e-mail. Je gegevens worden niet verkocht en niet gebruikt voor reclame of geautomatiseerde besluiten over jou.
 
 ## Hoelang gegevens worden bewaard {#retention}
 

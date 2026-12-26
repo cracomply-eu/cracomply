@@ -1,7 +1,7 @@
 ---
 title: Privacy
 description: What stays in your browser, which services receive a request when you scan, and how visits are measured.
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 CRAComply has no accounts, no advertising and no cookies of its own. Your files are read in your browser and are not uploaded to a CRAComply server. If you press “Look in my code”, the code files of the folder you choose are read there too, and they are neither sent nor stored. The owner named in the [legal notice](/legal) is the controller for the data described here.
 
@@ -36,7 +36,7 @@ The seller in the payment process is Polar Software, Inc., which acts as reselle
 
 ## If you write to us {#messages}
 
-If you send an email, your address and what you tell us are used only to answer you. The legal basis is the legitimate interest in dealing with your message or, if it concerns a purchase, the contract (Article 6(1)(f) and (b) GDPR). Do not send passwords, access keys or details of vulnerabilities by email. Your data is not sold, not used for advertising and not used for automated decisions about you.
+If you send an email, your address and what you tell us are used only to answer you. The legal basis is the legitimate interest in dealing with your message or, if it concerns a purchase, the contract (Article 6(1)(f) and (b) GDPR). The mailbox is hosted by Proton AG in Switzerland, a country whose data protection the European Commission recognises as adequate. Do not send passwords, access keys or details of vulnerabilities by email. Your data is not sold, not used for advertising and not used for automated decisions about you.
 
 ## How long data is kept {#retention}
 

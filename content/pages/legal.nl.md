@@ -1,7 +1,7 @@
 ---
 title: Juridische informatie en voorwaarden
 description: Wie CRAComply beheert, hoe je contact opneemt en welke voorwaarden gelden voor de gratis tool en de Pro Kit.
-updated: 2026-12-23
+updated: 2026-12-26
 ---
 ## Aanbieder {#owner}
 
@@ -21,7 +21,7 @@ De site kan soms onbereikbaar zijn. Bewaar zelf kopieën van wat belangrijk is: 
 
 ## Pro Kit {#pro-kit}
 
-- **Prijs:** € 39, één betaling per bedrijf. Er is geen abonnement.
+- **Prijs:** € 39, inclusief btw in de EU, één betaling per bedrijf. Er is geen abonnement. Buiten de EU toont de betaalpagina eventuele belastingen voordat je betaalt.
 - **Licentie:** één rechtspersoon, voor al zijn eigen producten. Bureaus en adviesbedrijven hebben per klantbedrijf een licentie nodig.
 - **Updates:** de prijs geldt voor de versie die je downloadt. Toekomstige versies en een gegarandeerde reactietijd zijn niet inbegrepen.
 - **Betaling en terugbetaling:** Polar Software, Inc. (Polar.sh) verkoopt de kit als wederverkoper en regelt de betaling, de btw, de factuur en de download. Voor terugbetalingen gelten de voorwaarden van Polar.sh en je wettelijke rechten.

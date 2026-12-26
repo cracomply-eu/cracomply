@@ -1,7 +1,7 @@
 ---
 title: Privacy
 description: Che cosa resta nel browser, quali servizi ricevono una richiesta durante la scansione e come si contano le visite.
-updated: 2026-12-24
+updated: 2026-12-26
 ---
 CRAComply non ha account, pubblicità né cookie propri. I tuoi file vengono letti nel browser e non sono caricati su un server di CRAComply. Se premi “Guarda nel mio codice”, vi vengono letti anche i file di codice della cartella scelta, senza essere inviati né salvati. Il titolare del trattamento è quello indicato nelle [note legali](/legal-it).
 
@@ -36,7 +36,7 @@ Nel processo di pagamento il venditore è Polar Software, Inc., che agisce come 
 
 ## Se ci scrivi {#messages}
 
-Se invii un'e-mail, il tuo indirizzo e ciò che racconti servono solo per risponderti. La base giuridica è il legittimo interesse a gestire il tuo messaggio o, se riguarda un acquisto, il contratto (articolo 6, paragrafo 1, lettere f e b, del GDPR). Non inviare password, chiavi di accesso o dettagli di vulnerabilità per e-mail. I tuoi dati non vengono venduti né usati per pubblicità o per decisioni automatizzate su di te.
+Se invii un'e-mail, il tuo indirizzo e ciò che racconti servono solo per risponderti. La base giuridica è il legittimo interesse a gestire il tuo messaggio o, se riguarda un acquisto, il contratto (articolo 6, paragrafo 1, lettere f e b, del GDPR). La casella è ospitata da Proton AG in Svizzera, un paese la cui protezione dei dati è riconosciuta come adeguata dalla Commissione europea. Non inviare password, chiavi di accesso o dettagli di vulnerabilità per e-mail. I tuoi dati non vengono venduti né usati per pubblicità o per decisioni automatizzate su di te.
 
 ## Per quanto tempo si conservano i dati {#retention}
 
