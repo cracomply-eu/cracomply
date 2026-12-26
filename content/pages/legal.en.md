@@ -22,7 +22,7 @@ The site may be unavailable at times. Keep your own copies of anything important
 ## Pro Kit {#pro-kit}
 
 - **Price:** €39, VAT included in the EU, paid once per company. There is no subscription. Outside the EU, the checkout shows any tax before you pay.
-- **Licence:** one legal entity, for all of its own products. Agencies and consultancies need one licence for each client company.
+- **Licence:** one company (one legal entity) or one self-employed professional, for all of their own products. Agencies and consultancies need one licence for each client company.
 - **Updates:** the price covers the version you download. Future versions and a guaranteed response time are not included.
 - **Payment and refunds:** Polar Software, Inc. (Polar.sh) sells the kit as reseller and handles payment, VAT, the invoice and the download. Refunds follow its terms and your statutory rights.
 

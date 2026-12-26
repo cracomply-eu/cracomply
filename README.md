@@ -6,7 +6,7 @@ Free browser tool that helps small software companies prepare for the EU Cyber R
 
 ![CRAComply](public/og.png)
 
-Current version: `v5.25`. Available in English, Spanish, German, French, Italian and Dutch.
+Current version: `v5.26`. Available in English, Spanish, German, French, Italian and Dutch.
 
 ## What it does
 

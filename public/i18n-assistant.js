@@ -63,7 +63,7 @@
     f5: "Exploited vulnerabilities (CISA KEV), CRA classification, checklist and a draft for the ENISA portal",
     btn_use_free: "Open the scanner",
     card_pro_t: "Pro Kit: CRA documentation",
-    price_once: "one-time (+ VAT)",
+    price_once: "one-time, VAT included in the EU",
     p1: "One offline form that fills in Annex VII, Annex V, SECURITY.md and OpenVEX",
     p2: "Editable Word (.docx) and Excel (.xlsx, 4 sheets) in 6 languages",
     p3: "Article 14 reporting guide: 24 h, 72 h and final report",
@@ -174,7 +174,7 @@
     f5: "Vulnerabilidades explotadas (CISA KEV), clasificación CRA, lista de comprobación y un borrador para el portal de ENISA",
     btn_use_free: "Abrir el escáner",
     card_pro_t: "Kit Pro: documentación CRA",
-    price_once: "pago único (+ IVA)",
+    price_once: "pago único, IVA incluido en la UE",
     p1: "Un formulario offline que rellena el Anexo VII, el Anexo V, SECURITY.md y OpenVEX",
     p2: "Word (.docx) y Excel (.xlsx, 4 hojas) editables en 6 idiomas",
     p3: "Guía de notificación del Artículo 14: 24 h, 72 h e informe final",
@@ -285,7 +285,7 @@
     f5: "Ausgenutzte Schwachstellen (CISA KEV), CRA-Einstufung, Checkliste und ein Entwurf für das ENISA-Portal",
     btn_use_free: "Scanner öffnen",
     card_pro_t: "Pro Kit: CRA-Dokumentation",
-    price_once: "einmalig (+ MwSt)",
+    price_once: "einmalig, inkl. MwSt. in der EU",
     p1: "Ein Offline-Formular, das Anhang VII, Anhang V, SECURITY.md und OpenVEX ausfüllt",
     p2: "Bearbeitbares Word (.docx) und Excel (.xlsx, 4 Blätter) in 6 Sprachen",
     p3: "Leitfaden zur Meldung nach Artikel 14: 24 h, 72 h und Abschlussbericht",
@@ -396,7 +396,7 @@
     f5: "Vulnérabilités exploitées (CISA KEV), classification CRA, liste de contrôle et un brouillon pour le portail de l'ENISA",
     btn_use_free: "Ouvrir le scanner",
     card_pro_t: "Kit Pro : documentation CRA",
-    price_once: "paiement unique (+ TVA)",
+    price_once: "paiement unique, TVA comprise dans l'UE",
     p1: "Un formulaire hors ligne qui remplit l'Annexe VII, l'Annexe V, SECURITY.md et OpenVEX",
     p2: "Word (.docx) et Excel (.xlsx, 4 feuilles) modifiables en 6 langues",
     p3: "Guide de notification de l'Article 14 : 24 h, 72 h et rapport final",
@@ -507,7 +507,7 @@
     f5: "Vulnerabilità sfruttate (CISA KEV), classificazione CRA, checklist e una bozza per il portale dell'ENISA",
     btn_use_free: "Apri lo scanner",
     card_pro_t: "Kit Pro: documentazione CRA",
-    price_once: "una tantum (+ IVA)",
+    price_once: "una tantum, IVA inclusa nell'UE",
     p1: "Un modulo offline che compila Allegato VII, Allegato V, SECURITY.md e OpenVEX",
     p2: "Word (.docx) ed Excel (.xlsx, 4 fogli) modificabili in 6 lingue",
     p3: "Guida alla notifica dell'Articolo 14: 24 h, 72 h e relazione finale",
@@ -618,7 +618,7 @@
     f5: "Uitgebuite kwetsbaarheden (CISA KEV), CRA-classificatie, checklist en een concept voor het ENISA-portaal",
     btn_use_free: "Scanner openen",
     card_pro_t: "Pro Kit: CRA-documentatie",
-    price_once: "eenmalig (+ BTW)",
+    price_once: "eenmalig, inclusief btw in de EU",
     p1: "Eén offline formulier dat Bijlage VII, Bijlage V, SECURITY.md en OpenVEX invult",
     p2: "Bewerkbare Word- (.docx) en Excel-bestanden (.xlsx, 4 bladen) in 6 talen",
     p3: "Gids voor meldingen volgens Artikel 14: 24 u, 72 u en eindverslag",
@@ -935,7 +935,7 @@ window.CRACOMPLY_ASSISTANT_KB = [
     "cmp_pro_bundle": "Included",
     "cmp_free_tier": "Free, in the browser",
     "cmp_pro_bill": "€39 once, ZIP download from Polar.sh",
-    "pricing_terms_body": "One legal entity, for all of its own products. Agencies and consultancies need one licence for each client company."
+    "pricing_terms_body": "One company or one self-employed professional, for all of their own products. Agencies and consultancies need one licence for each client company."
   },
   "es": {
     "buy_title": "Antes de comprar",
@@ -984,7 +984,7 @@ window.CRACOMPLY_ASSISTANT_KB = [
     "cmp_pro_bundle": "Incluido",
     "cmp_free_tier": "Gratis, en el navegador",
     "cmp_pro_bill": "39\u00a0€ una vez, descarga ZIP desde Polar.sh",
-    "pricing_terms_body": "Una entidad jurídica, para todos sus propios productos. Las agencias y consultoras necesitan una licencia por cada empresa cliente."
+    "pricing_terms_body": "Una empresa o un profesional autónomo, para todos sus propios productos. Las agencias y consultoras necesitan una licencia por cada empresa cliente."
   },
   "de": {
     "buy_title": "Vor dem Kauf",
@@ -1033,7 +1033,7 @@ window.CRACOMPLY_ASSISTANT_KB = [
     "cmp_pro_bundle": "Enthalten",
     "cmp_free_tier": "Kostenlos, im Browser",
     "cmp_pro_bill": "39\u00a0€ einmalig, ZIP-Download über Polar.sh",
-    "pricing_terms_body": "Eine juristische Person, für alle eigenen Produkte. Agenturen und Beratungen benötigen eine Lizenz je Kundenunternehmen."
+    "pricing_terms_body": "Ein Unternehmen oder eine selbstständig tätige Person, für alle eigenen Produkte. Agenturen und Beratungen benötigen eine Lizenz je Kundenunternehmen."
   },
   "fr": {
     "buy_title": "Avant d'acheter",
@@ -1082,7 +1082,7 @@ window.CRACOMPLY_ASSISTANT_KB = [
     "cmp_pro_bundle": "Inclus",
     "cmp_free_tier": "Gratuit, dans le navigateur",
     "cmp_pro_bill": "39\u00a0€ une fois, téléchargement ZIP sur Polar.sh",
-    "pricing_terms_body": "Une entité juridique, pour tous ses propres produits. Les agences et cabinets de conseil ont besoin d'une licence par entreprise cliente."
+    "pricing_terms_body": "Une entreprise ou un professionnel indépendant, pour tous ses propres produits. Les agences et cabinets de conseil ont besoin d'une licence par entreprise cliente."
   },
   "it": {
     "buy_title": "Prima di acquistare",
@@ -1131,7 +1131,7 @@ window.CRACOMPLY_ASSISTANT_KB = [
     "cmp_pro_bundle": "Incluso",
     "cmp_free_tier": "Gratis, nel browser",
     "cmp_pro_bill": "39\u00a0€ una volta, download ZIP da Polar.sh",
-    "pricing_terms_body": "Una persona giuridica, per tutti i propri prodotti. Agenzie e consulenti hanno bisogno di una licenza per ogni azienda cliente."
+    "pricing_terms_body": "Un'azienda o un lavoratore autonomo, per tutti i propri prodotti. Agenzie e consulenti hanno bisogno di una licenza per ogni azienda cliente."
   },
   "nl": {
     "buy_title": "Voordat u koopt",
@@ -1180,7 +1180,7 @@ window.CRACOMPLY_ASSISTANT_KB = [
     "cmp_pro_bundle": "Inbegrepen",
     "cmp_free_tier": "Gratis, in de browser",
     "cmp_pro_bill": "€ 39 eenmalig, ZIP-download via Polar.sh",
-    "pricing_terms_body": "Eén rechtspersoon, voor al haar eigen producten. Bureaus en adviseurs hebben per klantbedrijf een licentie nodig."
+    "pricing_terms_body": "Eén bedrijf of één zelfstandige, voor alle eigen producten. Bureaus en adviseurs hebben per klantbedrijf een licentie nodig."
   }
 };
   Object.keys(O).forEach(function (l) {

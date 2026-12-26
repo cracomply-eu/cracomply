@@ -2568,7 +2568,7 @@
     ].join("\n");
   }
 
-  const APP_VERSION = "5.25";
+  const APP_VERSION = "5.26";
 
   const LICENSE_EXPRESSION = /^\(*[\w.+:-]+\)*(?: (?:AND|OR|WITH) \(*[\w.+:-]+\)*)*$/;
 

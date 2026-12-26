@@ -22,7 +22,7 @@ El sitio puede no estar disponible en algún momento. Guarda tus propias copias 
 ## Kit Pro {#pro-kit}
 
 - **Precio:** 39 €, IVA incluido en la UE, un único pago por empresa. No hay suscripción. Fuera de la UE, la página de pago muestra los impuestos antes de pagar.
-- **Licencia:** una entidad jurídica, para todos sus productos propios. Las agencias y consultoras necesitan una licencia por cada empresa cliente.
+- **Licencia:** una empresa (una sola entidad jurídica) o un profesional autónomo, para todos sus productos propios. Las agencias y consultoras necesitan una licencia por cada empresa cliente.
 - **Actualizaciones:** el precio cubre la versión que descargas. No incluye versiones futuras ni un tiempo de respuesta garantizado.
 - **Pago y reembolsos:** Polar Software, Inc. (Polar.sh) vende el kit como revendedor y gestiona el pago, el IVA, la factura y la descarga. Los reembolsos siguen sus condiciones y los derechos que te reconoce la ley.
 

@@ -10,7 +10,7 @@ Include the steps to reproduce the problem, the file or page affected and what y
 
 | Version | Security fixes |
 |---|---|
-| `v5.25`, the one on the live site | Yes |
+| `v5.26`, the one on the live site | Yes |
 | Earlier versions | No |
 
 ## What the tool does with your data

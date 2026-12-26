@@ -2,6 +2,12 @@
 
 All notable changes to the public CRAComply web application are documented in this file.
 
+## [5.26] — 2026-12-26
+
+### Changed
+- The Pro Kit licence says that it covers one company or one self-employed professional, in six languages.
+- The price card and the legal notice say that VAT is included in the EU, and the privacy policy names the email provider.
+
 ## [5.25] — 2026-12-23
 
 ### Added
