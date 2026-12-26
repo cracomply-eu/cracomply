@@ -1,0 +1,41 @@
+name: Search engine notice
+
+on:
+  schedule:
+    - cron: '45 7 * * *' # every day at 07:45 UTC, after the daily data job
+  workflow_dispatch:
+    inputs:
+      since:
+        description: 'Report every page changed since this day (YYYY-MM-DD)'
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+
+      - name: Name the pages that changed
+        env:
+          SINCE: ${{ inputs.since }}
+        run: |
+          if [ -n "$SINCE" ]; then
+            python -B scripts/notify_indexnow.py --since "$SINCE"
+          else
+            python -B scripts/notify_indexnow.py
+          fi

@@ -9,6 +9,7 @@ This page is for whoever looks after CRAComply. No AI service, paid subscription
 | `.github/workflows/daily-update.yml` | Every day | Downloads the CISA KEV list, rebuilds the pages that use it, runs the tests and publishes | The run fails: GitHub emails the owner |
 | `.github/workflows/weekly-report.yml` | Mondays | Checks the age of the data, the sitemap, the feed and the internal links | The run fails and names the problem |
 | `.github/workflows/law-watch.yml` | Mondays | Asks the EU Publications Office for new acts that amend, correct or build on the Regulation | It opens an issue that lists what to review |
+| `.github/workflows/indexnow.yml` | Every day | Tells Bing and the other IndexNow search engines which pages changed the day before | The run fails: the notice was refused. Run it by hand with the date of the last change |
 | `.github/dependabot.yml` | Monthly | Proposes newer versions of the actions these jobs use | It opens a pull request for you to accept |
 
 The scanner itself asks OSV.dev, CISA data and FIRST from each visitor's browser, so new vulnerabilities appear without any update here.
