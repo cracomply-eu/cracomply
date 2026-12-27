@@ -34,7 +34,7 @@ class TestPublicDistribution(unittest.TestCase):
         # Guides present, clean UTF-8, valid links, and zero orphan guides from index.html
         idx_html = (PUBLIC / "index.html").read_text(encoding="utf-8")
         guides = sorted(g for g in (PUBLIC / "guides").glob("*.html") if g.name != "index.html")
-        self.assertEqual(len(guides), 47)
+        self.assertEqual(len(guides), 59)
         for g in guides:
             self.assertIn(f'href="guides/{g.stem}"', idx_html, f"Orphan guide not linked from index.html: {g.name}")
             txt = g.read_text(encoding="utf-8")

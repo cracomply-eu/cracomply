@@ -17,6 +17,8 @@ The scanner, the SBOM export, the product classifier, the Annex I checklist and 
 - [How to generate an SBOM for the CRA, by language](https://cracomply.pages.dev/guides/sbom-generation-by-ecosystem): Commands for JavaScript, Python, Java, .NET, Go, Rust, PHP, Ruby and containers, plus what the Regulation asks for and how to choose the format.
 - [OpenVEX: how to record that a vulnerability does not affect your product](https://cracomply.pages.dev/guides/openvex-eu-cra-vulnerability-evidence): The four statuses, the five accepted justifications, a complete example and how VEX fits with the obligations of the CRA.
 - [Are plugins, apps and SaaS covered by the CRA?](https://cracomply.pages.dev/guides/wordpress-shopify-plugin-cra-compliance): How the Regulation applies to WordPress plugins, shop apps, mobile apps, open-source projects and cloud services, with the questions that decide each case.
+- [Importers, distributors and resellers: what the CRA asks of you](https://cracomply.pages.dev/guides/importers-distributors-resellers-cra): How to tell which role you have, what to check before selling, what to do about a vulnerability and when your own brand makes you the manufacturer.
+- [CRA support period: how long you have to provide security updates](https://cracomply.pages.dev/guides/cra-support-period-security-updates): How to set the support period, when five years is not enough or too much, what to tell buyers and how to handle old versions.
 - [Guides in Spanish, German, French, Italian and Dutch](https://cracomply.pages.dev/guides/)
 
 ## Policies
