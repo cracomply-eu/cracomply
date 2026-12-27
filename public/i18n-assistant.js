@@ -823,12 +823,12 @@ window.CRACOMPLY_ASSISTANT_KB = [
   };
 
   const scopeNote = {
-    en: "It does not certify compliance or replace legal advice. You review and complete every document. The form, the Word and Excel templates, the Article 14 procedure and the glossary come in 6 languages; the command-line tool is in English.",
-    es: "No certifica el cumplimiento ni sustituye el asesoramiento legal. Tú revisas y completas cada documento. El formulario, las plantillas de Word y Excel, el procedimiento del artículo 14 y el glosario están en 6 idiomas; la herramienta de línea de comandos está en inglés.",
-    de: "Es zertifiziert keine Konformität und ersetzt keine Rechtsberatung. Sie prüfen und ergänzen jedes Dokument. Formular, Word- und Excel-Vorlagen, das Verfahren zu Artikel 14 und das Glossar gibt es in 6 Sprachen; das Kommandozeilen-Tool ist auf Englisch.",
-    fr: "Il ne certifie pas la conformité et ne remplace pas un conseil juridique. Vous relisez et complétez chaque document. Le formulaire, les modèles Word et Excel, la procédure de l'article 14 et le glossaire existent en 6 langues ; l'outil en ligne de commande est en anglais.",
-    it: "Non certifica la conformità e non sostituisce una consulenza legale. Ogni documento va rivisto e completato da te. Modulo, modelli Word ed Excel, procedura dell'articolo 14 e glossario sono in 6 lingue; lo strumento da riga di comando è in inglese.",
-    nl: "Het certificeert geen conformiteit en vervangt geen juridisch advies. U controleert en vult elk document aan. Het formulier, de Word- en Excel-sjablonen, de procedure voor artikel 14 en de woordenlijst zijn er in 6 talen; de commandoregeltool is in het Engels.",
+    en: "It does not certify compliance or replace legal advice. You review and complete every document. The form, the Word and Excel templates, the Article 14 procedure and the glossary come in 6 languages; the command-line tool writes its report in the same 6 (its options and help are in English).",
+    es: "No certifica el cumplimiento ni sustituye el asesoramiento legal. Tú revisas y completas cada documento. El formulario, las plantillas de Word y Excel, el procedimiento del artículo 14 y el glosario están en 6 idiomas; la herramienta de línea de comandos escribe su informe en los mismos 6 (sus opciones y su ayuda están en inglés).",
+    de: "Es zertifiziert keine Konformität und ersetzt keine Rechtsberatung. Sie prüfen und ergänzen jedes Dokument. Formular, Word- und Excel-Vorlagen, das Verfahren zu Artikel 14 und das Glossar gibt es in 6 Sprachen; das Kommandozeilen-Tool schreibt seinen Bericht in denselben 6 (Optionen und Hilfe sind auf Englisch).",
+    fr: "Il ne certifie pas la conformité et ne remplace pas un conseil juridique. Vous relisez et complétez chaque document. Le formulaire, les modèles Word et Excel, la procédure de l'article 14 et le glossaire existent en 6 langues ; l'outil en ligne de commande rédige son rapport dans les mêmes 6 (ses options et son aide sont en anglais).",
+    it: "Non certifica la conformità e non sostituisce una consulenza legale. Ogni documento va rivisto e completato da te. Modulo, modelli Word ed Excel, procedura dell'articolo 14 e glossario sono in 6 lingue; lo strumento da riga di comando scrive il rapporto nelle stesse 6 (opzioni e aiuto sono in inglese).",
+    nl: "Het certificeert geen conformiteit en vervangt geen juridisch advies. U controleert en vult elk document aan. Het formulier, de Word- en Excel-sjablonen, de procedure voor artikel 14 en de woordenlijst zijn er in 6 talen; de commandoregeltool schrijft zijn rapport in dezelfde 6 (opties en help zijn in het Engels).",
   };
   if (typeof window !== "undefined" && window.CRACOMPLY_I18N) {
     const v511Extra = {

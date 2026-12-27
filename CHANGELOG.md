@@ -2,6 +2,11 @@
 
 All notable changes to the public CRAComply web application are documented in this file.
 
+## [5.27] — 2026-12-27
+
+### Changed
+- The Pro Kit command-line tool writes its report, its messages and its daily notice in six languages. Its options, its help and its JSON files stay in English.
+
 ## [5.26] — 2026-12-26
 
 ### Changed
