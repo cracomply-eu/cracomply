@@ -6,7 +6,8 @@
     <atom:link href="https://cracomply.pages.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <language>en</language>
     <description>Automated watchlist of actively exploited vulnerabilities relevant to EU Cyber Resilience Act 24-hour ENISA reporting.</description>
-    <lastBuildDate>Wed, 30 Dec 2026 15:51:05 +0000</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 16:00:17 +0000</lastBuildDate>
+    <item><title>[CRA Art. 14 Watch] CVE-2026-160777 — Halo Service Solutions HaloPSA</title><link>https://cracomply.pages.dev/#kev-tracker</link><guid isPermaLink="false">CVE-2026-160777</guid><description>Halo Service Solutions HaloPSA Authentication Bypass Using an Alternate Path or Channel Vulnerability (Added 2026-12-31, Ransomware: Unknown).</description></item>
     <item><title>[CRA Art. 14 Watch] CVE-2026-94182 — PaperCut PaperCut NG/MF</title><link>https://cracomply.pages.dev/#kev-tracker</link><guid isPermaLink="false">CVE-2026-94182</guid><description>PaperCut NG/MF Weak Authentication Vulnerability (Added 2026-12-30, Ransomware: Unknown).</description></item>
     <item><title>[CRA Art. 14 Watch] CVE-2026-160619 — PaperCut MF</title><link>https://cracomply.pages.dev/#kev-tracker</link><guid isPermaLink="false">CVE-2026-160619</guid><description>PaperCut MF Deserialization of Untrusted Data Vulnerability (Added 2026-12-30, Ransomware: Unknown).</description></item>
     <item><title>[CRA Art. 14 Watch] CVE-2026-160618 — PaperCut NG/MF</title><link>https://cracomply.pages.dev/#kev-tracker</link><guid isPermaLink="false">CVE-2026-160618</guid><description>PaperCut MF External Control of File Name or Path Vulnerability (Added 2026-12-30, Ransomware: Unknown).</description></item>
@@ -31,6 +32,5 @@
     <item><title>[CRA Art. 14 Watch] CVE-2026-155117 — Mitel MiCollab</title><link>https://cracomply.pages.dev/#kev-tracker</link><guid isPermaLink="false">CVE-2026-155117</guid><description>Mitel MiCollab Untrusted Search Path Vulnerability (Added 2026-12-18, Ransomware: Unknown).</description></item>
     <item><title>[CRA Art. 14 Watch] CVE-2026-155112 — Mitel MiCollab</title><link>https://cracomply.pages.dev/#kev-tracker</link><guid isPermaLink="false">CVE-2026-155112</guid><description>Mitel MiCollab OS Command Injection Vulnerability (Added 2026-12-18, Ransomware: Unknown).</description></item>
     <item><title>[CRA Art. 14 Watch] CVE-2026-155111 — Mitel MiCollab</title><link>https://cracomply.pages.dev/#kev-tracker</link><guid isPermaLink="false">CVE-2026-155111</guid><description>Mitel MiCollab Initialization of a Resource with an Insecure Default Vulnerability (Added 2026-12-18, Ransomware: Unknown).</description></item>
-    <item><title>[CRA Art. 14 Watch] CVE-2026-152079 — Acronis Acronis Backup</title><link>https://cracomply.pages.dev/#kev-tracker</link><guid isPermaLink="false">CVE-2026-152079</guid><description>Acronis Backup OS Command Injection Vulnerability (Added 2026-12-18, Ransomware: Unknown).</description></item>
   </channel>
 </rss>
