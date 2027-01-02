@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Articolo 14 del CRA: come notificare entro 24 ore, 72 ore e 14 giorni | CRAComply</title>
+  <title>Articolo 14 del CRA: come notificare entro 24 ore, 72 ore e 14 giorni</title>
   <meta name="description" content="Quando parte il termine, che cosa contiene ogni notifica, dove si invia e che cosa dire ai tuoi utenti.">
   <link rel="canonical" href="https://cracomply.pages.dev/guides/articolo-14-notifica-enisa-24-ore-cra">
   <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/guides/article-14-enisa-24h-reporting">
@@ -30,11 +30,11 @@
   <a class="skip" href="#content">Vai al contenuto</a>
   <header class="top">
     <div class="wrap">
-      <a class="brand" href="/?lang=it"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.5 8.6v6.1c0 5.6-3.9 9.6-9.5 11.5-5.6-1.9-9.5-5.9-9.5-11.5V6.3L14 2.6l5.1 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M9.6 13.6l3.5 3.5L24 5.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CRA</b>Comply</span></a>
+      <a class="brand" href="/it/"><svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M23.5 8.6v6.1c0 5.6-3.9 9.6-9.5 11.5-5.6-1.9-9.5-5.9-9.5-11.5V6.3L14 2.6l5.1 1.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path class="tick" d="M9.6 13.6l3.5 3.5L24 5.4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>CRA</b>Comply</span></a>
       <nav>
-        <a href="/?lang=it#scanner">Scanner</a>
+        <a href="/it/#scanner">Scanner</a>
         <a href="/guides/#it">Guide</a>
-        <a href="/?lang=it#pro-kit">Prezzi</a>
+        <a href="/it/#pro-kit">Prezzi</a>
       </nav>
     </div>
   </header>
@@ -48,9 +48,9 @@
 <p>Vale anche per i prodotti venduti prima dell'11 dicembre 2027. Le versioni vecchie ancora in uso restano soggette alla notifica, anche se il resto del regolamento non si applica a loro (articolo 69, paragrafo 3).</p>
 <h2 id="cosa">Che cosa va notificato</h2>
 <p><strong>Una vulnerabilità attivamente sfruttata</strong> è quella per cui ci sono prove affidabili che un malintenzionato l'ha usata in un sistema senza permesso. Un CVE pubblicato non basta, e nemmeno una prova di concetto. Un punteggio CVSS alto non fa partire il termine.</p>
-<p><strong>Un incidente grave</strong> incide, o può incidere, sulla capacità del prodotto di proteggere dati o funzioni sensibili o importanti. Lo è anche un incidente che ha portato, o può portare, all'esecuzione di codice malevolo nel prodotto o nei sistemi dei suoi utenti. Due esempi tipici sono un server di compilazione compromesso e una chiave di firma rubata. Nello strumento gratuito, scegli «Incidente grave» nel <a href="/?lang=it#kev-tracker">calcolatore dell'articolo 14</a>: «È un incidente grave?» esamina i due casi.</p>
+<p><strong>Un incidente grave</strong> incide, o può incidere, sulla capacità del prodotto di proteggere dati o funzioni sensibili o importanti. Lo è anche un incidente che ha portato, o può portare, all'esecuzione di codice malevolo nel prodotto o nei sistemi dei suoi utenti. Due esempi tipici sono un server di compilazione compromesso e una chiave di firma rubata. Nello strumento gratuito, scegli «Incidente grave» nel <a href="/it/#kev-tracker">calcolatore dell'articolo 14</a>: «È un incidente grave?» esamina i due casi.</p>
 <p>Se un componente che distribuisci compare nel catalogo CISA delle vulnerabilità sfruttate, indaga il giorno stesso. Devi ancora stabilire se il tuo prodotto contiene la versione colpita e se la vulnerabilità vi si può sfruttare.</p>
-<p>Gli orientamenti della Commissione di novembre 2026 risolvono il dubbio più comune. La notifica non è obbligatoria quando la vulnerabilità non si può sfruttare nel tuo prodotto, per esempio perché il codice vulnerabile non viene mai raggiunto, né quando non è stata sfruttata nel tuo prodotto. Devi comunque gestirla e avvisare chi mantiene il componente, a meno che non lo sappia già. Lo <a href="/?lang=it#kev-tracker">strumento gratuito</a> ti fa queste domande una alla volta in «Devi notificare?».</p>
+<p>Gli orientamenti della Commissione di novembre 2026 risolvono il dubbio più comune. La notifica non è obbligatoria quando la vulnerabilità non si può sfruttare nel tuo prodotto, per esempio perché il codice vulnerabile non viene mai raggiunto, né quando non è stata sfruttata nel tuo prodotto. Devi comunque gestirla e avvisare chi mantiene il componente, a meno che non lo sappia già. Lo <a href="/it/#kev-tracker">strumento gratuito</a> ti fa queste domande una alla volta in «Devi notificare?».</p>
 <p>Altri due punti degli stessi orientamenti:</p>
 <ul><li>Se prima dell'11 settembre 2026 sapevi già che una vulnerabilità veniva sfruttata, non devi notificarla dopo. Se vieni a sapere dello sfruttamento dopo quella data, devi farlo, anche se la vulnerabilità è vecchia.</li><li>L'obbligo riguarda anche i prodotti venduti prima di dicembre 2027 e continua dopo la fine del periodo di assistenza.</li></ul>
 <h2 id="termini">I tre termini</h2>
@@ -83,7 +83,7 @@
     <section class="next">
       <h2>Controlla il tuo prodotto</h2>
       <p>Lo scanner legge il lockfile o la SBOM nel browser e mostra le vulnerabilità note e sfruttate. È gratuito e non richiede un account.</p>
-      <p class="actions"><a class="btn main" href="/?lang=it#scanner">Apri lo scanner</a><a class="btn" href="/?lang=it#pro-kit">Scopri cosa aggiunge il Kit Pro</a></p>
+      <p class="actions"><a class="btn main" href="/it/#scanner">Apri lo scanner</a><a class="btn" href="/it/#pro-kit">Scopri cosa aggiunge il Kit Pro</a></p>
       <h2>Guide correlate</h2>
       <ul><li><a href="/guides/guida-cra-pmi-software-italia">Cyber Resilience Act: guida per le PMI del software in Italia</a></li><li><a href="/guides/allegato-vii-documentazione-tecnica-cra">Allegato VII del CRA: preparare la documentazione tecnica del software</a></li><li><a href="/guides/allegato-v-dichiarazione-conformita-ue-cra">Allegato V del CRA: come redigere la dichiarazione di conformità UE</a></li><li><a href="/guides/generare-sbom-per-linguaggio-cra">Come generare una SBOM per il CRA nel tuo linguaggio</a></li><li><a href="/guides/#it">Tutte le guide</a></li></ul>
     </section>

@@ -21,7 +21,7 @@ Si vous proposez une application, une extension, un logiciel de bureau ou un app
 | Serveur sans lequel votre application perd une fonction | Oui, comme partie du produit |
 | Projet open source sans activité commerciale | Non |
 
-La plupart des logiciels ne figurent pas dans les listes de produits importants ou critiques (annexes III et IV). Vous pouvez alors évaluer vous-même la conformité. Le [classificateur](/?lang=fr#classifier) donne une première orientation.
+La plupart des logiciels ne figurent pas dans les listes de produits importants ou critiques (annexes III et IV). Vous pouvez alors évaluer vous-même la conformité. Le [classificateur](/fr/#classifier) donne une première orientation.
 
 ## Calendrier {#calendrier}
 

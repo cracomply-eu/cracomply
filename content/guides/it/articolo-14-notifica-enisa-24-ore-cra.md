@@ -14,11 +14,11 @@ Vale anche per i prodotti venduti prima dell'11 dicembre 2027. Le versioni vecch
 
 **Una vulnerabilità attivamente sfruttata** è quella per cui ci sono prove affidabili che un malintenzionato l'ha usata in un sistema senza permesso. Un CVE pubblicato non basta, e nemmeno una prova di concetto. Un punteggio CVSS alto non fa partire il termine.
 
-**Un incidente grave** incide, o può incidere, sulla capacità del prodotto di proteggere dati o funzioni sensibili o importanti. Lo è anche un incidente che ha portato, o può portare, all'esecuzione di codice malevolo nel prodotto o nei sistemi dei suoi utenti. Due esempi tipici sono un server di compilazione compromesso e una chiave di firma rubata. Nello strumento gratuito, scegli «Incidente grave» nel [calcolatore dell'articolo 14](/?lang=it#kev-tracker): «È un incidente grave?» esamina i due casi.
+**Un incidente grave** incide, o può incidere, sulla capacità del prodotto di proteggere dati o funzioni sensibili o importanti. Lo è anche un incidente che ha portato, o può portare, all'esecuzione di codice malevolo nel prodotto o nei sistemi dei suoi utenti. Due esempi tipici sono un server di compilazione compromesso e una chiave di firma rubata. Nello strumento gratuito, scegli «Incidente grave» nel [calcolatore dell'articolo 14](/it/#kev-tracker): «È un incidente grave?» esamina i due casi.
 
 Se un componente che distribuisci compare nel catalogo CISA delle vulnerabilità sfruttate, indaga il giorno stesso. Devi ancora stabilire se il tuo prodotto contiene la versione colpita e se la vulnerabilità vi si può sfruttare.
 
-Gli orientamenti della Commissione di novembre 2026 risolvono il dubbio più comune. La notifica non è obbligatoria quando la vulnerabilità non si può sfruttare nel tuo prodotto, per esempio perché il codice vulnerabile non viene mai raggiunto, né quando non è stata sfruttata nel tuo prodotto. Devi comunque gestirla e avvisare chi mantiene il componente, a meno che non lo sappia già. Lo [strumento gratuito](/?lang=it#kev-tracker) ti fa queste domande una alla volta in «Devi notificare?».
+Gli orientamenti della Commissione di novembre 2026 risolvono il dubbio più comune. La notifica non è obbligatoria quando la vulnerabilità non si può sfruttare nel tuo prodotto, per esempio perché il codice vulnerabile non viene mai raggiunto, né quando non è stata sfruttata nel tuo prodotto. Devi comunque gestirla e avvisare chi mantiene il componente, a meno che non lo sappia già. Lo [strumento gratuito](/it/#kev-tracker) ti fa queste domande una alla volta in «Devi notificare?».
 
 Altri due punti degli stessi orientamenti:
 

@@ -14,11 +14,11 @@ Dat geldt ook voor producten die vóór 11 december 2027 zijn verkocht. Oudere v
 
 **Een actief uitgebuite kwetsbaarheid** is een kwetsbaarheid waarvoor betrouwbare aanwijzingen bestaan dat een kwaadwillende haar zonder toestemming in een systeem heeft gebruikt. Een gepubliceerde CVE is niet genoeg, een proof of concept ook niet. Een hoge CVSS-score laat de termijn niet ingaan.
 
-**Een ernstig incident** raakt het vermogen van het product om gevoelige of belangrijke gegevens of functies te beschermen, of kan dat raken. Het kan ook een incident zijn waardoor schadelijke code in het product of in de systemen van gebruikers is uitgevoerd of kan worden uitgevoerd. Een gehackte buildserver en een gestolen ondertekeningssleutel zijn typische voorbeelden. Kies in de gratis tool bij de [rekenhulp voor artikel 14](/?lang=nl#kev-tracker) ‘Ernstig incident’: ‘Is het een ernstig incident?’ loopt beide gevallen langs.
+**Een ernstig incident** raakt het vermogen van het product om gevoelige of belangrijke gegevens of functies te beschermen, of kan dat raken. Het kan ook een incident zijn waardoor schadelijke code in het product of in de systemen van gebruikers is uitgevoerd of kan worden uitgevoerd. Een gehackte buildserver en een gestolen ondertekeningssleutel zijn typische voorbeelden. Kies in de gratis tool bij de [rekenhulp voor artikel 14](/nl/#kev-tracker) ‘Ernstig incident’: ‘Is het een ernstig incident?’ loopt beide gevallen langs.
 
 Staat een component die je levert in de CISA-catalogus van uitgebuite kwetsbaarheden, onderzoek het dan dezelfde dag. Je moet dan nog vaststellen of je product de getroffen versie bevat en of de kwetsbaarheid daarin te misbruiken is.
 
-De richtsnoeren van de Commissie van november 2026 nemen de meest voorkomende twijfel weg. Melden is niet verplicht als de kwetsbaarheid in jouw product niet te misbruiken is, bijvoorbeeld omdat de kwetsbare code nooit wordt bereikt, of als ze in jouw product niet is misbruikt. Je moet haar wel behandelen, en de persoon of organisatie die de component onderhoudt inlichten als die het nog niet weet. De [gratis tool](/?lang=nl#kev-tracker) stelt deze vragen één voor één onder ‘Moet u melden?’.
+De richtsnoeren van de Commissie van november 2026 nemen de meest voorkomende twijfel weg. Melden is niet verplicht als de kwetsbaarheid in jouw product niet te misbruiken is, bijvoorbeeld omdat de kwetsbare code nooit wordt bereikt, of als ze in jouw product niet is misbruikt. Je moet haar wel behandelen, en de persoon of organisatie die de component onderhoudt inlichten als die het nog niet weet. De [gratis tool](/nl/#kev-tracker) stelt deze vragen één voor één onder ‘Moet u melden?’.
 
 Nog twee punten uit dezelfde richtsnoeren:
 

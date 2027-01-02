@@ -21,7 +21,7 @@ Bied je een app, plug-in, desktopprogramma of verbonden apparaat aan onder je ei
 | Server zonder welke je app een functie verliest | Ja, als deel van het product |
 | Opensourceproject zonder commerciële activiteit | Nee |
 
-De meeste software staat niet op de lijsten met belangrijke of kritieke producten (bijlagen III en IV). Dan mag je de conformiteit zelf beoordelen. De [classificatie](/?lang=nl#classifier) geeft een eerste indicatie.
+De meeste software staat niet op de lijsten met belangrijke of kritieke producten (bijlagen III en IV). Dan mag je de conformiteit zelf beoordelen. De [classificatie](/nl/#classifier) geeft een eerste indicatie.
 
 ## De datums {#datums}
 

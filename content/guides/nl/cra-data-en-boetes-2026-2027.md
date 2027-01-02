@@ -54,7 +54,7 @@ Een micro-onderneming heeft minder dan 10 medewerkers en een omzet of balans van
 3. **Vóór de zomer van 2027:** pas het product aan. Heb je een aangemelde instantie nodig, neem dan ruim eerder contact op, want de capaciteit is beperkt.
 4. **Najaar van 2027:** rond de technische documentatie af, onderteken de verklaring en bereid de CE-markering voor.
 
-De [werkruimte](/?lang=nl#workspace) bewaart deze lijst voor elk product in je browser.
+De [werkruimte](/nl/#workspace) bewaart deze lijst voor elk product in je browser.
 
 ## Bronnen {#bronnen}
 

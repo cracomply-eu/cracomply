@@ -21,7 +21,7 @@ Wenn Sie eine Anwendung, ein Plugin, ein Desktop-Programm oder ein vernetztes Ge
 | Server, ohne den Ihre App eine Funktion verliert | Ja, als Teil des Produkts |
 | Open-Source-Projekt ohne Geschäftstätigkeit | Nein |
 
-Die meiste Software steht nicht in den Listen der wichtigen oder kritischen Produkte (Anhänge III und IV). Dann dürfen Sie die Konformität selbst bewerten. Der [Klassifizierer](/?lang=de#classifier) gibt eine erste Einschätzung.
+Die meiste Software steht nicht in den Listen der wichtigen oder kritischen Produkte (Anhänge III und IV). Dann dürfen Sie die Konformität selbst bewerten. Der [Klassifizierer](/de/#classifier) gibt eine erste Einschätzung.
 
 ## Termine {#termine}
 

@@ -8,6 +8,13 @@
   <meta name="google-site-verification" content="8TavNdfihHFLBLbnE22eJQ5lzyA0NglWA4aInINCiSo">
   <meta name="msvalidate.01" content="252046E834B604538DB0DC6A2D88DC0B">
   <link rel="canonical" href="https://cracomply.pages.dev/">
+  <link rel="alternate" hreflang="en" href="https://cracomply.pages.dev/">
+  <link rel="alternate" hreflang="es" href="https://cracomply.pages.dev/es/">
+  <link rel="alternate" hreflang="de" href="https://cracomply.pages.dev/de/">
+  <link rel="alternate" hreflang="fr" href="https://cracomply.pages.dev/fr/">
+  <link rel="alternate" hreflang="it" href="https://cracomply.pages.dev/it/">
+  <link rel="alternate" hreflang="nl" href="https://cracomply.pages.dev/nl/">
+  <link rel="alternate" hreflang="x-default" href="https://cracomply.pages.dev/">
   <meta name="theme-color" content="#09090b">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="manifest.webmanifest">
@@ -129,7 +136,7 @@
               </div>
               <form class="hs-repo" id="homeRepoForm">
                 <label class="sr-only" for="homeRepo">Public GitHub repository</label>
-                <input type="text" id="homeRepo" class="input" autocomplete="off" spellcheck="false" data-i18n-placeholder="ph_github" placeholder="GitHub: expressjs/express">
+                <input type="text" id="homeRepo" class="input" autocomplete="off" spellcheck="false" data-i18n-placeholder="ph_github" placeholder="GitHub: tj/commander.js">
                 <button type="submit" class="btn btn-secondary" data-i18n="btn_scan_repo">Scan repository</button>
               </form>
             </div>
@@ -161,7 +168,7 @@
           </div>
           <div class="tl-line" aria-hidden="true"><i id="dlFill"></i><b class="tl-point" style="--at:58.4"></b><b class="tl-today"></b><b class="tl-point is-end" style="--at:100"></b></div>
           <ol class="tl-marks">
-            <li>The CRA enters into force on 10 December 2024</li>
+            <li>The CRA entered into force on 10 December 2024</li>
             <li class="is-on" data-i18n="hero_badge">Article 14 reporting applies since 11 September 2026</li>
             <li data-i18n="stat_countdown_sub">Every obligation and the CE marking from 11 December 2027</li>
           </ol>
@@ -227,7 +234,7 @@
             <div class="gh-scan-bar">
               <div class="input-with-icon">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-                <input type="text" id="ghRepoInput" class="input" aria-labelledby="ghScanBtn" data-i18n-placeholder="ph_github" placeholder="GitHub: expressjs/express">
+                <input type="text" id="ghRepoInput" class="input" aria-labelledby="ghScanBtn" data-i18n-placeholder="ph_github" placeholder="GitHub: tj/commander.js">
               </div>
               <button type="button" class="btn btn-secondary btn-sm" id="ghScanBtn" data-i18n="btn_scan_repo">Scan repository</button>
             </div>
@@ -675,7 +682,7 @@
         <div class="manual-step">
           <div>
             <strong data-i18n="m1_t">What file do I upload?</strong>
-            <p class="muted small" data-i18n="m1_d">Choose your dependency file (package-lock.json, requirements.txt, pom.xml, go.mod, Cargo.lock, composer.lock and others) or paste a public GitHub repository such as expressjs/express. The file is read in your browser and is not uploaded. With several applications, give each one its own product: if a file carries another name, the page tells you and can separate it.</p>
+            <p class="muted small" data-i18n="m1_d">Choose your dependency file (package-lock.json, requirements.txt, pom.xml, go.mod, Cargo.lock, composer.lock and others) or paste a public GitHub repository such as tj/commander.js. The file is read in your browser and is not uploaded. With several applications, give each one its own product: if a file carries another name, the page tells you and can separate it.</p>
           </div>
         </div>
         <div class="manual-step">
@@ -720,12 +727,13 @@
 ├── 00-START-HERE.txt
 ├── CRAComply-Pro-Kit.html
 ├── en/ es/ de/ fr/ it/ nl/
-│   ├── 11 × .docx
+│   ├── 13 × .docx
 │   ├── 3 × .xlsx
 │   └── NordicEdge-Collector (.docx, .xlsx)
 └── ci-cd/
     ├── cra_audit_cli.py
-    └── cra-check.yml</pre>
+    ├── cra-check.yml
+    └── cra-watch.yml</pre>
           </div>
         </div>
       </div>
@@ -819,12 +827,12 @@
     <button type="button" id="wsNoticeClose" class="ws-notice-close">×</button>
   </div>
 
-  <script src="i18n-assistant.js?v=6b2f470b"></script>
+  <script src="i18n-assistant.js?v=1d7a2032"></script>
   <script src="assistant-kb.js?v=70f943a0"></script>
   <script src="v5-workspace.js?v=ccfe9598"></script>
-  <script src="app.js?v=d35be4ab"></script>
+  <script src="app.js?v=87973c79"></script>
   <script src="charts.js?v=0a6aec3d"></script>
-  <script src="ui-v6.js?v=722961b9"></script>
-  <script src="i18n-extra.js?v=e76b47a6"></script>
+  <script src="ui-v6.js?v=6e4edf9b"></script>
+  <script src="i18n-extra.js?v=7807b655"></script>
 </body>
 </html>

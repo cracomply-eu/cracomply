@@ -313,7 +313,7 @@
     parseErr: ["The file could not be read: {err}", "No se ha podido leer el archivo: {err}", "Die Datei konnte nicht gelesen werden: {err}", "Le fichier n'a pas pu être lu : {err}", "Impossibile leggere il file: {err}", "Het bestand kon niet worden gelezen: {err}"],
     badJson: ["it is not valid JSON.", "no es un JSON válido.", "kein gültiges JSON.", "ce n'est pas un JSON valide.", "non è un JSON valido.", "het is geen geldige JSON."],
     ghLocal: ["Strictly Local mode is on, so GitHub cannot be queried. Switch to Connected mode in the top bar, or drop a file from your computer.", "El modo Solo local está activo y no se puede consultar GitHub. Cambia a modo Conectado en la barra superior o suelta un archivo de tu equipo.", "Der Modus „Nur lokal“ ist aktiv, GitHub kann nicht abgefragt werden. Wechseln Sie oben in den verbundenen Modus oder legen Sie eine lokale Datei ab.", "Le mode Strictement local est actif : GitHub ne peut pas être interrogé. Passez en mode Connecté dans la barre du haut ou déposez un fichier local.", "La modalità Solo locale è attiva e non è possibile interrogare GitHub. Passa alla modalità Connesso nella barra in alto o trascina un file locale.", "De modus Alleen lokaal is actief, dus GitHub kan niet worden bevraagd. Schakel bovenaan over naar Verbonden of sleep een lokaal bestand hierheen."],
-    ghInvalid: ["Enter a public GitHub repository as owner/repo, for example expressjs/express.", "Escribe un repositorio público de GitHub como propietario/repositorio, por ejemplo expressjs/express.", "Geben Sie ein öffentliches GitHub-Repository als Besitzer/Repository ein, zum Beispiel expressjs/express.", "Saisissez un dépôt GitHub public sous la forme propriétaire/dépôt, par exemple expressjs/express.", "Inserisci un repository GitHub pubblico come proprietario/repository, ad esempio expressjs/express.", "Voer een openbare GitHub-repository in als eigenaar/repository, bijvoorbeeld expressjs/express."],
+    ghInvalid: ["Enter a public GitHub repository as owner/repo, for example tj/commander.js.", "Escribe un repositorio público de GitHub como propietario/repositorio, por ejemplo tj/commander.js.", "Geben Sie ein öffentliches GitHub-Repository als Besitzer/Repository ein, zum Beispiel tj/commander.js.", "Saisissez un dépôt GitHub public sous la forme propriétaire/dépôt, par exemple tj/commander.js.", "Inserisci un repository GitHub pubblico come proprietario/repository, ad esempio tj/commander.js.", "Voer een openbare GitHub-repository in als eigenaar/repository, bijvoorbeeld tj/commander.js."],
     ghInspect: ["Looking for dependency files in {repo}…", "Buscando archivos de dependencias en {repo}…", "Suche nach Abhängigkeitsdateien in {repo}…", "Recherche de fichiers de dépendances dans {repo}…", "Ricerca dei file di dipendenze in {repo}…", "Zoeken naar afhankelijkheidsbestanden in {repo}…"],
     ghHttp: ["GitHub answered HTTP {code}. Check the name and that the repository is public.", "GitHub ha respondido HTTP {code}. Comprueba el nombre y que el repositorio sea público.", "GitHub antwortete mit HTTP {code}. Prüfen Sie den Namen und ob das Repository öffentlich ist.", "GitHub a répondu HTTP {code}. Vérifiez le nom et que le dépôt est public.", "GitHub ha risposto HTTP {code}. Controlla il nome e che il repository sia pubblico.", "GitHub antwoordde met HTTP {code}. Controleer de naam en of de repository openbaar is."],
     ghLimit: ["GitHub's hourly limit for anonymous queries has been reached. Try again later or drop the file here.", "Se ha alcanzado el límite por hora de consultas anónimas a GitHub. Inténtalo más tarde o suelta aquí el archivo.", "Das stündliche Limit für anonyme GitHub-Abfragen ist erreicht. Versuchen Sie es später erneut oder legen Sie die Datei hier ab.", "La limite horaire de requêtes anonymes à GitHub est atteinte. Réessayez plus tard ou déposez le fichier ici.", "È stato raggiunto il limite orario di richieste anonime a GitHub. Riprova più tardi o trascina qui il file.", "De uurlimiet voor anonieme GitHub-verzoeken is bereikt. Probeer het later opnieuw of sleep het bestand hierheen."],
@@ -1010,7 +1010,7 @@
 
   async function loadKevDataset() {
     try {
-      const resp = await fetchWithTimeout("data/kev-cra.json", { cache: "no-store" }, 12000);
+      const resp = await fetchWithTimeout("/data/kev-cra.json", { cache: "no-store" }, 12000);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const data = await resp.json();
       if (!data || typeof data !== "object" || Array.isArray(data)) {
@@ -1041,7 +1041,7 @@
       // compared it with CISA recently; beyond 30 days it is treated as stale regardless.
       if (ageDays !== null && ageDays > 7 && ageDays <= 30) {
         try {
-          const chk = await fetchWithTimeout("data/kev-check.json", { cache: "no-store" }, 8000);
+          const chk = await fetchWithTimeout("/data/kev-check.json", { cache: "no-store" }, 8000);
           const t = chk.ok ? Date.parse(String((await chk.json()).checkedAtUtc || "")) : NaN;
           if (Number.isFinite(t) && t - Date.now() <= 15 * 60 * 1000) ageDays = Math.min(ageDays, daysSince(t));
         } catch (_) { /* no check stamp: keep the release age */ }
@@ -6495,7 +6495,7 @@ yapf yarl zipp zstandard".split(" "),
   }
 
   // First pages of the Word file the Kit exports for its fictional example.
-  window.CRACOMPLY_SAMPLE_URL = () => `samples/cracomply-kit-sample-${currentLang}.pdf`;
+  window.CRACOMPLY_SAMPLE_URL = () => `/samples/cracomply-kit-sample-${currentLang}.pdf`;
 
   function init() {
     updateCountdown();
@@ -6503,7 +6503,9 @@ yapf yarl zipp zstandard".split(" "),
       const urlLang = typeof URLSearchParams === "function" && window.location && window.location.search
         ? new URLSearchParams(window.location.search).get("lang")
         : null;
-      const savedLang = urlLang || localStorage.getItem(LANG_KEY);
+      const root = document.documentElement; // /es/, /de/… are pages of their own language
+      const pageLang = root && root.getAttribute ? root.getAttribute("data-page-lang") : null;
+      const savedLang = urlLang || pageLang || localStorage.getItem(LANG_KEY);
       const I18N = window.CRACOMPLY_I18N || {};
       if (savedLang && Object.hasOwn(I18N, savedLang)) {
         const ls = document.getElementById("langSelect");
@@ -6527,7 +6529,7 @@ yapf yarl zipp zstandard".split(" "),
       try { // reloading or sharing the address keeps the language chosen here
         const url = new URL(window.location.href);
         url.searchParams.set("lang", currentLang);
-        window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+        window.history.replaceState(window.history.state, "", url.pathname.replace(/^\/(?:es|de|fr|it|nl)\/$/, "/") + url.search + url.hash);
       } catch (_) {}
     });
     document.getElementById("kevSearch").addEventListener("input", renderKevTable);

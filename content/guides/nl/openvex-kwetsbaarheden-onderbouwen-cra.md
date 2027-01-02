@@ -69,7 +69,7 @@ Het vervangt ook geen melding. Wordt de kwetsbaarheid in je product actief uitge
 
 En een onjuiste `not_affected` is erger dan geen, want je klanten vertrouwen erop.
 
-In de [scanner](/?lang=nl#scanner) kun je deze beslissing per melding vastleggen. De betaalde Pro Kit exporteert de beslissingen als OpenVEX-concept, waarin niets voor je als niet geraakt wordt gemarkeerd. Die beslissing is aan jou.
+In de [scanner](/nl/#scanner) kun je deze beslissing per melding vastleggen. De betaalde Pro Kit exporteert de beslissingen als OpenVEX-concept, waarin niets voor je als niet geraakt wordt gemarkeerd. Die beslissing is aan jou.
 
 ## Bronnen {#bronnen}
 

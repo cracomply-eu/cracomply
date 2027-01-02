@@ -48,7 +48,7 @@
     "Choose folder": ["Elegir carpeta", "Ordner wählen", "Choisir un dossier", "Scegli cartella", "Map kiezen"],
     "See all supported files": ["Ver todos los archivos compatibles", "Alle unterstützten Dateien ansehen", "Voir tous les fichiers pris en charge", "Vedi tutti i file supportati", "Alle ondersteunde bestanden bekijken"],
     "What is sent and what is not": ["Qué se envía y qué no", "Was gesendet wird und was nicht", "Ce qui est envoyé et ce qui ne l'est pas", "Che cosa viene inviato e che cosa no", "Wat wordt verzonden en wat niet"],
-    "The CRA enters into force on 10 December 2024": ["El CRA entra en vigor el 10 de diciembre de 2024", "Der CRA tritt am 10. Dezember 2024 in Kraft", "Le CRA entre en vigueur le 10 décembre 2024", "Il CRA entra in vigore il 10 dicembre 2024", "De CRA treedt in werking op 10 december 2024"],
+    "The CRA entered into force on 10 December 2024": ["El CRA entró en vigor el 10 de diciembre de 2024", "Der CRA ist am 10. Dezember 2024 in Kraft getreten", "Le CRA est entré en vigueur le 10 décembre 2024", "Il CRA è entrato in vigore il 10 dicembre 2024", "De CRA is op 10 december 2024 in werking getreden"],
     "Public GitHub repository": ["Repositorio público de GitHub", "Öffentliches GitHub-Repository", "Dépôt GitHub public", "Repository GitHub pubblico", "Publieke GitHub-repository"],
     "What you will see": ["Lo que verás", "Was Sie sehen werden", "Ce que vous verrez", "Cosa vedrai", "Wat u te zien krijgt"],
     "45 advisories in 8 of 21 packages": ["45 avisos en 8 de 21 paquetes", "45 Meldungen in 8 von 21 Paketen", "45 avis dans 8 paquets sur 21", "45 avvisi in 8 pacchetti su 21", "45 meldingen in 8 van 21 pakketten"],
@@ -178,6 +178,12 @@
     return null;
   }
 
+  /* /es/, /de/… arrive already translated: recover the English source once, so the selector can still change language. */
+  var root = document.documentElement, pageLang = root.getAttribute ? root.getAttribute("data-page-lang") : null;
+  var back = new Map();
+  if (pageLang && Object.hasOwn(ORDER, pageLang)) Object.keys(D).forEach(function (en) { var v = D[en][ORDER[pageLang]]; if (!back.has(v)) back.set(v, en); });
+  function original(text) { var s = text.trim(), en = back.get(s); return en === undefined ? text : text.replace(s, function () { return en; }); }
+
   function apply() {
     applyAttrs();
     var l = lang(), i = Object.hasOwn(ORDER, l) ? ORDER[l] : undefined;
@@ -189,7 +195,7 @@
     batch.forEach(function (node) {
       var v = node.nodeValue;
       if (node.__out !== undefined && v === node.__out) { /* our own output: keep original in __src */ }
-      else { node.__src = v; node.__out = undefined; }
+      else { node.__src = original(v); node.__out = node.__src === v ? undefined : v; }
       var src = node.__src, trimmed = src.trim();
       if (trimmed.length < 2) return;
       var t = i === undefined ? null : lookup(trimmed, i);
@@ -208,14 +214,14 @@
   function applyAttrs() {
     var l = lang(), i = Object.hasOwn(ORDER, l) ? ORDER[l] : undefined;
     document.body.querySelectorAll("a[data-lang-href]").forEach(function (a) {
-      if (!a.__enHref) a.__enHref = a.getAttribute("href");
+      if (!a.__enHref) a.__enHref = a.getAttribute("data-en-href") || a.getAttribute("href");
       var to = i === undefined ? a.__enHref : a.getAttribute("data-lang-href").replace("{lc}", l);
       if (a.getAttribute("href") !== to) a.setAttribute("href", to);
     });
     ATTRS.forEach(function (name) {
       document.body.querySelectorAll("[" + name + "]").forEach(function (el) {
         var mem = el.__i18nAttrs || (el.__i18nAttrs = {}), rec = mem[name], now = el.getAttribute(name);
-        if (!rec || now !== rec.out) rec = mem[name] = { src: now, out: now };
+        if (!rec || now !== rec.out) rec = mem[name] = { src: original(now), out: now };
         var out = (i !== undefined && lookup(rec.src.trim(), i)) || rec.src;
         if (out !== now) el.setAttribute(name, out);
         rec.out = out;

@@ -54,7 +54,7 @@ Una microempresa tiene menos de 10 personas y un volumen de negocios o un balanc
 3. **Antes del verano de 2027:** corrige el producto. Si necesitas un organismo notificado, escríbele mucho antes, porque su capacidad es limitada.
 4. **Otoño de 2027:** cierra la documentación técnica, firma la declaración y prepara el marcado CE.
 
-El [espacio de trabajo](/?lang=es#workspace) guarda esta lista para cada producto en tu navegador.
+El [espacio de trabajo](/es/#workspace) guarda esta lista para cada producto en tu navegador.
 
 ## Fuentes {#fuentes}
 

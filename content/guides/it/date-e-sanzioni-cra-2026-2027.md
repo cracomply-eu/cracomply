@@ -54,7 +54,7 @@ Una microimpresa ha meno di 10 persone e un fatturato o un bilancio fino a 2 mil
 3. **Entro l'estate 2027:** correggi il prodotto. Se ti serve un organismo notificato, contattalo molto prima, perché la sua capacità è limitata.
 4. **Autunno 2027:** chiudi la documentazione tecnica, firma la dichiarazione e prepara la marcatura CE.
 
-Lo [spazio di lavoro](/?lang=it#workspace) conserva questo elenco per ogni prodotto nel tuo browser.
+Lo [spazio di lavoro](/it/#workspace) conserva questo elenco per ogni prodotto nel tuo browser.
 
 ## Fonti {#fonti}
 

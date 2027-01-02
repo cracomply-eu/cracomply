@@ -56,7 +56,7 @@ Bewahren Sie sie mindestens zehn Jahre nach dem Inverkehrbringen auf, oder über
 - Die Kennnummer einer notifizierten Stelle übernehmen, die nicht beteiligt war.
 - Die CE-Kennzeichnung anbringen, bevor die Erklärung vorliegt.
 
-Das [kostenlose Werkzeug](/?lang=de#workspace) erstellt aus Ihren Angaben einen Entwurf. Prüfen Sie ihn vor der Unterschrift.
+Das [kostenlose Werkzeug](/de/#workspace) erstellt aus Ihren Angaben einen Entwurf. Prüfen Sie ihn vor der Unterschrift.
 
 ## Quellen {#quellen}
 

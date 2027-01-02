@@ -1,5 +1,5 @@
 ---
-title: Privacy
+title: Privacyverklaring
 description: Wat in je browser blijft, welke diensten een verzoek krijgen bij een scan en hoe bezoeken worden geteld.
 updated: 2026-12-26
 ---

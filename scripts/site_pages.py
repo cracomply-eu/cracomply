@@ -235,7 +235,7 @@ def _owner_block(ui: dict[str, str], mail: str) -> str:
 
 # ---------- Pages ----------
 def _app(lc: str, anchor: str = "") -> str:
-    return ("/" if lc == "en" else f"/?lang={lc}") + anchor
+    return ("/" if lc == "en" else f"/{lc}/") + anchor
 
 
 def _page_path(name: str, lc: str) -> str:
@@ -267,7 +267,7 @@ def _shell(site_url: str, lc: str, path: str, title: str, description: str, body
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{t} | CRAComply</title>
+  <title>{t if len(title) > 53 else t + " | CRAComply"}</title>
   <meta name="description" content="{d}">
 {seo}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -400,6 +400,8 @@ def _render_redirects() -> str:
 
 def _render_llms(guides: list[dict[str, str]], site_url: str) -> str:
     rows = "\n".join(f"- [{g['title']}]({site_url}/guides/{g['slug']}): {g['description']}" for g in guides if g["lang"] == "en")
+    names = {"es": "Spanish", "de": "German", "fr": "French", "it": "Italian", "nl": "Dutch"}
+    homes = ", ".join(f"[{name}]({site_url}/{lc}/)" for lc, name in names.items())
     return f"""# CRAComply
 
 > Free browser tool for Regulation (EU) 2024/2847 (Cyber Resilience Act): reads dependency files and SBOMs, looks up known vulnerabilities in OSV.dev and the CISA KEV catalogue, and exports a CycloneDX 1.6 SBOM. It does not certify compliance and does not send notifications to authorities.
@@ -409,6 +411,7 @@ The scanner, the SBOM export, the product classifier, the Annex I checklist and 
 ## Tool
 
 - [Scanner]({site_url}/): npm, Python, Go, Rust, PHP, Java, .NET, Ruby, Dart, Elixir and Swift dependency files, plus CycloneDX and SPDX
+- The same tool in {homes}
 
 ## Guides
 
@@ -447,7 +450,7 @@ def render_site(guides: list[dict[str, str]]) -> dict[str, str]:
     url = site["siteUrl"]
     out = {f"guides/{g['slug']}.html": _render_guide(g, guides, url) for g in guides}
     out["guides/index.html"] = _render_hub(guides, url)
-    dated: list[tuple[str, str | None]] = [("/", None), ("/guides/", max(g["updated"] for g in guides))]
+    dated: list[tuple[str, str | None]] = [("/", None), *((f"/{lc}/", None) for lc in LANGS if lc != "en"), ("/guides/", max(g["updated"] for g in guides))]
     dated += [(f"/guides/{g['slug']}", g["updated"]) for g in guides]
     for name in ("legal", "privacy"):
         for lc in LANGS:

@@ -56,7 +56,7 @@ Bewaar haar minstens tien jaar nadat het product in de handel is gebracht, of ge
 - Het nummer overnemen van een aangemelde instantie die niet betrokken was.
 - De CE-markering aanbrengen voordat de verklaring er is.
 
-De [gratis tool](/?lang=nl#workspace) maakt een concept met de gegevens die je invult. Lees het na voordat je tekent.
+De [gratis tool](/nl/#workspace) maakt een concept met de gegevens die je invult. Lees het na voordat je tekent.
 
 ## Bronnen {#bronnen}
 

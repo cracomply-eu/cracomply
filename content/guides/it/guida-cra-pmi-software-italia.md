@@ -21,7 +21,7 @@ Se offri un'applicazione, un plugin, un programma desktop o un dispositivo conne
 | Server senza il quale la tua app perde una funzione | Sì, come parte del prodotto |
 | Progetto open source senza attività commerciale | No |
 
-La maggior parte del software non compare negli elenchi dei prodotti importanti o critici (allegati III e IV). In quel caso puoi valutare da solo la conformità. Il [classificatore](/?lang=it#classifier) dà un primo orientamento.
+La maggior parte del software non compare negli elenchi dei prodotti importanti o critici (allegati III e IV). In quel caso puoi valutare da solo la conformità. Il [classificatore](/it/#classifier) dà un primo orientamento.
 
 ## Le date {#date}
 

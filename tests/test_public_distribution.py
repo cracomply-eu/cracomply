@@ -41,7 +41,7 @@ class TestPublicDistribution(unittest.TestCase):
             self.assertFalse(MOJIBAKE_RE.search(txt), f"Mojibake in {g.name}")
             m_lang = re.search(r'<html lang="([a-z]{2})"', txt)
             lc = m_lang.group(1) if m_lang else "en"
-            base = f"/?lang={lc}" if lc != "en" else "/"
+            base = f"/{lc}/" if lc != "en" else "/"
             self.assertIn(f'href="{base}#scanner"', txt)
             self.assertIn(f'href="{base}#pro-kit"', txt)
 

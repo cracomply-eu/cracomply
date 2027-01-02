@@ -69,7 +69,7 @@ Es ersetzt auch keine Meldung. Wird die Schwachstelle in Ihrem Produkt aktiv aus
 
 Und ein falsches `not_affected` ist schlimmer als keines, denn Ihre Kunden verlassen sich darauf.
 
-Im [Scanner](/?lang=de#scanner) können Sie diese Entscheidung zu jeder Meldung festhalten. Das kostenpflichtige Pro Kit exportiert die Entscheidungen als OpenVEX-Entwurf, in dem nichts für Sie als nicht betroffen markiert wird. Diese Entscheidung liegt bei Ihnen.
+Im [Scanner](/de/#scanner) können Sie diese Entscheidung zu jeder Meldung festhalten. Das kostenpflichtige Pro Kit exportiert die Entscheidungen als OpenVEX-Entwurf, in dem nichts für Sie als nicht betroffen markiert wird. Diese Entscheidung liegt bei Ihnen.
 
 ## Quellen {#quellen}
 

@@ -56,7 +56,7 @@ Guárdala al menos diez años desde la introducción en el mercado, o durante el
 - Copiar el número de un organismo notificado que no ha intervenido.
 - Poner el marcado CE antes de tener la declaración.
 
-La [herramienta gratuita](/?lang=es#workspace) prepara un borrador con los datos que rellenes. Revísalo antes de firmarlo.
+La [herramienta gratuita](/es/#workspace) prepara un borrador con los datos que rellenes. Revísalo antes de firmarlo.
 
 ## Fuentes {#fuentes}
 

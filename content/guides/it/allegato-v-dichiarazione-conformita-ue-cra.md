@@ -56,7 +56,7 @@ Conservala per almeno dieci anni dall'immissione sul mercato, o per il periodo d
 - Copiare il numero di un organismo notificato che non è intervenuto.
 - Apporre la marcatura CE prima di avere la dichiarazione.
 
-Lo [strumento gratuito](/?lang=it#workspace) prepara una bozza con i dati che inserisci. Rileggila prima di firmarla.
+Lo [strumento gratuito](/it/#workspace) prepara una bozza con i dati che inserisci. Rileggila prima di firmarla.
 
 ## Fonti {#fonti}
 

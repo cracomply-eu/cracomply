@@ -14,11 +14,11 @@ También cuenta para los productos vendidos antes del 11 de diciembre de 2027. L
 
 **Una vulnerabilidad explotada activamente** es aquella de la que hay pruebas fiables de que alguien malintencionado la ha usado en un sistema sin permiso. No basta con que haya un CVE publicado ni con una prueba de concepto. Una puntuación CVSS alta no pone el plazo en marcha.
 
-**Un incidente grave** es el que afecta, o puede afectar, a la capacidad del producto para proteger datos o funciones sensibles o importantes, o el que ha llevado, o puede llevar, a que se ejecute código malicioso en el producto o en los sistemas de sus usuarios. Dos ejemplos típicos son un servidor de compilación comprometido y una clave de firma robada. En la herramienta gratuita, elige «Incidente grave» en la [calculadora del artículo 14](/?lang=es#kev-tracker): «¿Es un incidente grave?» repasa los dos casos.
+**Un incidente grave** es el que afecta, o puede afectar, a la capacidad del producto para proteger datos o funciones sensibles o importantes, o el que ha llevado, o puede llevar, a que se ejecute código malicioso en el producto o en los sistemas de sus usuarios. Dos ejemplos típicos son un servidor de compilación comprometido y una clave de firma robada. En la herramienta gratuita, elige «Incidente grave» en la [calculadora del artículo 14](/es/#kev-tracker): «¿Es un incidente grave?» repasa los dos casos.
 
 Si un componente que distribuyes aparece en el catálogo de vulnerabilidades explotadas de CISA, investígalo ese mismo día. Aún tienes que comprobar si tu producto lleva la versión afectada y si la vulnerabilidad se puede explotar en él.
 
-Las directrices de la Comisión de noviembre de 2026 resuelven la duda más común. No es obligatorio notificar cuando la vulnerabilidad no se puede explotar en tu producto, por ejemplo porque el código vulnerable nunca se ejecuta, ni cuando no se ha explotado en tu producto. Aun así tienes que tratarla y avisar a quien mantiene el componente, salvo que ya lo sepa. La [herramienta gratuita](/?lang=es#kev-tracker) te hace estas preguntas una a una en «¿Tienes que notificar?».
+Las directrices de la Comisión de noviembre de 2026 resuelven la duda más común. No es obligatorio notificar cuando la vulnerabilidad no se puede explotar en tu producto, por ejemplo porque el código vulnerable nunca se ejecuta, ni cuando no se ha explotado en tu producto. Aun así tienes que tratarla y avisar a quien mantiene el componente, salvo que ya lo sepa. La [herramienta gratuita](/es/#kev-tracker) te hace estas preguntas una a una en «¿Tienes que notificar?».
 
 Otros dos puntos de las mismas directrices:
 

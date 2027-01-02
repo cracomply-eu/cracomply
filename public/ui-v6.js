@@ -470,7 +470,7 @@
     function openKev() { var t = $('.tab-btn[data-tab="tab-kev"]'); if (t) t.click(); }
     var all = $("#kevViewAll"); if (all) all.addEventListener("click", openKev);
     rerender.push(draw);
-    fetch("data/kev-cra.json").then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (d) {
+    fetch("/data/kev-cra.json").then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (d) {
       recent = (d.recent || []).slice().sort(function (a, b) { return Date.parse(b.dateAdded) - Date.parse(a.dateAdded); });
       draw();
     }).catch(function () { draw(); });

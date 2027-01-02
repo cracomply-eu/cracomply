@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://cracomply.pages.dev/</loc></url>
+  <url><loc>https://cracomply.pages.dev/es/</loc></url>
+  <url><loc>https://cracomply.pages.dev/de/</loc></url>
+  <url><loc>https://cracomply.pages.dev/fr/</loc></url>
+  <url><loc>https://cracomply.pages.dev/it/</loc></url>
+  <url><loc>https://cracomply.pages.dev/nl/</loc></url>
   <url><loc>https://cracomply.pages.dev/guides/</loc><lastmod>2026-12-27</lastmod></url>
   <url><loc>https://cracomply.pages.dev/guides/article-14-enisa-24h-reporting</loc><lastmod>2026-12-24</lastmod></url>
   <url><loc>https://cracomply.pages.dev/guides/cra-annex-vii-technical-documentation-checklist</loc><lastmod>2026-12-23</lastmod></url>

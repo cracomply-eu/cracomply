@@ -69,7 +69,7 @@ Non sostituisce nemmeno la segnalazione. Se la vulnerabilità è attivamente sfr
 
 E un `not_affected` falso è peggio di niente, perché i tuoi clienti ci faranno affidamento.
 
-Nello [scanner](/?lang=it#scanner) puoi registrare questa decisione per ogni avviso. Il Kit Pro, a pagamento, esporta le decisioni come bozza OpenVEX, in cui nulla viene segnato come non interessato al posto tuo. Quella decisione spetta a te.
+Nello [scanner](/it/#scanner) puoi registrare questa decisione per ogni avviso. Il Kit Pro, a pagamento, esporta le decisioni come bozza OpenVEX, in cui nulla viene segnato come non interessato al posto tuo. Quella decisione spetta a te.
 
 ## Fonti {#fonti}
 

@@ -54,7 +54,7 @@ Ein Kleinstunternehmen hat weniger als 10 Beschäftigte und höchstens 2 Million
 3. **Bis Sommer 2027:** Bessern Sie das Produkt nach. Brauchen Sie eine notifizierte Stelle, fragen Sie deutlich früher an, denn deren Kapazität ist begrenzt.
 4. **Herbst 2027:** Schließen Sie die technische Dokumentation ab, unterschreiben Sie die Erklärung und bereiten Sie die CE-Kennzeichnung vor.
 
-Der [Arbeitsbereich](/?lang=de#workspace) speichert diese Liste für jedes Produkt in Ihrem Browser.
+Der [Arbeitsbereich](/de/#workspace) speichert diese Liste für jedes Produkt in Ihrem Browser.
 
 ## Quellen {#quellen}
 

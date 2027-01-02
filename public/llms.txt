@@ -7,6 +7,7 @@ The scanner, the SBOM export, the product classifier, the Annex I checklist and 
 ## Tool
 
 - [Scanner](https://cracomply.pages.dev/): npm, Python, Go, Rust, PHP, Java, .NET, Ruby, Dart, Elixir and Swift dependency files, plus CycloneDX and SPDX
+- The same tool in [Spanish](https://cracomply.pages.dev/es/), [German](https://cracomply.pages.dev/de/), [French](https://cracomply.pages.dev/fr/), [Italian](https://cracomply.pages.dev/it/), [Dutch](https://cracomply.pages.dev/nl/)
 
 ## Guides
 

@@ -56,7 +56,7 @@ Conservez-la au moins dix ans après la mise sur le marché, ou pendant la péri
 - Recopier le numéro d'un organisme notifié qui n'est pas intervenu.
 - Apposer le marquage CE avant d'avoir la déclaration.
 
-L'[outil gratuit](/?lang=fr#workspace) prépare un brouillon à partir de vos données. Relisez-le avant de le signer.
+L'[outil gratuit](/fr/#workspace) prépare un brouillon à partir de vos données. Relisez-le avant de le signer.
 
 ## Sources {#sources}
 

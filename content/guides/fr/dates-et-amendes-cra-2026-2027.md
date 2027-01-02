@@ -54,7 +54,7 @@ Une microentreprise compte moins de 10 personnes et un chiffre d'affaires ou un 
 3. **Avant l'été 2027 :** corrigez le produit. S'il vous faut un organisme notifié, contactez-le bien plus tôt, car sa capacité est limitée.
 4. **Automne 2027 :** finalisez la documentation technique, signez la déclaration et préparez le marquage CE.
 
-L'[espace de travail](/?lang=fr#workspace) conserve cette liste pour chaque produit dans votre navigateur.
+L'[espace de travail](/fr/#workspace) conserve cette liste pour chaque produit dans votre navigateur.
 
 ## Sources {#sources}
 

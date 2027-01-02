@@ -21,7 +21,7 @@ Si vendes una aplicación, un plugin, un programa de escritorio o un dispositivo
 | Servidor sin el que tu aplicación móvil no funciona | Sí, como parte del producto |
 | Proyecto de código abierto sin actividad comercial | No |
 
-La mayoría del software no está en las listas de productos importantes o críticos (anexos III y IV), así que puedes evaluarlo tú mismo. El [clasificador](/?lang=es#classifier) te da una primera orientación.
+La mayoría del software no está en las listas de productos importantes o críticos (anexos III y IV), así que puedes evaluarlo tú mismo. El [clasificador](/es/#classifier) te da una primera orientación.
 
 ## Fechas {#fechas}
 

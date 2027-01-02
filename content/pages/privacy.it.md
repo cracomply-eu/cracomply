@@ -1,5 +1,5 @@
 ---
-title: Privacy
+title: Informativa sulla privacy
 description: Che cosa resta nel browser, quali servizi ricevono una richiesta durante la scansione e come si contano le visite.
 updated: 2026-12-26
 ---

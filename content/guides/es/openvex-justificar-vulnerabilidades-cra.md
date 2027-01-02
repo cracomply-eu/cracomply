@@ -69,7 +69,7 @@ Tampoco sustituye a la notificación. Si la vulnerabilidad se está explotando a
 
 Y un `not_affected` falso es peor que no tener ninguno, porque tus clientes se fiarán de él.
 
-En el [escáner](/?lang=es#scanner) puedes anotar esta decisión para cada aviso. El Kit Pro, de pago, exporta las decisiones como borrador de OpenVEX, y no marca nada como «no afectado» en tu lugar. Esa decisión es tuya.
+En el [escáner](/es/#scanner) puedes anotar esta decisión para cada aviso. El Kit Pro, de pago, exporta las decisiones como borrador de OpenVEX, y no marca nada como «no afectado» en tu lugar. Esa decisión es tuya.
 
 ## Fuentes {#fuentes}
 

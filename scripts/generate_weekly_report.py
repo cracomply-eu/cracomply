@@ -70,6 +70,7 @@ def _check_internal_links(public_dir: Path) -> list[str]:
     pages = {p: re.sub(r"<script\b.*?</script>", "", p.read_text(encoding="utf-8", errors="replace"), flags=re.S) for p in sorted(public_dir.rglob("*.html"))}
     ids = {p: set(re.findall(r'\bid="([^"]+)"', txt)) for p, txt in pages.items()}
     home = public_dir / "index.html"
+    homes = {home} | {public_dir / lc / "index.html" for lc in ("es", "de", "fr", "it", "nl")}
     for page, txt in pages.items():
         name = page.relative_to(public_dir).as_posix()
         if MOJIBAKE_RE.search(txt):
@@ -84,7 +85,7 @@ def _check_internal_links(public_dir: Path) -> list[str]:
                 broken.append(f"{name}: no page at {href}")
             elif target == home and query and not re.fullmatch(r"lang=(en|es|de|fr|it|nl)", query):
                 broken.append(f"{name}: unknown option in {href}")
-            elif fragment and target.suffix == ".html" and fragment not in ids[target] and not (target == home and fragment in APP_ROUTES):
+            elif fragment and target.suffix == ".html" and fragment not in ids[target] and not (target in homes and fragment in APP_ROUTES):
                 broken.append(f"{name}: no section at {href}")
     return broken
 

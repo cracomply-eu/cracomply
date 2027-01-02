@@ -69,7 +69,7 @@ Il ne remplace pas non plus la notification. Si la vulnérabilité est activemen
 
 Et un faux `not_affected` est pire que rien, car vos clients s'y fieront.
 
-Dans le [scanner](/?lang=fr#scanner), vous pouvez consigner cette décision pour chaque avis. Le Kit Pro, payant, exporte les décisions sous forme de brouillon OpenVEX, dans lequel rien n'est marqué comme non touché à votre place. Cette décision vous revient.
+Dans le [scanner](/fr/#scanner), vous pouvez consigner cette décision pour chaque avis. Le Kit Pro, payant, exporte les décisions sous forme de brouillon OpenVEX, dans lequel rien n'est marqué comme non touché à votre place. Cette décision vous revient.
 
 ## Sources {#sources}
 
